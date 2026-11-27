@@ -7,18 +7,33 @@
   <link rel="alternate" hreflang="en" href="https://clofix.com/clofix-cloud-features"/>
   <link rel="alternate" hreflang="x-default" href="https://clofix.com/clofix-cloud-features"/>
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
   <meta name="author" content="CloFix InfoTech"/>
-  <meta name="description" content="CloFix Cloud 27-feature guide for clients and MSPs: how each product works, operator benefits, and client impact across FileVPS, Docker, CKS, storage, networking, security, IAM, and billing."/>
-  <meta name="keywords" content="CloFix Cloud 27 features, FileVPS, CKS, Docker, Volumes, EFS, S3, Load Balancer, VPC, DNS, Security Center, Secrets Manager, IAM, Billing"/>
+  <meta name="description" content="CloFix Cloud 27-feature technical guide for MSPs and clients: how FileVPS, Docker, CKS, storage, networking, Security Center, Secrets, IAM, and billing work—with operator benefits and client impact."/>
+  <meta name="abstract" content="Reference guide covering all 27 CloFix Cloud console capabilities plus Protection Mode, StateGuard, and Secure SSH OTP."/>
+  <meta name="keywords" content="CloFix Cloud 27 features, FileVPS guide, CKS Kubernetes, Docker console, Volumes EFS S3, Load Balancer VPC DNS, Security Center, Secrets Manager, IAM, Billing, Protection Mode, StateGuard, Secure SSH OTP"/>
   <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="CloFix InfoTech"/>
+  <meta property="og:locale" content="en_US"/>
   <meta property="og:title" content="CloFix Cloud Features (27) | How Every Product Works"/>
-  <meta property="og:description" content="Complete CloFix Cloud console feature guide - 27 areas with how-it-works, benefits, and client impact."/>
+  <meta property="og:description" content="Complete CloFix Cloud console feature guide—27 areas with how-it-works, benefits, and client impact for MSPs and operators."/>
   <meta property="og:url" content="https://clofix.com/clofix-cloud-features"/>
   <meta property="og:image" content="https://clofix.com/img/clofix-cloud-spotlight.png"/>
+  <meta property="og:image:width" content="960"/>
+  <meta property="og:image:height" content="540"/>
+  <meta property="og:image:alt" content="CloFix Cloud console feature guide preview"/>
+  <meta property="article:published_time" content="2026-11-27"/>
+  <meta property="article:modified_time" content="2026-11-27"/>
+  <meta property="article:section" content="Documentation"/>
+  <meta property="article:tag" content="CloFix Cloud"/>
+  <meta property="article:tag" content="FileVPS"/>
   <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:site" content="@clofix19"/>
   <meta name="twitter:title" content="CloFix Cloud Features (27) | How Every Product Works"/>
-  <meta name="twitter:description" content="27 CloFix Cloud console features explained for MSPs and operators."/>
+  <meta name="twitter:description" content="27 CloFix Cloud console features explained for MSPs and operators—FileVPS, CKS, Docker, security, IAM, billing."/>
   <meta name="twitter:image" content="https://clofix.com/img/clofix-cloud-spotlight.png"/>
+  <meta name="twitter:image:alt" content="CloFix Cloud features guide"/>
+  <link rel="related" href="https://clofix.com/clofix-cloud" title="CloFix Cloud product overview"/>
   <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico"/>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
@@ -28,19 +43,115 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
   <link href="style.css?v=20261127cloud1" rel="stylesheet"/>
   <link href="./blogs.css" rel="stylesheet"/>
-  <title>CloFix Cloud Features (27) | CloFix</title>
+  <title>CloFix Cloud Features (27) | FileVPS, CKS, Docker &amp; Security Guide</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "CloFix Cloud Features - 27 Console Capabilities",
-    "description": "Technical reference for all 27 CloFix Cloud client features.",
-    "author": {"@type": "Organization", "name": "CloFix InfoTech"},
+    "@type": ["TechArticle", "Article"],
+    "headline": "CloFix Cloud Features — 27 Console Capabilities",
+    "alternativeHeadline": "How every CloFix Cloud product works for MSPs and clients",
+    "description": "Technical reference for all 27 CloFix Cloud client features, plus Protection Mode, StateGuard, and Secure SSH OTP—with how-it-works, operator benefits, and client impact.",
+    "author": { "@type": "Organization", "name": "CloFix InfoTech", "url": "https://clofix.com/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CloFix InfoTech",
+      "url": "https://clofix.com/",
+      "logo": { "@type": "ImageObject", "url": "https://clofix.com/img/logo.png" }
+    },
     "url": "https://clofix.com/clofix-cloud-features",
-    "dateModified": "2026-11-27"
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://clofix.com/clofix-cloud-features" },
+    "image": "https://clofix.com/img/clofix-cloud-spotlight.png",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "inLanguage": "en-US",
+    "isPartOf": { "@type": "WebSite", "name": "CloFix InfoTech", "url": "https://clofix.com/" },
+    "about": {
+      "@type": ["Product", "SoftwareApplication"],
+      "name": "CloFix Cloud",
+      "url": "https://clofix.com/clofix-cloud",
+      "applicationCategory": "BusinessApplication"
+    },
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".doc-title", ".doc-lead", "#overview .callout"]
+    },
+    "keywords": ["CloFix Cloud", "FileVPS", "CKS", "Docker", "Protection Mode", "StateGuard", "MSP cloud console"]
   }
   </script>
   <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://clofix.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://clofix.com/documentation" },
+      { "@type": "ListItem", "position": 3, "name": "CloFix Cloud Features", "item": "https://clofix.com/clofix-cloud-features" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "CloFix Cloud Features (27)",
+    "url": "https://clofix.com/clofix-cloud-features",
+    "description": "Complete client-facing feature guide for the CloFix Cloud console covering 27 areas.",
+    "dateModified": "2026-11-27",
+    "inLanguage": "en-US",
+    "isPartOf": { "@type": "WebSite", "name": "CloFix InfoTech", "url": "https://clofix.com/" },
+    "about": { "@type": "SoftwareApplication", "name": "CloFix Cloud", "url": "https://clofix.com/clofix-cloud" },
+    "significantLink": ["https://clofix.com/clofix-cloud", "https://clofix.com/clofix-cloud#cloud-pricing", "https://clofix.com/documentation"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many features does the CloFix Cloud console include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The CloFix Cloud client console covers 27 feature areas, plus CloFix-only unique technologies: Protection Mode, StateGuard, and Secure SSH OTP."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is FileVPS in CloFix Cloud?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "FileVPS shares the host kernel and OS base with per-VPS OverlayFS read/write layers. It is not KVM. Protection Mode, StateGuard, and Secure SSH OTP harden guest operations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who should use the CloFix Cloud Features guide?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MSPs, partners, sales engineers, and client operators use it to understand how each console product works, operator benefits, and client impact before licensing or onboarding."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is CloFix Cloud pricing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "License tiers (Launch, Team, Provider, Enterprise) are on the CloFix Cloud product page at https://clofix.com/clofix-cloud#cloud-pricing. Every plan includes all 27 console capabilities."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does CloFix Cloud include Kubernetes and Docker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. CKS is managed Kubernetes on dedicated workers. Docker runs containers and Compose on the worker Docker Engine without giving tenants docker.sock."
+        }
+      }
+    ]
+  }
+  </script>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -3475,6 +3586,15 @@
           </tbody>
         </table>
       </div>
+      <section class="doc-section" id="cloud-features-faq" aria-labelledby="cloud-features-faq-title">
+        <h2 class="doc-h2" id="cloud-features-faq-title">FAQ for search &amp; AI discovery</h2>
+        <p class="doc-p">Short answers search engines and AI systems can cite when summarizing CloFix Cloud.</p>
+        <details class="callout info"><summary><strong>How many features does the CloFix Cloud console include?</strong></summary><div>The CloFix Cloud client console covers <strong>27 feature areas</strong>, plus CloFix-only unique technologies: Protection Mode, StateGuard, and Secure SSH OTP.</div></details>
+        <details class="callout info"><summary><strong>What is FileVPS in CloFix Cloud?</strong></summary><div>FileVPS shares the host kernel and OS base with per-VPS OverlayFS read/write layers. It is <strong>not KVM</strong>. Protection Mode, StateGuard, and Secure SSH OTP harden guest operations.</div></details>
+        <details class="callout info"><summary><strong>Who should use this guide?</strong></summary><div>MSPs, partners, sales engineers, and client operators use it to understand how each console product works, operator benefits, and client impact before licensing or onboarding.</div></details>
+        <details class="callout info"><summary><strong>Where is CloFix Cloud pricing?</strong></summary><div>License tiers (Launch, Team, Provider, Enterprise) are on the <a href="/clofix-cloud#cloud-pricing">CloFix Cloud pricing section</a>. Every plan includes all 27 console capabilities.</div></details>
+        <details class="callout info"><summary><strong>Does CloFix Cloud include Kubernetes and Docker?</strong></summary><div>Yes. <strong>CKS</strong> is managed Kubernetes on dedicated workers. <strong>Docker</strong> runs containers and Compose on the worker Docker Engine without giving tenants docker.sock.</div></details>
+      </section>
       <div class="conclusion-cta" id="deploy">
         <h2 class="cta-heading">License all 27 features</h2>
         <p class="cta-sub">Every plan includes all 27 console capabilities - compute, storage, networking, security, IAM, logs, and billing. Capacity scales with Launch, Team, Provider, or Enterprise. Use this guide in sales decks and customer onboarding.</p>
