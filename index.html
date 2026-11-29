@@ -4040,6 +4040,7 @@
                     </div>
                     <div class="c-dropdown__mega-col">
                       <h4 class="c-dropdown__mega-title" data-i18n="nav.platform">Platform</h4>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
                       <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
                       <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
                       <a role="menuitem" href="/clofix-agent" class="c-dropdown__mega-link">Nano Agent</a>
@@ -4102,6 +4103,7 @@
                     <div class="c-dropdown__mega-col">
                       <h4 class="c-dropdown__mega-title" data-i18n="nav.documentation">Documentation</h4>
                       <a role="menuitem" href="/clofix-waf-requst-workflow" class="c-dropdown__mega-link">WAF Workflow</a>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
                       <a role="menuitem" href="/clofix-cloud-features" class="c-dropdown__mega-link">CloFix Cloud Features</a>
                       <a role="menuitem" href="/clofix-lua-script" class="c-dropdown__mega-link">LUA Script</a>
                       <a role="menuitem" href="/clofix-js-script" class="c-dropdown__mega-link">JS Script</a>
@@ -4346,6 +4348,14 @@
 
 
 
+
+
+
+
+
+
+
+
     
 
 
@@ -4362,6 +4372,7 @@
           </div>
           <p class="cf-hero-product__also">
             <span data-i18n="page.also_from">Also from CloFix:</span>
+            <a href="/clofix-shield">Shield</a>,
             <a href="#cloud-spotlight-title">Cloud</a>,
             <a href="#one-spotlight-title">One</a>,
             <a href="#cdn-spotlight-title">CDN</a>,
@@ -4369,6 +4380,7 @@
           </p>
           <div class="cf-hero-product__pills" aria-label="CloFix products">
             <button type="button" class="cf-hero-product__pill cf-hero-product__pill--main notranslate" translate="no" data-product="waf" aria-pressed="true" aria-controls="heroProductCopy">CloFix WAF</button>
+            <button type="button" class="cf-hero-product__pill notranslate" translate="no" data-product="shield" aria-pressed="false" aria-controls="heroProductCopy">CloFix Shield</button>
             <button type="button" class="cf-hero-product__pill notranslate" translate="no" data-product="cloud" aria-pressed="false" aria-controls="heroProductCopy">CloFix Cloud</button>
             <button type="button" class="cf-hero-product__pill notranslate" translate="no" data-product="one" aria-pressed="false" aria-controls="heroProductCopy">CloFix One</button>
             <button type="button" class="cf-hero-product__pill notranslate" translate="no" data-product="sre" aria-pressed="false" aria-controls="heroProductCopy">CloFix SRE AI</button>
@@ -4440,6 +4452,34 @@
 
       </div>
     </section>
+
+    <template id="heroShieldContent">
+      <p class="heading--4">Protect phones and browsers with signed CloFix threat intel - phishing, malware, trackers, scam, fraud, privacy leaks, and on-device integrity checks.</p>
+      <a class="spot-action" href="/clofix-shield">
+        <span class="spot-action__body">
+          <span class="spot-action__kicker">Product</span>
+          <span class="spot-action__title">Explore CloFix Shield</span>
+          <span class="spot-action__note">96 Android engines and 43 browser protections.</span>
+        </span>
+        <span class="spot-action__go" aria-hidden="true">→</span>
+      </a>
+      <a class="spot-action" href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+        <span class="spot-action__body">
+          <span class="spot-action__kicker">Firefox</span>
+          <span class="spot-action__title">Install Firefox add-on</span>
+          <span class="spot-action__note">Live on Mozilla AMO with Google sign-in.</span>
+        </span>
+        <span class="spot-action__go" aria-hidden="true">→</span>
+      </a>
+      <a class="spot-action" href="/clofix-shield#features">
+        <span class="spot-action__body">
+          <span class="spot-action__kicker">Features</span>
+          <span class="spot-action__title">Browse all features</span>
+          <span class="spot-action__note">Android, browser, and signed rule feeds.</span>
+        </span>
+        <span class="spot-action__go" aria-hidden="true">→</span>
+      </a>
+    </template>
 
     <template id="heroSreContent">
       <p class="heading--4">AI-powered site reliability engineering for your Linux fleet - ask questions, diagnose incidents, approve fixes, and verify results with human approval before every change.</p>
@@ -5466,13 +5506,13 @@
     </div>
   </div>
 <script src="js/chrome.js?v=20261015c" defer></script>
-<script src="js/hero-products.js?v=20261109b" defer></script>
+<script src="js/hero-products.js?v=20261129a" defer></script>
 <script src="js/i18n.js?v=20261114da1" defer></script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     var tagline = document.querySelector('.c-logo__tagline[data-rotate-products="true"]');
     if (!tagline || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var labels = ["Global WAF", "CloFix Cloud", "CloFix One", "CloFix SRE AI"];
+    var labels = ["Global WAF", "CloFix Shield", "CloFix Cloud", "CloFix One", "CloFix SRE AI"];
     var index = 0;
     window.setInterval(function () {
       index = (index + 1) % labels.length;
@@ -5483,6 +5523,14 @@
     }, 2600);
   });
 </script>
+
+
+
+
+
+
+
+
 
 
 
@@ -5524,9 +5572,15 @@
         <li class="social-li"><a href="https://wa.me/8801850603126" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="img/whatsapp_clofix.png" alt="" width="28" height="28" /></a></li>
         <li class="social-li"><a href="https://youtube.com/@clofix-infotech" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/youtube_clofix.png" alt="" width="28" height="28" /></a></li>
       </ul>
-      <div class="google-play-wrapper">
+      <div class="google-play-wrapper c-footer__store-badges" aria-label="Download CloFix apps and extensions">
         <a href="https://play.google.com/store/apps/details?id=com.clofix.waf" target="_blank" rel="noopener">
           <img src="img/google-play-store-logo-png.png" alt="Get it on Google Play" class="c-footer__play-badge" width="150" height="52" />
+        </a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+          <img src="img/firefox-addons-badge.svg" alt="Get Firefox extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <a href="/clofix-shield" title="Chrome extension coming soon">
+          <img src="img/chrome-webstore-badge.svg" alt="Get Chrome extension" class="c-footer__play-badge" width="150" height="45" />
         </a>
       </div>
     </div>
@@ -5535,6 +5589,7 @@
       <h4 class="c-footer__subtitle" data-i18n="footer.product">Core Services</h4>
       <ul class="c-footer__list c-footer__list--check">
         <li><a href="/waf">CloFix WAF</a></li>
+        <li><a href="/clofix-shield">CloFix Shield</a></li>
         <li><a href="/clofix-cloud">CloFix Cloud</a></li>
         <li><a href="/clofix-one">CloFix One</a></li>
       </ul>

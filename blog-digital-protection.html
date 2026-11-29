@@ -165,6 +165,7 @@
                     </div>
                     <div class="c-dropdown__mega-col">
                       <h4 class="c-dropdown__mega-title" data-i18n="nav.platform">Platform</h4>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
                       <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
                       <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
                       <a role="menuitem" href="/clofix-agent" class="c-dropdown__mega-link">Nano Agent</a>
@@ -227,6 +228,7 @@
                     <div class="c-dropdown__mega-col">
                       <h4 class="c-dropdown__mega-title" data-i18n="nav.documentation">Documentation</h4>
                       <a role="menuitem" href="/clofix-waf-requst-workflow" class="c-dropdown__mega-link">WAF Workflow</a>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
                       <a role="menuitem" href="/clofix-cloud-features" class="c-dropdown__mega-link">CloFix Cloud Features</a>
                       <a role="menuitem" href="/clofix-lua-script" class="c-dropdown__mega-link">LUA Script</a>
                       <a role="menuitem" href="/clofix-js-script" class="c-dropdown__mega-link">JS Script</a>
@@ -446,6 +448,14 @@
   initNav(header);
 })();
 </script>
+
+
+
+
+
+
+
+
 
 
 
@@ -920,6 +930,14 @@
 
 
 
+
+
+
+
+
+
+
+
 <!-- CloFix shared footer. Edit this file, then run: python3 _partials/sync_chrome.py -->
 <footer class="footer notranslate" role="contentinfo" translate="no">
   <div class="container c-footer">
@@ -938,9 +956,15 @@
         <li class="social-li"><a href="https://wa.me/8801850603126" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="img/whatsapp_clofix.png" alt="" width="28" height="28" /></a></li>
         <li class="social-li"><a href="https://youtube.com/@clofix-infotech" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/youtube_clofix.png" alt="" width="28" height="28" /></a></li>
       </ul>
-      <div class="google-play-wrapper">
+      <div class="google-play-wrapper c-footer__store-badges" aria-label="Download CloFix apps and extensions">
         <a href="https://play.google.com/store/apps/details?id=com.clofix.waf" target="_blank" rel="noopener">
           <img src="img/google-play-store-logo-png.png" alt="Get it on Google Play" class="c-footer__play-badge" width="150" height="52" />
+        </a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+          <img src="img/firefox-addons-badge.svg" alt="Get Firefox extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <a href="/clofix-shield" title="Chrome extension coming soon">
+          <img src="img/chrome-webstore-badge.svg" alt="Get Chrome extension" class="c-footer__play-badge" width="150" height="45" />
         </a>
       </div>
     </div>
@@ -949,6 +973,7 @@
       <h4 class="c-footer__subtitle" data-i18n="footer.product">Core Services</h4>
       <ul class="c-footer__list c-footer__list--check">
         <li><a href="/waf">CloFix WAF</a></li>
+        <li><a href="/clofix-shield">CloFix Shield</a></li>
         <li><a href="/clofix-cloud">CloFix Cloud</a></li>
         <li><a href="/clofix-one">CloFix One</a></li>
       </ul>

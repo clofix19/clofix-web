@@ -15,6 +15,7 @@
   });
   var products = [
     { id: "waf", name: "CloFix WAF" },
+    { id: "shield", name: "CloFix Shield", source: "#heroShieldContent" },
     { id: "cloud", name: "CloFix Cloud", source: ".cf-spotlight--cloud" },
     { id: "one", name: "CloFix One", source: ".cf-spotlight--one" },
     { id: "sre", name: "CloFix SRE AI", source: "#heroSreContent" }

@@ -1,0 +1,3720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://clofix.com/clofix-shield" />
+  <link rel="alternate" hreflang="en" href="https://clofix.com/clofix-shield" />
+  <link rel="alternate" hreflang="x-default" href="https://clofix.com/clofix-shield" />
+  <title>CloFix Shield | Android App &amp; Firefox/Chrome Browser Protection</title>
+  <meta name="description" content="CloFix Shield protects Android phones and browsers with 96 mobile engines, 43 Firefox/Chrome protections, and 15 signed threat-intel rule feeds—phishing, malware, scam, trackers, privacy, and device integrity." />
+  <meta name="abstract" content="Feature catalog for CloFix Shield: Android VPN DNS/IP filtering, browser extension defenses, and Ed25519-signed CloFix Business rule sync." />
+  <meta name="keywords" content="CloFix Shield, Android security app, Firefox security extension, Chrome phishing protection, mobile WAF, DNS phishing block, signed threat intel, scam protection, tracker blocking, privacy shield, VPN Firewall, DNS Protection, Phishing Guard, Malicious IP Blocking, Domain Reputation, Network Traffic Analysis, Suspicious Domain Blocking, C2 Domain Blocking, DNS Tunneling Detection, Network Anomaly, Wi-Fi Security Assessment, Ad & Tracker Blocking, Malicious Website Blocking, Cryptomining Domain Blocking, Malicious Download URL Blocking, Custom Domain Blocklist, Custom IP Blocklist, Known Malware Network Blocking, APK Static Analysis, Application Reputation, App Risk Scanner, Permission Risk Detection, Spyware Communication Blocking, Stalkerware Network Blocking, Ransomware Risk Indicators, Sideloaded App Risk Detection, Application Update Risk, Accessibility Abuse Risk, Overlay Attack Risk, Malicious App Server Blocking, Suspicious App Internet Access Blocking, Per-App Wi-Fi Access Blocking, Per-App Mobile Data Access Blocking, Untrusted App Network Isolation, App-Specific Domain Blocking" />
+  <meta name="author" content="CloFix InfoTech" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="CloFix InfoTech" />
+  <meta property="og:title" content="CloFix Shield | Android &amp; Browser Protection" />
+  <meta property="og:description" content="96 Android engines and 43 browser protections with signed CloFix threat intel—phishing, malware, scam, trackers, and privacy." />
+  <meta property="og:url" content="https://clofix.com/clofix-shield" />
+  <meta property="og:image" content="https://clofix.com/img/clofix-shield-screen.png" />
+  <meta property="og:image:width" content="472" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="CloFix Shield Smart Shield dashboard on Android" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@clofix19" />
+  <meta name="twitter:title" content="CloFix Shield | Android &amp; Browser Protection" />
+  <meta name="twitter:description" content="Protect phones and browsers with 96 Android engines, 43 extension defenses, and signed CloFix rule feeds." />
+  <meta name="twitter:image" content="https://clofix.com/img/clofix-shield-screen.png" />
+  <meta name="twitter:image:alt" content="CloFix Shield app screenshot" />
+  <link rel="related" href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" title="CloFix Shield on Firefox Add-ons" />
+  <link rel="related" href="https://clofix.com/waf" title="CloFix WAF" />
+  <link rel="related" href="https://clofix.com/documentation" title="CloFix Documentation" />
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
+  <link href="style.css?v=20261114css1" rel="stylesheet" />
+  <style>
+    :root {
+      --cs-bg: var(--cf-bg, #0b1220);
+      --cs-surface: var(--cf-surface, #121a2b);
+      --cs-surface-2: var(--cf-surface-2, #1c273c);
+      --cs-text: var(--cf-text, #e8eef8);
+      --cs-muted: var(--cf-text-muted, #9aa8bc);
+      --cs-sky: var(--cf-sky, #38bdf8);
+      --cs-sky-deep: var(--cf-sky-deep, #0ea5e9);
+      --cs-line: var(--cf-border, rgba(148,163,184,.16));
+      --cs-radius: var(--cf-radius, 12px);
+    }
+    body { background: var(--cs-bg); color: var(--cs-text); }
+    .cs-hero {
+      position: relative; overflow: hidden; color: var(--cs-text);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(56,189,248,.22), transparent 34%),
+        radial-gradient(circle at 82% 10%, rgba(14,165,233,.14), transparent 28%),
+        linear-gradient(145deg, #060a15 0%, #0b1220 48%, #0f172a 100%);
+      padding: 118px 0 72px;
+      border-bottom: 1px solid var(--cs-line);
+    }
+    .cs-hero::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.45), transparent 78%);
+      pointer-events: none;
+    }
+    .cs-wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; position: relative; z-index: 1; }
+    .cs-hero__copy { min-width: 0; }
+    .cs-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(56,189,248,.28); border-radius: 999px;
+      padding: 6px 14px; font-size: 13px; color: #7dd3fc; margin-bottom: 18px;
+      background: rgba(56,189,248,.1);
+    }
+    .cs-hero h1 {
+      font-family: var(--cf-font-heading, Hind, "Open Sans", sans-serif);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.05; letter-spacing: -.03em; max-width: 14ch; margin: 0 0 16px; color: #f8fafc;
+    }
+    .cs-hero p { max-width: 38rem; color: var(--cs-muted); font-size: 1.08rem; line-height: 1.65; margin: 0 0 28px; }
+    .cs-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+    .cs-store-badges {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px;
+    }
+    .cs-store-badges a { display: inline-flex; line-height: 0; }
+    .cs-store-badge {
+      height: 52px; width: auto; max-width: 100%; display: block;
+      border-radius: 10px; transition: transform .15s ease, opacity .15s ease;
+    }
+    .cs-store-badges a:hover .cs-store-badge { transform: translateY(-1px); opacity: .92; }
+    .cs-store-badge--soon { opacity: .72; cursor: default; }
+    .cs-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 18px; border-radius: var(--cs-radius); text-decoration: none; font-weight: 700;
+      border: 1px solid transparent; transition: transform .15s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
+    }
+    .cs-btn__icon {
+      width: 22px; height: 22px; flex-shrink: 0; display: block;
+    }
+    .cs-platform__logo {
+      width: 36px; height: 36px; flex-shrink: 0; display: block;
+      border-radius: 10px; background: rgba(15,23,42,.55); padding: 5px;
+      border: 1px solid rgba(148,163,184,.2);
+    }
+    .cs-platform__title {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+    }
+    .cs-btn--primary { background: var(--cs-sky); color: #04111f; }
+    .cs-btn--primary:hover { transform: translateY(-1px); background: #7dd3fc; }
+    .cs-btn--ghost { background: transparent; color: #e2e8f0; border-color: rgba(148,163,184,.35); }
+    .cs-btn--ghost:hover { background: rgba(56,189,248,.08); border-color: rgba(56,189,248,.4); }
+    .cs-btn--soon {
+      background: rgba(148,163,184,.1); color: #94a3b8; border-color: rgba(148,163,184,.22);
+      cursor: not-allowed; pointer-events: none; opacity: .9;
+    }
+    .cs-btn__badge {
+      display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+      font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      background: #0c4a6e; color: #e0f2fe;
+    }
+    .cs-btn--soon .cs-btn__badge {
+      background: rgba(15,23,42,.7); color: #cbd5e1;
+    }
+    .cs-band .cs-btn--soon {
+      background: rgba(148,163,184,.12); color: #94a3b8; border-color: rgba(148,163,184,.24);
+    }
+    .cs-section { padding: 64px 0; background: var(--cs-bg); }
+    .cs-section h2 {
+      font-family: var(--cf-font-heading, Hind, "Open Sans", sans-serif);
+      font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.02em; margin: 0 0 10px; color: #f8fafc;
+    }
+    .cs-section .lead { color: var(--cs-muted); max-width: 46rem; margin: 0 0 28px; line-height: 1.6; }
+    .cs-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .cs-card {
+      background: var(--cs-surface); border: 1px solid var(--cs-line); border-radius: 16px; padding: 18px 18px 16px;
+      box-shadow: var(--cf-shadow-soft, 0 12px 32px rgba(2,6,23,.38));
+    }
+    .cs-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: #f1f5f9; }
+    .cs-card p { margin: 0; color: var(--cs-muted); font-size: .94rem; line-height: 1.55; }
+    .cs-platforms {
+      display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); margin-top: -36px; position: relative; z-index: 2;
+    }
+    .cs-platform {
+      background: var(--cs-surface); border-radius: 18px; padding: 22px; border: 1px solid var(--cs-line);
+      box-shadow: var(--cf-shadow-soft, 0 12px 32px rgba(2,6,23,.38));
+    }
+    .cs-platform__top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .cs-platform strong { display: block; font-size: 1.1rem; color: #f8fafc; }
+    .cs-platform span { color: var(--cs-muted); font-size: .92rem; line-height: 1.5; }
+    .cs-status {
+      display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px;
+      font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+    }
+    .cs-status--live { background: rgba(56,189,248,.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,.35); }
+    .cs-status--soon { background: rgba(148,163,184,.1); color: #94a3b8; border: 1px solid rgba(148,163,184,.22); }
+    .cs-platform--live { border-color: rgba(56,189,248,.45); box-shadow: 0 16px 36px rgba(14,165,233,.12); }
+    .cs-platform--soon { opacity: .96; }
+    .cs-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+    .cs-tabs button, .cs-cats button {
+      border: 1px solid var(--cs-line); background: var(--cs-surface); color: #cbd5e1; border-radius: 999px;
+      padding: 8px 14px; cursor: pointer; font: inherit;
+    }
+    .cs-tabs button:hover, .cs-cats button:hover { border-color: rgba(56,189,248,.4); color: #e2e8f0; }
+    .cs-tabs button.is-on, .cs-cats button.is-on {
+      background: var(--cs-sky); color: #04111f; border-color: var(--cs-sky);
+    }
+    .cs-search {
+      flex: 1; min-width: 220px; border: 1px solid var(--cs-line); border-radius: var(--cs-radius);
+      padding: 12px 14px; font: inherit; background: var(--cs-surface); color: var(--cs-text);
+    }
+    .cs-search::placeholder { color: #64748b; }
+    .cs-search:focus { outline: none; border-color: rgba(56,189,248,.55); box-shadow: var(--cf-shadow-focus, 0 0 0 3px rgba(56,189,248,.35)); }
+    .cs-list { display: grid; gap: 10px; }
+    .cs-item {
+      display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start;
+      background: var(--cs-surface); border: 1px solid var(--cs-line); border-radius: 16px; padding: 14px 16px;
+    }
+    .cs-num {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      background: rgba(56,189,248,.12); color: #7dd3fc; font-weight: 800;
+    }
+    .cs-item h3 { margin: 0 0 4px; font-size: 1rem; color: #f1f5f9; }
+    .cs-item p { margin: 0; color: var(--cs-muted); font-size: .92rem; line-height: 1.5; }
+    .cs-meta { display: inline-block; margin-top: 6px; font-size: .78rem; color: #7dd3fc; background: rgba(56,189,248,.12); border-radius: 999px; padding: 2px 8px; }
+    .cs-band {
+      background: linear-gradient(135deg, #121a2b, #1c273c); color: #e2e8f0; border-radius: 24px; padding: 36px;
+      border: 1px solid var(--cs-line);
+    }
+    .cs-band h2 { color: #fff; }
+    .cs-band .lead { color: #94a3b8; }
+    .cs-band .cs-grid .cs-card { background: rgba(11,18,32,.55); border-color: rgba(148,163,184,.16); color: #e2e8f0; }
+    .cs-band .cs-card h3 { color: #f8fafc; }
+    .cs-band .cs-card p { color: #94a3b8; }
+    .cs-count { color: var(--cs-muted); font-size: .9rem; margin-bottom: 12px; }
+    @media (max-width: 860px) {
+      .cs-platforms { grid-template-columns: 1fr; margin-top: 24px; }
+      .cs-item { grid-template-columns: 48px 1fr; }
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WP02RFXGSE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WP02RFXGSE', { send_page_view: true, anonymize_ip: true });
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "SoftwareApplication",
+    "Product"
+  ],
+  "name": "CloFix Shield",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Android, Firefox, Chrome",
+  "url": "https://clofix.com/clofix-shield",
+  "image": "https://clofix.com/img/clofix-shield-screen.png",
+  "description": "Android and browser protection with 96 mobile engines, 43 extension defenses, and 15 Ed25519-signed CloFix threat-intel rule feeds covering phishing, malware, scam, trackers, privacy, and device integrity.",
+  "brand": {
+    "@type": "Brand",
+    "name": "CloFix"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CloFix InfoTech",
+    "url": "https://clofix.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://clofix.com/img/logo.png"
+    }
+  },
+  "sameAs": [
+    "https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/"
+  ],
+  "featureList": [
+    "VPN Firewall",
+    "DNS Protection",
+    "Phishing Guard",
+    "Malicious IP Blocking",
+    "Domain Reputation",
+    "Network Traffic Analysis",
+    "Suspicious Domain Blocking",
+    "C2 Domain Blocking",
+    "DNS Tunneling Detection",
+    "Network Anomaly",
+    "Wi-Fi Security Assessment",
+    "Ad & Tracker Blocking",
+    "Malicious Website Blocking",
+    "Cryptomining Domain Blocking",
+    "Malicious Download URL Blocking",
+    "Custom Domain Blocklist",
+    "Custom IP Blocklist",
+    "Known Malware Network Blocking",
+    "APK Static Analysis",
+    "Application Reputation",
+    "App Risk Scanner",
+    "Permission Risk Detection",
+    "Spyware Communication Blocking",
+    "Stalkerware Network Blocking",
+    "Ransomware Risk Indicators",
+    "Sideloaded App Risk Detection",
+    "Application Update Risk",
+    "Accessibility Abuse Risk",
+    "Overlay Attack Risk",
+    "Malicious App Server Blocking",
+    "Suspicious App Internet Access Blocking",
+    "Per-App Wi-Fi Access Blocking",
+    "Per-App Mobile Data Access Blocking",
+    "Untrusted App Network Isolation",
+    "App-Specific Domain Blocking",
+    "App-Specific IP Blocking",
+    "Privacy Risk Assessment",
+    "Privacy Auditor",
+    "Camera Microphone Permission Audit",
+    "Location Tracing Guard",
+    "Clipboard Privacy Guidance",
+    "Personal Data Exposure Risk",
+    "Sensitive Domain Connection Blocking",
+    "Tracking Domain Blocking",
+    "Device Configuration Security",
+    "Screen Lock Encryption Audit",
+    "Advertising Network Blocking",
+    "Analytics Endpoint Blocking",
+    "Known Data Collection Endpoint Blocking",
+    "App-Specific Tracker Blocking",
+    "Background Network Access Blocking",
+    "Custom Privacy Filtering Rules",
+    "Microphone Hard Protection",
+    "SMS Scam Analysis",
+    "Smishing URL Blocking",
+    "QR Phishing URL Blocking",
+    "Banking Phishing Domain Blocking",
+    "Fake Payment Website Blocking",
+    "Known OTP Scam Link Blocking",
+    "Social Engineering Risk Analysis",
+    "Known Scam Domain Blocking",
+    "Malicious Redirect Destination Blocking",
+    "Credential Phishing URL Blocking",
+    "Fake Shopping Website Blocking",
+    "Known Fraud Infrastructure Blocking",
+    "Real-Time Threat Rule Enforcement",
+    "Offline Threat Blocklist Enforcement",
+    "AI Threat Analysis",
+    "Behavioral Anomaly Scoring",
+    "Threat Correlation",
+    "Explainable Threat Decisions",
+    "False Positive Management",
+    "Signed Threat Rule Updates",
+    "Emergency Threat Rule Deployment",
+    "Threat Indicator-Based Blocking",
+    "High-Confidence Threat Auto-Blocking",
+    "User-Approved Custom Blocking",
+    "Threat Rule Rollback Protection",
+    "Android Security Patch Audit",
+    "Root Device Integrity Risk",
+    "Developer Options Debugging Risk",
+    "USB Protection Mode",
+    "Security Incident Response",
+    "Emergency Network Lockdown",
+    "Security Alert Notification",
+    "Security Health Score",
+    "Emergency App Internet Blocking",
+    "Emergency Malicious Domain Blocking",
+    "Emergency Tracker Blocking",
+    "User-Controlled Network Access Restriction",
+    "VPN Always-On Protection Support",
+    "VPN Lockdown Mode Integration",
+    "Protection Against DNS Rule Tampering",
+    "Security Rule Integrity Enforcement",
+    "Unauthorized Local Configuration Change Prevention",
+    "Porn / Adult Protection",
+    "Ad & Tracker Blocking",
+    "Phishing Protection",
+    "Malicious Website Blocking",
+    "Cross-site Tracking",
+    "Cryptojacking Protection",
+    "Malicious Script Blocking",
+    "Pop-up & Redirect Protection",
+    "Dangerous Download Protection",
+    "Browser Fingerprint Protection",
+    "WebRTC IP Leak Protection",
+    "Tracking URL Cleaner",
+    "Malicious Form Protection",
+    "Fake Login Detection",
+    "Clickjacking Protection",
+    "Browser Notification Protection",
+    "Malvertising Protection",
+    "HTTPS Upgrade",
+    "Web Beacons Blocking",
+    "Suspicious Extension Monitoring",
+    "Privacy Leak Protection",
+    "Clipboard Hijack Detection",
+    "Password Reuse & Leak Warning",
+    "File / Picture Guard",
+    "Private Network Access Guard",
+    "OAuth Phishing Protection",
+    "Homograph Domain Protection",
+    "QR Code Phishing Protection",
+    "Browser Permission Guard",
+    "WebSocket Threat Protection",
+    "Service Worker Abuse Detection",
+    "Fake CAPTCHA Protection",
+    "Fake Browser Update Protection",
+    "Banking Protection Mode",
+    "Payment Redirect Protection",
+    "Sensitive Upload Protection",
+    "Image Metadata Protection",
+    "File Signature Verification",
+    "SVG Threat Protection",
+    "Browser Storage Risk Detection",
+    "Tabnabbing Protection",
+    "AI Scam Website Detection",
+    "Threat Intelligence Protection",
+    "Website Security Inspector",
+    "Malware",
+    "Phishing",
+    "Ads & trackers",
+    "Malicious IPs",
+    "Adult content",
+    "Location tracing",
+    "Cryptomining",
+    "Malicious downloads",
+    "Analytics",
+    "Spyware",
+    "Stalkerware",
+    "Scam",
+    "Payment fraud",
+    "Ransomware",
+    "Scam keywords"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["TechArticle", "WebPage"],
+    "headline": "CloFix Shield feature catalog — Android, browser, and rule feeds",
+    "alternativeHeadline": "96 Android engines, 43 browser protections, 15 signed threat-intel packs",
+    "description": "Technical feature guide for CloFix Shield mobile and browser protection, including phishing, malware, scam, privacy, and signed rule sync.",
+    "url": "https://clofix.com/clofix-shield",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://clofix.com/clofix-shield" },
+    "image": "https://clofix.com/img/clofix-shield-screen.png",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "inLanguage": "en-US",
+    "author": { "@type": "Organization", "name": "CloFix InfoTech", "url": "https://clofix.com/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CloFix InfoTech",
+      "url": "https://clofix.com/",
+      "logo": { "@type": "ImageObject", "url": "https://clofix.com/img/logo.png" }
+    },
+    "isPartOf": { "@type": "WebSite", "name": "CloFix InfoTech", "url": "https://clofix.com/" },
+    "about": { "@type": "SoftwareApplication", "name": "CloFix Shield", "url": "https://clofix.com/clofix-shield" },
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".cs-hero h1", ".cs-hero p", "#cs-faq"]
+    },
+    "significantLink": [
+      "https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/",
+      "https://clofix.com/waf",
+      "https://clofix.com/documentation"
+    ],
+    "keywords": ["CloFix Shield", "Android security", "Firefox extension", "phishing protection", "signed threat intel"]
+  }
+  </script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://clofix.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://clofix.com/documentation" },
+      { "@type": "ListItem", "position": 3, "name": "CloFix Shield", "item": "https://clofix.com/clofix-shield" }
+    ]
+  }
+  </script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "CloFix Shield platforms",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Firefox extension",
+        "url": "https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/",
+        "description": "Live Mozilla AMO add-on with 43 browser protections."
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Chrome extension",
+        "url": "https://clofix.com/clofix-shield",
+        "description": "Chromium browser protection set — coming soon."
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Android app",
+        "url": "https://clofix.com/clofix-shield",
+        "description": "96 engines for VPN DNS/IP filtering, privacy, scam, and device integrity — coming soon."
+      }
+    ]
+  }
+  </script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is CloFix Shield?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CloFix Shield is CloFix mobile and browser protection that blocks phishing, malware, trackers, scam, fraud, and privacy leaks using signed CloFix threat intelligence on Android and Firefox/Chrome."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many features does CloFix Shield include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CloFix Shield catalogs 96 Android engines, 43 browser protections, and 15 signed threat-intel rule feeds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the CloFix Shield Firefox extension available?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The CloFix Shield Firefox add-on is live on Mozilla AMO with Google sign-in to CloFix Business. Chrome and Android apps are coming soon."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does CloFix Shield keep threat lists current?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CloFix Shield syncs Ed25519-signed rule packs for phishing, malware, scam, tracker, and related indicators so only verified updates are applied."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do Android network blocks need CloFix VPN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Android DNS and IP network blocks require CloFix VPN to be active, and Private DNS should be turned off for those filters to apply."
+        }
+      }
+    ]
+  }
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "CloFix Shield Android engines (96)",
+  "description": "Complete list of CloFix Shield Android protection engines.",
+  "numberOfItems": 96,
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "url": "https://clofix.com/clofix-shield#features-android",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Thing",
+        "name": "VPN Firewall",
+        "description": "Selective VPN tunnel for DNS filter and IP drops",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Thing",
+        "name": "DNS Protection",
+        "description": "Filters DNS against threat lists on the tunnel",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Thing",
+        "name": "Phishing Guard",
+        "description": "Blocks known phishing hosts via DNS",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious IP Blocking",
+        "description": "Drops known bad IPv4 destinations",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Thing",
+        "name": "Domain Reputation",
+        "description": "Scores host reputation locally",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "Thing",
+        "name": "Network Traffic Analysis",
+        "description": "Observes DNS block and allow counters",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "Thing",
+        "name": "Suspicious Domain Blocking",
+        "description": "Blocks suspicious or malicious reputation hosts",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "Thing",
+        "name": "C2 Domain Blocking",
+        "description": "Blocks command-and-control style hosts",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+        "@type": "Thing",
+        "name": "DNS Tunneling Detection",
+        "description": "Heuristic long DNS labels and tunnel patterns",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "Thing",
+        "name": "Network Anomaly",
+        "description": "Flags anomalous DNS block/allow ratios",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "Thing",
+        "name": "Wi-Fi Security Assessment",
+        "description": "Audits Wi-Fi transport and validation signals",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "item": {
+        "@type": "Thing",
+        "name": "Ad & Tracker Blocking",
+        "description": "Blocks ad and tracker hosts when Ad Protection is on",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious Website Blocking",
+        "description": "Blocks known malicious websites",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "item": {
+        "@type": "Thing",
+        "name": "Cryptomining Domain Blocking",
+        "description": "Blocks miner and crypto-mining hosts",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious Download URL Blocking",
+        "description": "Blocks crack and malicious download hosts",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+        "@type": "Thing",
+        "name": "Custom Domain Blocklist",
+        "description": "Admin or user custom domain blocks",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+        "@type": "Thing",
+        "name": "Custom IP Blocklist",
+        "description": "Admin or user custom IP drops",
+        "additionalType": "Network"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "item": {
+        "@type": "Thing",
+        "name": "Known Malware Network Blocking",
+        "description": "Malware-related hosts and bad package indicators",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "item": {
+        "@type": "Thing",
+        "name": "APK Static Analysis",
+        "description": "Audits APK metadata for visible apps",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "item": {
+        "@type": "Thing",
+        "name": "Application Reputation",
+        "description": "Uses installer package as reputation signal",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
+      "item": {
+        "@type": "Thing",
+        "name": "App Risk Scanner",
+        "description": "Scores apps by permission density",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "item": {
+        "@type": "Thing",
+        "name": "Permission Risk Detection",
+        "description": "Flags high-risk permission combinations",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "item": {
+        "@type": "Thing",
+        "name": "Spyware Communication Blocking",
+        "description": "Spyware-like apps and spyware C2 hosts",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+        "@type": "Thing",
+        "name": "Stalkerware Network Blocking",
+        "description": "Stalkerware-style apps and monitoring hosts",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 25,
+      "item": {
+        "@type": "Thing",
+        "name": "Ransomware Risk Indicators",
+        "description": "Device-admin style app risk signals",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 26,
+      "item": {
+        "@type": "Thing",
+        "name": "Sideloaded App Risk Detection",
+        "description": "Non-Play installer signals",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 27,
+      "item": {
+        "@type": "Thing",
+        "name": "Application Update Risk",
+        "description": "Stale install versus update gaps",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 28,
+      "item": {
+        "@type": "Thing",
+        "name": "Accessibility Abuse Risk",
+        "description": "Lists enabled accessibility services",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 29,
+      "item": {
+        "@type": "Thing",
+        "name": "Overlay Attack Risk",
+        "description": "Apps requesting SYSTEM_ALERT_WINDOW",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 30,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious App Server Blocking",
+        "description": "Blocks bad app backend hosts",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 31,
+      "item": {
+        "@type": "Thing",
+        "name": "Suspicious App Internet Access Blocking",
+        "description": "Restricts suspicious app traffic via CloFix DNS/IP",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 32,
+      "item": {
+        "@type": "Thing",
+        "name": "Per-App Wi-Fi Access Blocking",
+        "description": "Wi-Fi DNS/IP filtering through CloFix VPN",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 33,
+      "item": {
+        "@type": "Thing",
+        "name": "Per-App Mobile Data Access Blocking",
+        "description": "Mobile-data DNS/IP filtering through CloFix VPN",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 34,
+      "item": {
+        "@type": "Thing",
+        "name": "Untrusted App Network Isolation",
+        "description": "Isolates untrusted destinations via blocklists",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 35,
+      "item": {
+        "@type": "Thing",
+        "name": "App-Specific Domain Blocking",
+        "description": "Domain blocks on app traffic through VPN DNS",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 36,
+      "item": {
+        "@type": "Thing",
+        "name": "App-Specific IP Blocking",
+        "description": "IP drops on app traffic through VPN routes",
+        "additionalType": "Application"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 37,
+      "item": {
+        "@type": "Thing",
+        "name": "Privacy Risk Assessment",
+        "description": "Aggregates privacy risk signals",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 38,
+      "item": {
+        "@type": "Thing",
+        "name": "Privacy Auditor",
+        "description": "Audits sensitive permission declarations",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 39,
+      "item": {
+        "@type": "Thing",
+        "name": "Camera Microphone Permission Audit",
+        "description": "Lists apps with camera or mic grants",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 40,
+      "item": {
+        "@type": "Thing",
+        "name": "Location Tracing Guard",
+        "description": "Location-telemetry DNS, permission audit, and settings guide",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 41,
+      "item": {
+        "@type": "Thing",
+        "name": "Clipboard Privacy Guidance",
+        "description": "Guidance only - does not read clipboard",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 42,
+      "item": {
+        "@type": "Thing",
+        "name": "Personal Data Exposure Risk",
+        "description": "Heuristic exposure from permission sets",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 43,
+      "item": {
+        "@type": "Thing",
+        "name": "Sensitive Domain Connection Blocking",
+        "description": "Blocks sensitive or exfil-style hosts",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 44,
+      "item": {
+        "@type": "Thing",
+        "name": "Tracking Domain Blocking",
+        "description": "Blocks tracker hosts with Ad & Tracker",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 45,
+      "item": {
+        "@type": "Thing",
+        "name": "Device Configuration Security",
+        "description": "Audits ADB and unknown-sources settings",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 46,
+      "item": {
+        "@type": "Thing",
+        "name": "Screen Lock Encryption Audit",
+        "description": "Checks keyguard and lock-screen security",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 47,
+      "item": {
+        "@type": "Thing",
+        "name": "Advertising Network Blocking",
+        "description": "Blocks ad network hosts",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 48,
+      "item": {
+        "@type": "Thing",
+        "name": "Analytics Endpoint Blocking",
+        "description": "Blocks analytics and telemetry endpoints",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 49,
+      "item": {
+        "@type": "Thing",
+        "name": "Known Data Collection Endpoint Blocking",
+        "description": "Blocks known data-collection hosts",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 50,
+      "item": {
+        "@type": "Thing",
+        "name": "App-Specific Tracker Blocking",
+        "description": "Tracker blocks on app VPN traffic",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 51,
+      "item": {
+        "@type": "Thing",
+        "name": "Background Network Access Blocking",
+        "description": "Background DNS/IP via CloFix VPN filter",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 52,
+      "item": {
+        "@type": "Thing",
+        "name": "Custom Privacy Filtering Rules",
+        "description": "Custom privacy domain blocks",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 53,
+      "item": {
+        "@type": "Thing",
+        "name": "Microphone Hard Protection",
+        "description": "Monitor and mic guidance; hard mute only if platform supports",
+        "additionalType": "Privacy"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 54,
+      "item": {
+        "@type": "Thing",
+        "name": "SMS Scam Analysis",
+        "description": "Analyzes user-shared SMS text for scam language",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 55,
+      "item": {
+        "@type": "Thing",
+        "name": "Smishing URL Blocking",
+        "description": "Checks SMS phishing URLs in shared text",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 56,
+      "item": {
+        "@type": "Thing",
+        "name": "QR Phishing URL Blocking",
+        "description": "Checks decoded QR URLs against phishing lists",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 57,
+      "item": {
+        "@type": "Thing",
+        "name": "Banking Phishing Domain Blocking",
+        "description": "Blocks fake banking hosts",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 58,
+      "item": {
+        "@type": "Thing",
+        "name": "Fake Payment Website Blocking",
+        "description": "Blocks fraudulent payment hosts and links",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 59,
+      "item": {
+        "@type": "Thing",
+        "name": "Known OTP Scam Link Blocking",
+        "description": "OTP scam language and links - never silent OTP read",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 60,
+      "item": {
+        "@type": "Thing",
+        "name": "Social Engineering Risk Analysis",
+        "description": "Urgency and pressure language in shared text",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 61,
+      "item": {
+        "@type": "Thing",
+        "name": "Known Scam Domain Blocking",
+        "description": "EN and Bangla scam domains and keywords",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 62,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious Redirect Destination Blocking",
+        "description": "Multi-redirect URL pattern analysis",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 63,
+      "item": {
+        "@type": "Thing",
+        "name": "Credential Phishing URL Blocking",
+        "description": "Credential-harvest phishing hosts",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 64,
+      "item": {
+        "@type": "Thing",
+        "name": "Fake Shopping Website Blocking",
+        "description": "Fake storefront and shopping phishing hosts",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 65,
+      "item": {
+        "@type": "Thing",
+        "name": "Known Fraud Infrastructure Blocking",
+        "description": "Known fraud infrastructure hosts and IPs",
+        "additionalType": "Scam"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 66,
+      "item": {
+        "@type": "Thing",
+        "name": "Real-Time Threat Rule Enforcement",
+        "description": "Aggregates local TI for live DNS/IP enforcement",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 67,
+      "item": {
+        "@type": "Thing",
+        "name": "Offline Threat Blocklist Enforcement",
+        "description": "Serves offline domain and IP indicators",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 68,
+      "item": {
+        "@type": "Thing",
+        "name": "AI Threat Analysis",
+        "description": "Local heuristic classifier - not a remote LLM",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 69,
+      "item": {
+        "@type": "Thing",
+        "name": "Behavioral Anomaly Scoring",
+        "description": "Scores verified findings only",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 70,
+      "item": {
+        "@type": "Thing",
+        "name": "Threat Correlation",
+        "description": "Correlates findings by host and engine",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 71,
+      "item": {
+        "@type": "Thing",
+        "name": "Explainable Threat Decisions",
+        "description": "Human-readable decision text",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 72,
+      "item": {
+        "@type": "Thing",
+        "name": "False Positive Management",
+        "description": "User-suppressed indicators locally",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 73,
+      "item": {
+        "@type": "Thing",
+        "name": "Signed Threat Rule Updates",
+        "description": "Applies only Ed25519-verified packs",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 74,
+      "item": {
+        "@type": "Thing",
+        "name": "Emergency Threat Rule Deployment",
+        "description": "Heightened emergency block posture",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 75,
+      "item": {
+        "@type": "Thing",
+        "name": "Threat Indicator-Based Blocking",
+        "description": "Blocks hosts matching local threat indicators",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 76,
+      "item": {
+        "@type": "Thing",
+        "name": "High-Confidence Threat Auto-Blocking",
+        "description": "Auto-blocks high-confidence malware and phishing hosts",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 77,
+      "item": {
+        "@type": "Thing",
+        "name": "User-Approved Custom Blocking",
+        "description": "User-approved custom domain and IP entries",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 78,
+      "item": {
+        "@type": "Thing",
+        "name": "Threat Rule Rollback Protection",
+        "description": "Keeps previous rule snapshot for safe rollback",
+        "additionalType": "Threat intel"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 79,
+      "item": {
+        "@type": "Thing",
+        "name": "Android Security Patch Audit",
+        "description": "Reads SECURITY_PATCH property",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 80,
+      "item": {
+        "@type": "Thing",
+        "name": "Root Device Integrity Risk",
+        "description": "Heuristic su and binary presence",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 81,
+      "item": {
+        "@type": "Thing",
+        "name": "Developer Options Debugging Risk",
+        "description": "Checks whether ADB is enabled",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 82,
+      "item": {
+        "@type": "Thing",
+        "name": "USB Protection Mode",
+        "description": "Monitors USB and ADB risk; guides hardening",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 83,
+      "item": {
+        "@type": "Thing",
+        "name": "Security Incident Response",
+        "description": "Guided incident playbooks",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 84,
+      "item": {
+        "@type": "Thing",
+        "name": "Emergency Network Lockdown",
+        "description": "Heightened lockdown and alerting mode",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 85,
+      "item": {
+        "@type": "Thing",
+        "name": "Security Alert Notification",
+        "description": "Queues security alerts for UI and OS",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 86,
+      "item": {
+        "@type": "Thing",
+        "name": "Security Health Score",
+        "description": "Score from verified findings only",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 87,
+      "item": {
+        "@type": "Thing",
+        "name": "Emergency App Internet Blocking",
+        "description": "Emergency DNS/IP lockdown via CloFix VPN",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 88,
+      "item": {
+        "@type": "Thing",
+        "name": "Emergency Malicious Domain Blocking",
+        "description": "Forces malicious-domain DNS blocking",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 89,
+      "item": {
+        "@type": "Thing",
+        "name": "Emergency Tracker Blocking",
+        "description": "Forces tracker and ad DNS blocking",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 90,
+      "item": {
+        "@type": "Thing",
+        "name": "User-Controlled Network Access Restriction",
+        "description": "User toggle for CloFix VPN DNS restriction",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 91,
+      "item": {
+        "@type": "Thing",
+        "name": "VPN Always-On Protection Support",
+        "description": "Guides Android Always-on VPN for CloFix",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 92,
+      "item": {
+        "@type": "Thing",
+        "name": "VPN Lockdown Mode Integration",
+        "description": "Guides block connections without VPN",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 93,
+      "item": {
+        "@type": "Thing",
+        "name": "Protection Against DNS Rule Tampering",
+        "description": "Rejects unsigned rule packs",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 94,
+      "item": {
+        "@type": "Thing",
+        "name": "Security Rule Integrity Enforcement",
+        "description": "Signature-valid rule application only",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 95,
+      "item": {
+        "@type": "Thing",
+        "name": "Unauthorized Local Configuration Change Prevention",
+        "description": "Protection prefs gated by in-app controls",
+        "additionalType": "Device"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 96,
+      "item": {
+        "@type": "Thing",
+        "name": "Porn / Adult Protection",
+        "description": "Blocks adult hosts when Adult Protection is on",
+        "additionalType": "Family"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "CloFix Shield browser protections (43)",
+  "description": "Complete list of CloFix Shield Firefox and Chrome browser protections.",
+  "numberOfItems": 43,
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "url": "https://clofix.com/clofix-shield#features-browser",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Thing",
+        "name": "Ad & Tracker Blocking",
+        "description": "Blocks advertising and tracker network requests",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Thing",
+        "name": "Phishing Protection",
+        "description": "Blocks known phishing destinations",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious Website Blocking",
+        "description": "Blocks malware and malicious sites",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Thing",
+        "name": "Cross-site Tracking",
+        "description": "Hardens cross-site tracking paths",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Thing",
+        "name": "Cryptojacking Protection",
+        "description": "Blocks mining and crypto-jacking scripts and hosts",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious Script Blocking",
+        "description": "Stops dangerous script patterns",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "Thing",
+        "name": "Pop-up & Redirect Protection",
+        "description": "Stops abusive pop-ups and redirect chains",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "Thing",
+        "name": "Dangerous Download Protection",
+        "description": "Warns on risky download destinations",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+        "@type": "Thing",
+        "name": "Browser Fingerprint Protection",
+        "description": "Reduces fingerprinting surface",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "Thing",
+        "name": "WebRTC IP Leak Protection",
+        "description": "Limits WebRTC IP exposure",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "Thing",
+        "name": "Tracking URL Cleaner",
+        "description": "Strips tracking parameters from URLs",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious Form Protection",
+        "description": "Detects risky credential and form traps",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "item": {
+        "@type": "Thing",
+        "name": "Fake Login Detection",
+        "description": "Flags brand lookalike login pages",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "item": {
+        "@type": "Thing",
+        "name": "Clickjacking Protection",
+        "description": "Hardens against UI redress attacks",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "item": {
+        "@type": "Thing",
+        "name": "Browser Notification Protection",
+        "description": "Guards abusive notification prompts",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "item": {
+        "@type": "Thing",
+        "name": "Malvertising Protection",
+        "description": "Blocks malicious ad delivery paths",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "item": {
+        "@type": "Thing",
+        "name": "HTTPS Upgrade",
+        "description": "Upgrades eligible requests to HTTPS",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "item": {
+        "@type": "Thing",
+        "name": "Web Beacons Blocking",
+        "description": "Blocks tracking pixels and beacons",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "item": {
+        "@type": "Thing",
+        "name": "Suspicious Extension Monitoring",
+        "description": "Reviews other extensions for risk signals",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "item": {
+        "@type": "Thing",
+        "name": "Privacy Leak Protection",
+        "description": "Reduces common privacy leak vectors",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
+      "item": {
+        "@type": "Thing",
+        "name": "Clipboard Hijack Detection",
+        "description": "Detects clipboard abuse patterns",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "item": {
+        "@type": "Thing",
+        "name": "Password Reuse & Leak Warning",
+        "description": "Optional reuse and leak warnings",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "item": {
+        "@type": "Thing",
+        "name": "File / Picture Guard",
+        "description": "Scans embeds for script, URL, and tracker payloads",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "item": {
+        "@type": "Thing",
+        "name": "Private Network Access Guard",
+        "description": "Blocks public pages from probing private nets",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 25,
+      "item": {
+        "@type": "Thing",
+        "name": "OAuth Phishing Protection",
+        "description": "Guards against OAuth consent phishing",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 26,
+      "item": {
+        "@type": "Thing",
+        "name": "Homograph Domain Protection",
+        "description": "Detects lookalike Unicode domains",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 27,
+      "item": {
+        "@type": "Thing",
+        "name": "QR Code Phishing Protection",
+        "description": "Checks QR-driven navigations",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 28,
+      "item": {
+        "@type": "Thing",
+        "name": "Browser Permission Guard",
+        "description": "Watches sensitive permission prompts",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 29,
+      "item": {
+        "@type": "Thing",
+        "name": "WebSocket Threat Protection",
+        "description": "Blocks abusive WebSocket destinations",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 30,
+      "item": {
+        "@type": "Thing",
+        "name": "Service Worker Abuse Detection",
+        "description": "Detects abusive service-worker patterns",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 31,
+      "item": {
+        "@type": "Thing",
+        "name": "Fake CAPTCHA Protection",
+        "description": "Flags fake CAPTCHA social-engineering pages",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 32,
+      "item": {
+        "@type": "Thing",
+        "name": "Fake Browser Update Protection",
+        "description": "Blocks fake update scareware pages",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 33,
+      "item": {
+        "@type": "Thing",
+        "name": "Banking Protection Mode",
+        "description": "Heightened posture for banking sessions",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 34,
+      "item": {
+        "@type": "Thing",
+        "name": "Payment Redirect Protection",
+        "description": "Guards payment redirect abuse",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 35,
+      "item": {
+        "@type": "Thing",
+        "name": "Sensitive Upload Protection",
+        "description": "Warns on risky sensitive uploads",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 36,
+      "item": {
+        "@type": "Thing",
+        "name": "Image Metadata Protection",
+        "description": "Helps reduce image metadata exposure",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 37,
+      "item": {
+        "@type": "Thing",
+        "name": "File Signature Verification",
+        "description": "Checks file signatures for mismatch risk",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 38,
+      "item": {
+        "@type": "Thing",
+        "name": "SVG Threat Protection",
+        "description": "Blocks hostile SVG payloads",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 39,
+      "item": {
+        "@type": "Thing",
+        "name": "Browser Storage Risk Detection",
+        "description": "Flags abusive storage patterns",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 40,
+      "item": {
+        "@type": "Thing",
+        "name": "Tabnabbing Protection",
+        "description": "Hardens against tabnabbing",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 41,
+      "item": {
+        "@type": "Thing",
+        "name": "AI Scam Website Detection",
+        "description": "Heuristic AI scam page detection",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 42,
+      "item": {
+        "@type": "Thing",
+        "name": "Threat Intelligence Protection",
+        "description": "Applies synced CloFix threat intel rules",
+        "additionalType": "Browser"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 43,
+      "item": {
+        "@type": "Thing",
+        "name": "Website Security Inspector",
+        "description": "Auto and deep site inspection reports",
+        "additionalType": "Browser"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "CloFix Shield signed rule feeds (15)",
+  "description": "Complete list of signed CloFix threat-intel rule feeds used by Shield.",
+  "numberOfItems": 15,
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "url": "https://clofix.com/clofix-shield#features-rules",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Thing",
+        "name": "Malware",
+        "description": "Known malware, C2, and malicious site hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Thing",
+        "name": "Phishing",
+        "description": "Fake login and credential-theft hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Thing",
+        "name": "Ads & trackers",
+        "description": "Ad and tracker hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious IPs",
+        "description": "Exact IPv4 or compact CIDR drops",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Thing",
+        "name": "Adult content",
+        "description": "Adult hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "Thing",
+        "name": "Location tracing",
+        "description": "Location SDK and telemetry hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "Thing",
+        "name": "Cryptomining",
+        "description": "Miner hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "Thing",
+        "name": "Malicious downloads",
+        "description": "Crack and malicious download hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+        "@type": "Thing",
+        "name": "Analytics",
+        "description": "Analytics and telemetry endpoints",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "Thing",
+        "name": "Spyware",
+        "description": "Spyware communication hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "Thing",
+        "name": "Stalkerware",
+        "description": "Stalkerware monitoring hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "item": {
+        "@type": "Thing",
+        "name": "Scam",
+        "description": "Known scam website hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "item": {
+        "@type": "Thing",
+        "name": "Payment fraud",
+        "description": "Fake payment and checkout hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "item": {
+        "@type": "Thing",
+        "name": "Ransomware",
+        "description": "Ransomware C2 and payment hosts",
+        "additionalType": "Rules"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "item": {
+        "@type": "Thing",
+        "name": "Scam keywords",
+        "description": "EN and Bangla keyword match for shared text or URLs",
+        "additionalType": "Rules"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "CloFix Shield all features (154)",
+  "description": "Combined Android, browser, and rule-feed feature catalog for CloFix Shield.",
+  "numberOfItems": 154,
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "url": "https://clofix.com/clofix-shield#cs-feature-index",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VPN Firewall"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "DNS Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Phishing Guard"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Malicious IP Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Domain Reputation"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Network Traffic Analysis"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Suspicious Domain Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "C2 Domain Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "DNS Tunneling Detection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Network Anomaly"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Wi-Fi Security Assessment"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Ad & Tracker Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Malicious Website Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Cryptomining Domain Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Malicious Download URL Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "name": "Custom Domain Blocklist"
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "name": "Custom IP Blocklist"
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "name": "Known Malware Network Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "name": "APK Static Analysis"
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "name": "Application Reputation"
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
+      "name": "App Risk Scanner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "name": "Permission Risk Detection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "name": "Spyware Communication Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "name": "Stalkerware Network Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 25,
+      "name": "Ransomware Risk Indicators"
+    },
+    {
+      "@type": "ListItem",
+      "position": 26,
+      "name": "Sideloaded App Risk Detection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 27,
+      "name": "Application Update Risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 28,
+      "name": "Accessibility Abuse Risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 29,
+      "name": "Overlay Attack Risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 30,
+      "name": "Malicious App Server Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 31,
+      "name": "Suspicious App Internet Access Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 32,
+      "name": "Per-App Wi-Fi Access Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 33,
+      "name": "Per-App Mobile Data Access Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 34,
+      "name": "Untrusted App Network Isolation"
+    },
+    {
+      "@type": "ListItem",
+      "position": 35,
+      "name": "App-Specific Domain Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 36,
+      "name": "App-Specific IP Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 37,
+      "name": "Privacy Risk Assessment"
+    },
+    {
+      "@type": "ListItem",
+      "position": 38,
+      "name": "Privacy Auditor"
+    },
+    {
+      "@type": "ListItem",
+      "position": 39,
+      "name": "Camera Microphone Permission Audit"
+    },
+    {
+      "@type": "ListItem",
+      "position": 40,
+      "name": "Location Tracing Guard"
+    },
+    {
+      "@type": "ListItem",
+      "position": 41,
+      "name": "Clipboard Privacy Guidance"
+    },
+    {
+      "@type": "ListItem",
+      "position": 42,
+      "name": "Personal Data Exposure Risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 43,
+      "name": "Sensitive Domain Connection Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 44,
+      "name": "Tracking Domain Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 45,
+      "name": "Device Configuration Security"
+    },
+    {
+      "@type": "ListItem",
+      "position": 46,
+      "name": "Screen Lock Encryption Audit"
+    },
+    {
+      "@type": "ListItem",
+      "position": 47,
+      "name": "Advertising Network Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 48,
+      "name": "Analytics Endpoint Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 49,
+      "name": "Known Data Collection Endpoint Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 50,
+      "name": "App-Specific Tracker Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 51,
+      "name": "Background Network Access Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 52,
+      "name": "Custom Privacy Filtering Rules"
+    },
+    {
+      "@type": "ListItem",
+      "position": 53,
+      "name": "Microphone Hard Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 54,
+      "name": "SMS Scam Analysis"
+    },
+    {
+      "@type": "ListItem",
+      "position": 55,
+      "name": "Smishing URL Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 56,
+      "name": "QR Phishing URL Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 57,
+      "name": "Banking Phishing Domain Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 58,
+      "name": "Fake Payment Website Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 59,
+      "name": "Known OTP Scam Link Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 60,
+      "name": "Social Engineering Risk Analysis"
+    },
+    {
+      "@type": "ListItem",
+      "position": 61,
+      "name": "Known Scam Domain Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 62,
+      "name": "Malicious Redirect Destination Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 63,
+      "name": "Credential Phishing URL Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 64,
+      "name": "Fake Shopping Website Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 65,
+      "name": "Known Fraud Infrastructure Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 66,
+      "name": "Real-Time Threat Rule Enforcement"
+    },
+    {
+      "@type": "ListItem",
+      "position": 67,
+      "name": "Offline Threat Blocklist Enforcement"
+    },
+    {
+      "@type": "ListItem",
+      "position": 68,
+      "name": "AI Threat Analysis"
+    },
+    {
+      "@type": "ListItem",
+      "position": 69,
+      "name": "Behavioral Anomaly Scoring"
+    },
+    {
+      "@type": "ListItem",
+      "position": 70,
+      "name": "Threat Correlation"
+    },
+    {
+      "@type": "ListItem",
+      "position": 71,
+      "name": "Explainable Threat Decisions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 72,
+      "name": "False Positive Management"
+    },
+    {
+      "@type": "ListItem",
+      "position": 73,
+      "name": "Signed Threat Rule Updates"
+    },
+    {
+      "@type": "ListItem",
+      "position": 74,
+      "name": "Emergency Threat Rule Deployment"
+    },
+    {
+      "@type": "ListItem",
+      "position": 75,
+      "name": "Threat Indicator-Based Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 76,
+      "name": "High-Confidence Threat Auto-Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 77,
+      "name": "User-Approved Custom Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 78,
+      "name": "Threat Rule Rollback Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 79,
+      "name": "Android Security Patch Audit"
+    },
+    {
+      "@type": "ListItem",
+      "position": 80,
+      "name": "Root Device Integrity Risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 81,
+      "name": "Developer Options Debugging Risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 82,
+      "name": "USB Protection Mode"
+    },
+    {
+      "@type": "ListItem",
+      "position": 83,
+      "name": "Security Incident Response"
+    },
+    {
+      "@type": "ListItem",
+      "position": 84,
+      "name": "Emergency Network Lockdown"
+    },
+    {
+      "@type": "ListItem",
+      "position": 85,
+      "name": "Security Alert Notification"
+    },
+    {
+      "@type": "ListItem",
+      "position": 86,
+      "name": "Security Health Score"
+    },
+    {
+      "@type": "ListItem",
+      "position": 87,
+      "name": "Emergency App Internet Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 88,
+      "name": "Emergency Malicious Domain Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 89,
+      "name": "Emergency Tracker Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 90,
+      "name": "User-Controlled Network Access Restriction"
+    },
+    {
+      "@type": "ListItem",
+      "position": 91,
+      "name": "VPN Always-On Protection Support"
+    },
+    {
+      "@type": "ListItem",
+      "position": 92,
+      "name": "VPN Lockdown Mode Integration"
+    },
+    {
+      "@type": "ListItem",
+      "position": 93,
+      "name": "Protection Against DNS Rule Tampering"
+    },
+    {
+      "@type": "ListItem",
+      "position": 94,
+      "name": "Security Rule Integrity Enforcement"
+    },
+    {
+      "@type": "ListItem",
+      "position": 95,
+      "name": "Unauthorized Local Configuration Change Prevention"
+    },
+    {
+      "@type": "ListItem",
+      "position": 96,
+      "name": "Porn / Adult Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 97,
+      "name": "Ad & Tracker Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 98,
+      "name": "Phishing Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 99,
+      "name": "Malicious Website Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 100,
+      "name": "Cross-site Tracking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 101,
+      "name": "Cryptojacking Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 102,
+      "name": "Malicious Script Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 103,
+      "name": "Pop-up & Redirect Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 104,
+      "name": "Dangerous Download Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 105,
+      "name": "Browser Fingerprint Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 106,
+      "name": "WebRTC IP Leak Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 107,
+      "name": "Tracking URL Cleaner"
+    },
+    {
+      "@type": "ListItem",
+      "position": 108,
+      "name": "Malicious Form Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 109,
+      "name": "Fake Login Detection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 110,
+      "name": "Clickjacking Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 111,
+      "name": "Browser Notification Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 112,
+      "name": "Malvertising Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 113,
+      "name": "HTTPS Upgrade"
+    },
+    {
+      "@type": "ListItem",
+      "position": 114,
+      "name": "Web Beacons Blocking"
+    },
+    {
+      "@type": "ListItem",
+      "position": 115,
+      "name": "Suspicious Extension Monitoring"
+    },
+    {
+      "@type": "ListItem",
+      "position": 116,
+      "name": "Privacy Leak Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 117,
+      "name": "Clipboard Hijack Detection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 118,
+      "name": "Password Reuse & Leak Warning"
+    },
+    {
+      "@type": "ListItem",
+      "position": 119,
+      "name": "File / Picture Guard"
+    },
+    {
+      "@type": "ListItem",
+      "position": 120,
+      "name": "Private Network Access Guard"
+    },
+    {
+      "@type": "ListItem",
+      "position": 121,
+      "name": "OAuth Phishing Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 122,
+      "name": "Homograph Domain Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 123,
+      "name": "QR Code Phishing Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 124,
+      "name": "Browser Permission Guard"
+    },
+    {
+      "@type": "ListItem",
+      "position": 125,
+      "name": "WebSocket Threat Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 126,
+      "name": "Service Worker Abuse Detection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 127,
+      "name": "Fake CAPTCHA Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 128,
+      "name": "Fake Browser Update Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 129,
+      "name": "Banking Protection Mode"
+    },
+    {
+      "@type": "ListItem",
+      "position": 130,
+      "name": "Payment Redirect Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 131,
+      "name": "Sensitive Upload Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 132,
+      "name": "Image Metadata Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 133,
+      "name": "File Signature Verification"
+    },
+    {
+      "@type": "ListItem",
+      "position": 134,
+      "name": "SVG Threat Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 135,
+      "name": "Browser Storage Risk Detection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 136,
+      "name": "Tabnabbing Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 137,
+      "name": "AI Scam Website Detection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 138,
+      "name": "Threat Intelligence Protection"
+    },
+    {
+      "@type": "ListItem",
+      "position": 139,
+      "name": "Website Security Inspector"
+    },
+    {
+      "@type": "ListItem",
+      "position": 140,
+      "name": "Malware"
+    },
+    {
+      "@type": "ListItem",
+      "position": 141,
+      "name": "Phishing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 142,
+      "name": "Ads & trackers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 143,
+      "name": "Malicious IPs"
+    },
+    {
+      "@type": "ListItem",
+      "position": 144,
+      "name": "Adult content"
+    },
+    {
+      "@type": "ListItem",
+      "position": 145,
+      "name": "Location tracing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 146,
+      "name": "Cryptomining"
+    },
+    {
+      "@type": "ListItem",
+      "position": 147,
+      "name": "Malicious downloads"
+    },
+    {
+      "@type": "ListItem",
+      "position": 148,
+      "name": "Analytics"
+    },
+    {
+      "@type": "ListItem",
+      "position": 149,
+      "name": "Spyware"
+    },
+    {
+      "@type": "ListItem",
+      "position": 150,
+      "name": "Stalkerware"
+    },
+    {
+      "@type": "ListItem",
+      "position": 151,
+      "name": "Scam"
+    },
+    {
+      "@type": "ListItem",
+      "position": 152,
+      "name": "Payment fraud"
+    },
+    {
+      "@type": "ListItem",
+      "position": 153,
+      "name": "Ransomware"
+    },
+    {
+      "@type": "ListItem",
+      "position": 154,
+      "name": "Scam keywords"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- CloFix shared header. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<header class="header notranslate" role="banner" itemscope itemtype="https://schema.org/WPHeader" translate="no">
+  <div class="container">
+    <div class="header__wrapper">
+      <a href="/" class="c-logo" itemscope itemtype="https://schema.org/Organization" aria-label="CloFix Home">
+        <img src="img/logo.png"
+             alt="CloFix"
+             class="c-logo__img"
+             itemprop="logo"
+             width="150"
+             height="45"
+             decoding="async">
+        <span class="c-logo__tagline" itemprop="description" data-i18n="nav.tagline">Global WAF</span>
+      </a>
+
+      <nav class="c-nav" role="navigation" aria-label="Main Navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+        <button class="c-nav__toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navContent">
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+        </button>
+
+        <div class="c-nav__content" id="navContent">
+          <ul class="c-list c-list--flex">
+            <li class="c-list__item">
+              <a href="/" class="c-link c-link--list" itemprop="url" data-i18n="nav.home"><span itemprop="name">Home</span></a>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="productDropdown">
+                <span data-i18n="nav.product">Product</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="productDropdown" role="menu" aria-label="Product Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix WAF</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link" data-i18n="nav.overview">Overview</a>
+                      <a role="menuitem" href="/features" class="c-dropdown__mega-link" data-i18n="nav.features">Features</a>
+                      <a role="menuitem" href="/pricing" class="c-dropdown__mega-link" data-i18n="nav.pricing">Pricing</a>
+                      <a role="menuitem" href="/free-trial" class="c-dropdown__mega-link" data-i18n="nav.free_trial">Free Trial</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.platform">Platform</h4>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-agent" class="c-dropdown__mega-link">Nano Agent</a>
+                      <a role="menuitem" href="/clofix-api" class="c-dropdown__mega-link">Core API</a>
+                      <a role="menuitem" href="/features/clofix-load-balancer/" class="c-dropdown__mega-link">Load Balancer</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="servicesDropdown">
+                <span data-i18n="nav.services">Services</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="servicesDropdown" role="menu" aria-label="Services Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.core_services">Core Services</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link">CloFix WAF</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/services" class="c-dropdown__mega-link" data-i18n="nav.all_services">All Services</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.engineering">Engineering</h4>
+                      <a role="menuitem" href="/software-development" class="c-dropdown__mega-link" data-i18n="nav.software_dev">Software Development</a>
+                      <a role="menuitem" href="/devsecops" class="c-dropdown__mega-link">DevSecOps</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.managed">Managed Services</h4>
+                      <a role="menuitem" href="/devops-support" class="c-dropdown__mega-link" data-i18n="nav.devops_manage">DevOps Manage Service</a>
+                      <a role="menuitem" href="/cloud-management" class="c-dropdown__mega-link" data-i18n="nav.cloud_manage">Cloud Infra Manage Service</a>
+                      <a role="menuitem" href="/infrastructure-management" class="c-dropdown__mega-link" data-i18n="nav.infrastructure">Infrastructure</a>
+                      <a role="menuitem" href="/free-consultancy" class="c-dropdown__mega-link">Free Consultancy</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="resourcesDropdown">
+                <span data-i18n="nav.resources">Resources</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="resourcesDropdown" role="menu" aria-label="Resources Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.learn">Learn</h4>
+                      <a role="menuitem" href="/event" class="c-dropdown__mega-link" data-i18n="nav.free_event">Free Event</a>
+                      <a role="menuitem" href="/documentation" class="c-dropdown__mega-link" data-i18n="nav.docs_hub">Documentation Hub</a>
+                      <a role="menuitem" href="/blogs" class="c-dropdown__mega-link" data-i18n="nav.blogs">Blogs</a>
+                      <a role="menuitem" href="/our-insights" class="c-dropdown__mega-link" data-i18n="nav.insights">Our Insights</a>
+                      <a role="menuitem" href="/faq" class="c-dropdown__mega-link" data-i18n="nav.faq">FAQ</a>
+                      <a role="menuitem" href="/support" class="c-dropdown__mega-link" data-i18n="nav.support">Support</a>
+                      <a role="menuitem" href="/case-study" class="c-dropdown__mega-link" data-i18n="nav.case_study">Case Study</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.documentation">Documentation</h4>
+                      <a role="menuitem" href="/clofix-waf-requst-workflow" class="c-dropdown__mega-link">WAF Workflow</a>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
+                      <a role="menuitem" href="/clofix-cloud-features" class="c-dropdown__mega-link">CloFix Cloud Features</a>
+                      <a role="menuitem" href="/clofix-lua-script" class="c-dropdown__mega-link">LUA Script</a>
+                      <a role="menuitem" href="/clofix-js-script" class="c-dropdown__mega-link">JS Script</a>
+                      <a role="menuitem" href="/clofix-crs" class="c-dropdown__mega-link">CRS Script</a>
+                      <a role="menuitem" href="/clofix-wasm" class="c-dropdown__mega-link">WASM</a>
+                      <a role="menuitem" href="/clofix-cadre-script" class="c-dropdown__mega-link">CADRE Script</a>
+                      <a role="menuitem" href="/clofix-ai-protection-engine" class="c-dropdown__mega-link">AI Protection Engine</a>
+                      <a role="menuitem" href="/clofix-api-security-engine" class="c-dropdown__mega-link">API Security Engine</a>
+                      <a role="menuitem" href="/clofix-bot-management-engine" class="c-dropdown__mega-link">Bot Management Engine</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.tools">Tools</h4>
+                      <a role="menuitem" href="/cve" class="c-dropdown__mega-link">CVE Checker</a>
+                      <a role="menuitem" href="/waf-setup" class="c-dropdown__mega-link">WAF Setup</a>
+                      <a role="menuitem" href="/dns" class="c-dropdown__mega-link">DNS Checker</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="companyDropdown">
+                <span data-i18n="nav.company">Company</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="companyDropdown" role="menu" aria-label="Company Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix</h4>
+                      <a role="menuitem" href="/about" class="c-dropdown__mega-link" data-i18n="nav.about">About Us</a>
+                      <a role="menuitem" href="/careers" class="c-dropdown__mega-link" data-i18n="nav.careers">Careers</a>
+                      <a role="menuitem" href="/contact" class="c-dropdown__mega-link" data-i18n="nav.contact">Contact</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.partners_title">Partners</h4>
+                      <a role="menuitem" href="/our-clients" class="c-dropdown__mega-link" data-i18n="nav.our_clients">Our Clients</a>
+                      <a role="menuitem" href="/our-partners" class="c-dropdown__mega-link" data-i18n="nav.our_partners">Our Partners</a>
+                      <a role="menuitem" href="/partner" class="c-dropdown__mega-link" data-i18n="nav.become_partner">Become A Partner</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+          <div class="cf-header-aside">
+            <div class="cf-header-contact" aria-label="Contact CloFix">
+              <a class="cf-header-contact__item" href="tel:+8801850603126" title="Phone">
+                <span class="cf-header-contact__icon" aria-hidden="true">📞</span>
+                <span class="cf-header-contact__value">01850603126</span>
+              </a>
+              <span class="cf-header-contact__sep" aria-hidden="true"></span>
+              <a class="cf-header-contact__item" href="mailto:support@clofix.com" title="Email">
+                <span class="cf-header-contact__icon" aria-hidden="true">✉️</span>
+                <span class="cf-header-contact__value">support@clofix.com</span>
+              </a>
+            </div>
+            <div class="cf-header-ctas">
+              <a href="/contact" class="ticket-button c-button c-button--small c-button--primary" data-i18n="nav.contact">Contact</a>
+              <a href="/free-trial" class="ticket-button c-button c-button--small c-button--secondary" data-i18n="nav.free_trial">Free Trial</a>
+              <div class="cf-lang" data-i18n-ignore>
+                <button type="button" class="cf-lang__btn" id="langToggle" aria-expanded="false" aria-haspopup="listbox" aria-controls="langMenu" aria-label="Language: English, United States">
+                  <span class="cf-lang__current-flag" aria-hidden="true">🇺🇸</span>
+                  <span class="cf-lang__current-code">EN</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <div class="cf-lang__menu" id="langMenu" role="listbox" aria-label="Language">
+                  <button type="button" class="cf-lang__option" role="option" data-lang="en" lang="en" aria-current="true" aria-label="English, United States, +1"><span class="cf-lang__flag" aria-hidden="true">🇺🇸</span><span class="cf-lang__label">English</span><span class="cf-lang__dial">+1</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="zh" lang="zh" aria-label="中文 (Chinese), China, +86"><span class="cf-lang__flag" aria-hidden="true">🇨🇳</span><span class="cf-lang__label">中文 (Chinese)</span><span class="cf-lang__dial">+86</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="es" lang="es" aria-label="Español (Spanish), Spain, +34"><span class="cf-lang__flag" aria-hidden="true">🇪🇸</span><span class="cf-lang__label">Español (Spanish)</span><span class="cf-lang__dial">+34</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="hi" lang="hi" aria-label="हिन्दी (Hindi), India, +91"><span class="cf-lang__flag" aria-hidden="true">🇮🇳</span><span class="cf-lang__label">हिन्दी (Hindi)</span><span class="cf-lang__dial">+91</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ar" lang="ar" aria-label="العربية (Arabic), Saudi Arabia, +966"><span class="cf-lang__flag" aria-hidden="true">🇸🇦</span><span class="cf-lang__label">العربية (Arabic)</span><span class="cf-lang__dial">+966</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="bn" lang="bn" aria-label="বাংলা (Bangla), Bangladesh, +880"><span class="cf-lang__flag" aria-hidden="true">🇧🇩</span><span class="cf-lang__label">বাংলা (Bangla)</span><span class="cf-lang__dial">+880</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="pt" lang="pt" aria-label="Português (Portuguese), Brazil, +55"><span class="cf-lang__flag" aria-hidden="true">🇧🇷</span><span class="cf-lang__label">Português (Portuguese)</span><span class="cf-lang__dial">+55</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ru" lang="ru" aria-label="Русский (Russian), Russia, +7"><span class="cf-lang__flag" aria-hidden="true">🇷🇺</span><span class="cf-lang__label">Русский (Russian)</span><span class="cf-lang__dial">+7</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ja" lang="ja" aria-label="日本語 (Japanese), Japan, +81"><span class="cf-lang__flag" aria-hidden="true">🇯🇵</span><span class="cf-lang__label">日本語 (Japanese)</span><span class="cf-lang__dial">+81</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="fr" lang="fr" aria-label="Français (French), France, +33"><span class="cf-lang__flag" aria-hidden="true">🇫🇷</span><span class="cf-lang__label">Français (French)</span><span class="cf-lang__dial">+33</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="de" lang="de" aria-label="Deutsch (German), Germany, +49"><span class="cf-lang__flag" aria-hidden="true">🇩🇪</span><span class="cf-lang__label">Deutsch (German)</span><span class="cf-lang__dial">+49</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ko" lang="ko" aria-label="한국어 (Korean), South Korea, +82"><span class="cf-lang__flag" aria-hidden="true">🇰🇷</span><span class="cf-lang__label">한국어 (Korean)</span><span class="cf-lang__dial">+82</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="id" lang="id" aria-label="Bahasa Indonesia, Indonesia, +62"><span class="cf-lang__flag" aria-hidden="true">🇮🇩</span><span class="cf-lang__label">Bahasa Indonesia</span><span class="cf-lang__dial">+62</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="tr" lang="tr" aria-label="Türkçe (Turkish), Türkiye, +90"><span class="cf-lang__flag" aria-hidden="true">🇹🇷</span><span class="cf-lang__label">Türkçe (Turkish)</span><span class="cf-lang__dial">+90</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="vi" lang="vi" aria-label="Tiếng Việt, Vietnam, +84"><span class="cf-lang__flag" aria-hidden="true">🇻🇳</span><span class="cf-lang__label">Tiếng Việt</span><span class="cf-lang__dial">+84</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="it" lang="it" aria-label="Italiano (Italian), Italy, +39"><span class="cf-lang__flag" aria-hidden="true">🇮🇹</span><span class="cf-lang__label">Italiano (Italian)</span><span class="cf-lang__dial">+39</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="da" lang="da" aria-label="Dansk (Danish), Denmark, +45"><span class="cf-lang__flag" aria-hidden="true">🇩🇰</span><span class="cf-lang__label">Dansk (Danish)</span><span class="cf-lang__dial">+45</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var MQ = "(max-width: 1024px)";
+  function isCompact() {
+    return window.matchMedia(MQ).matches;
+  }
+  function syncHeaderHeight() {
+    var headerEl = document.querySelector("header.header");
+    if (!headerEl) return;
+    document.documentElement.style.setProperty("--header-h", headerEl.offsetHeight + "px");
+  }
+  function initNav(header) {
+    if (!header || header.getAttribute("data-nav-ready") === "1") return;
+    header.setAttribute("data-nav-ready", "1");
+    var navToggle = header.querySelector("#navToggle");
+    var navContent = header.querySelector(".c-nav__content");
+    var dropdowns = header.querySelectorAll(".c-dropdown");
+    function closeAllDropdowns() {
+      dropdowns.forEach(function (dd) {
+        dd.classList.remove("open");
+        var btn = dd.querySelector(".c-dropdown__toggle");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+    function closeMobile() {
+      if (!navContent || !navToggle) return;
+      navContent.classList.remove("active");
+      document.body.classList.remove("nav-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      closeAllDropdowns();
+    }
+    if (navToggle && navContent) {
+      navToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeLang();
+        var open = navContent.classList.toggle("active");
+        document.body.classList.toggle("nav-open", open);
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        syncHeaderHeight();
+        if (!open) closeAllDropdowns();
+      });
+    }
+    dropdowns.forEach(function (dd) {
+      var btn = dd.querySelector(".c-dropdown__toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var willOpen = !dd.classList.contains("open");
+        closeAllDropdowns();
+        closeLang();
+        if (willOpen) {
+          dd.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+    var langWrap = header.querySelector(".cf-lang");
+    var langToggle = header.querySelector("#langToggle");
+    var desktopLangParent = langWrap && langWrap.parentNode;
+    function syncLanguagePosition() {
+      if (!langWrap || !navToggle || !desktopLangParent) return;
+      var parent = isCompact() ? navToggle.parentNode : desktopLangParent;
+      if (langWrap.parentNode === parent) return;
+      closeLang();
+      if (isCompact()) parent.insertBefore(langWrap, navToggle);
+      else parent.appendChild(langWrap);
+    }
+    function closeLang() {
+      if (!langWrap || !langToggle) return;
+      langWrap.classList.remove("open");
+      langToggle.setAttribute("aria-expanded", "false");
+    }
+    if (langToggle && langWrap) {
+      langToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isCompact()) closeMobile();
+        closeAllDropdowns();
+        var open = langWrap.classList.toggle("open");
+        langToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest && (t.closest(".c-dropdown") || t.closest(".c-nav__toggle") || t.closest(".cf-lang"))) return;
+      if (navContent && navContent.classList.contains("active") && t.closest && t.closest(".c-nav__content")) return;
+      closeAllDropdowns();
+      closeLang();
+      if (isCompact() && navContent && navContent.classList.contains("active") && !(t.closest && t.closest(".c-nav"))) {
+        closeMobile();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeLang();
+        closeMobile();
+      }
+    });
+    window.addEventListener("resize", function () {
+      syncLanguagePosition();
+      syncHeaderHeight();
+      if (!isCompact()) closeMobile();
+    });
+    if (navContent) {
+      navContent.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (isCompact()) closeMobile();
+          else closeAllDropdowns();
+        });
+      });
+    }
+    syncLanguagePosition();
+    syncHeaderHeight();
+    window.addEventListener("load", syncHeaderHeight);
+  }
+  var header = document.currentScript && document.currentScript.previousElementSibling;
+  if (!header || !header.classList || !header.classList.contains("header")) {
+    header = document.querySelector("header.header");
+  }
+  initNav(header);
+})();
+</script>
+
+
+<main>
+  <section class="cs-hero">
+    <div class="cs-wrap">
+      <div class="cs-hero__copy">
+        <div class="cs-kicker">CloFix Shield · Android + Browser</div>
+        <h1>CloFix Shield</h1>
+        <p>Protect phones and browsers with signed CloFix threat intel - phishing, malware, trackers, scam, fraud, privacy leaks, and on-device integrity checks.</p>
+        <div class="cs-store-badges" aria-label="CloFix Shield downloads">
+          <a href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+            <img src="img/firefox-addons-badge.svg" alt="Get Firefox extension" class="cs-store-badge" width="170" height="52" />
+          </a>
+          <span title="Chrome extension coming soon" aria-disabled="true">
+            <img src="img/chrome-webstore-badge.svg" alt="Chrome extension coming soon" class="cs-store-badge cs-store-badge--soon" width="170" height="52" />
+          </span>
+          <span title="Android app coming soon" aria-disabled="true">
+            <img src="img/android-app-badge.svg" alt="Android app coming soon" class="cs-store-badge cs-store-badge--soon" width="170" height="52" />
+          </span>
+        </div>
+        <div class="cs-cta">
+          <a class="cs-btn cs-btn--ghost" href="#features">Browse all features</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<div class="cs-wrap">
+    <div class="cs-platforms">
+      <div class="cs-platform cs-platform--live">
+        <div class="cs-platform__top">
+          <div class="cs-platform__title">
+            <svg class="cs-platform__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="11" fill="#20123A"/>
+              <path fill="#FF7139" d="M12 3.2c2.2 0 4.1.8 5.5 2.1-.7-.3-1.5-.4-2.4-.4-3.1 0-5.5 2.1-6.2 4.9C7.7 8.2 6.6 7.8 5.8 8c.7-2.8 3.2-4.8 6.2-4.8z"/>
+              <path fill="#FFA500" d="M18.2 7.1c.6.8 1 1.8 1.1 2.9-.5-.9-1.4-1.6-2.5-2-.2-.7-.6-1.3-1.1-1.8.9.1 1.7.4 2.5.9z"/>
+              <path fill="#FFDE4B" d="M16.8 10.8c0 2.6-2.1 4.7-4.7 4.7S7.4 13.4 7.4 10.8 9.5 6.1 12.1 6.1s4.7 2.1 4.7 4.7z"/>
+              <circle cx="12.1" cy="10.8" r="2.3" fill="#0060DF"/>
+              <path fill="#9059FF" d="M6.2 15.2c1.2 2.6 3.8 4.4 6.9 4.4 3.5 0 6.4-2.3 7.4-5.4-.7 1.9-2.5 3.2-4.6 3.2-2.5 0-4.5-1.7-5.1-4 .0 0-2.7.4-4.6 1.8z" opacity=".9"/>
+            </svg>
+            <strong>Firefox extension</strong>
+          </div>
+          <span class="cs-status cs-status--live">Live</span>
+        </div>
+        <span>Live on Mozilla AMO with 43 browser protections and Google sign-in to CloFix Business.</span>
+      </div>
+      <div class="cs-platform cs-platform--soon">
+        <div class="cs-platform__top">
+          <div class="cs-platform__title">
+            <svg class="cs-platform__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="10.5" fill="#fff"/>
+              <path fill="#EA4335" d="M12 1.5A10.5 10.5 0 0 1 21.3 7.2L15.7 7.2A5.4 5.4 0 0 0 12 5.7 5.4 5.4 0 0 0 7.2 8.1L3.4 4.9A10.5 10.5 0 0 1 12 1.5z"/>
+              <path fill="#FBBC04" d="M3.4 4.9 7.2 8.1A5.4 5.4 0 0 0 6.6 12c0 1.2.4 2.3 1 3.2L3.8 18.4A10.5 10.5 0 0 1 1.5 12c0-2.7.7-5.2 1.9-7.1z"/>
+              <path fill="#34A853" d="M7.6 15.2A5.4 5.4 0 0 0 12 17.4c1.7 0 3.2-.8 4.2-2l4.1 2.4A10.5 10.5 0 0 1 3.8 18.4l3.8-3.2z"/>
+              <path fill="#4285F4" d="M16.2 15.4A5.4 5.4 0 0 0 17.4 12c0-.9-.2-1.7-.6-2.4h4.5c.2.8.3 1.6.3 2.4a10.5 10.5 0 0 1-1.3 5.1l-4.1-2.4z"/>
+              <circle cx="12" cy="12" r="3.4" fill="#fff"/>
+              <circle cx="12" cy="12" r="2.6" fill="#4285F4"/>
+            </svg>
+            <strong>Chrome extension</strong>
+          </div>
+          <span class="cs-status cs-status--soon">Coming soon</span>
+        </div>
+        <span>Same browser protection set for Chromium - releasing after Firefox.</span>
+      </div>
+      <div class="cs-platform cs-platform--soon">
+        <div class="cs-platform__top">
+          <div class="cs-platform__title">
+            <svg class="cs-platform__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="#3DDC84" d="M17.6 8.2H6.4C5.6 8.2 5 8.8 5 9.6v7.3c0 .8.6 1.4 1.4 1.4h1.1v2.2c0 .6.5 1.1 1.1 1.1s1.1-.5 1.1-1.1v-2.2h5.6v2.2c0 .6.5 1.1 1.1 1.1s1.1-.5 1.1-1.1v-2.2h1.1c.8 0 1.4-.6 1.4-1.4V9.6c0-.8-.6-1.4-1.4-1.4z"/>
+              <path fill="#3DDC84" d="M8.7 6.4 7.6 4.5c-.2-.3-.1-.6.2-.7.3-.2.6-.1.7.2l1 1.8c.5-.2 1.1-.3 1.7-.3s1.2.1 1.7.3l1-1.8c.2-.3.5-.4.7-.2.3.2.4.5.2.7l-1.1 1.9"/>
+              <circle cx="9.2" cy="11.2" r=".8" fill="#0b1220"/>
+              <circle cx="14.8" cy="11.2" r=".8" fill="#0b1220"/>
+              <path fill="#3DDC84" d="M4.2 10.2c-.5 0-.9.4-.9.9v3.4c0 .5.4.9.9.9s.9-.4.9-.9v-3.4c0-.5-.4-.9-.9-.9zm15.6 0c-.5 0-.9.4-.9.9v3.4c0 .5.4.9.9.9s.9-.4.9-.9v-3.4c0-.5-.4-.9-.9-.9z"/>
+            </svg>
+            <strong>Android app</strong>
+          </div>
+          <span class="cs-status cs-status--soon">Coming soon</span>
+        </div>
+        <span>96 engines over VPN DNS/IP filtering, app risk, privacy, scam checks, and device integrity.</span>
+      </div>
+    </div>
+  </div>
+
+<section class="cs-section">
+    <div class="cs-wrap">
+      <h2>Featured Android protections</h2>
+      <p class="lead">The controls people turn on most. Network blocks need CloFix VPN up and Private DNS off.</p>
+      <div class="cs-grid"><article class="cs-card"><h3>Ad Protection</h3><p>Advertising and tracker hosts via DNS when VPN is on</p></article><article class="cs-card"><h3>Adult Protection</h3><p>Adult content hosts via DNS</p></article><article class="cs-card"><h3>Location Protection</h3><p>Location-telemetry DNS plus device-owner session gate</p></article><article class="cs-card"><h3>App Lock & Hide</h3><p>PIN or biometrics gate with optional icon hide</p></article><article class="cs-card"><h3>Screen Share Hide</h3><p>Covers SMS and email during screen share</p></article><article class="cs-card"><h3>USB Protection</h3><p>Hardens ADB, MTP, and BadUSB-style attach risk</p></article><article class="cs-card"><h3>Microphone Hard Protection</h3><p>Monitor and guide; hard mute only if OS supports</p></article><article class="cs-card"><h3>Phishing Website Protection</h3><p>Phishing hosts blocked across apps through CloFix VPN</p></article></div>
+    </div>
+  </section>
+
+  <section class="cs-section" id="features" style="padding-top:0">
+    <div class="cs-wrap">
+      <h2>All features</h2>
+      <p class="lead">Search the full Android engine catalog, browser protection checklist, and cloud rule feeds.</p>
+      <div class="cs-toolbar cs-tabs" id="csTabs">
+        <button type="button" class="is-on" data-tab="android">Android · 96</button>
+        <button type="button" data-tab="browser">Browser · 43</button>
+        <button type="button" data-tab="rules">Rule feeds · 15</button>
+      </div>
+      <div class="cs-toolbar">
+        <input class="cs-search" id="csSearch" type="search" placeholder="Search phishing, USB, fingerprint…" />
+        <div class="cs-cats" id="csCats"></div>
+      </div>
+      <div class="cs-count" id="csCount"></div>
+      <div class="cs-list" id="csList"></div>
+    </div>
+  </section>
+
+<section class="cs-section" id="cs-faq" aria-labelledby="cs-faq-title">
+    <div class="cs-wrap">
+      <h2 id="cs-faq-title">CloFix Shield FAQ</h2>
+      <p class="lead">Answers for install, platforms, and how signed threat intel works.</p>
+      <div class="cs-grid">
+        <article class="cs-card">
+          <h3>What is CloFix Shield?</h3>
+          <p>Mobile and browser protection from CloFix that blocks phishing, malware, trackers, scam, fraud, and privacy leaks using signed threat intelligence.</p>
+        </article>
+        <article class="cs-card">
+          <h3>How many features are listed?</h3>
+          <p>96 Android engines, 43 browser protections, and 15 signed rule feeds—searchable in the All features catalog and full index on this page.</p>
+        </article>
+        <article class="cs-card">
+          <h3>Is Firefox available now?</h3>
+          <p>Yes. Install the live CloFix Shield add-on from Mozilla AMO. Chrome extension and Android app are coming soon.</p>
+        </article>
+        <article class="cs-card">
+          <h3>How are rules kept current?</h3>
+          <p>CloFix Business sign-in syncs Ed25519-verified packs for phishing, malware, scam, and tracker indicators.</p>
+        </article>
+        <article class="cs-card">
+          <h3>Do Android DNS blocks need VPN?</h3>
+          <p>Yes. Network DNS/IP filters need CloFix VPN up, with Private DNS off on the device.</p>
+        </article>
+        <article class="cs-card">
+          <h3>Related CloFix products</h3>
+          <p>See also <a href="/waf" style="color:#7dd3fc">CloFix WAF</a>, <a href="/clofix-cloud" style="color:#7dd3fc">CloFix Cloud</a>, and <a href="/documentation" style="color:#7dd3fc">Documentation</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<section class="cs-section">
+    <div class="cs-wrap">
+      <div class="cs-band">
+        <h2>Business plan for Shield sign-in</h2>
+        <p class="lead">Google login from Android or the browser extension activates full CloFix Business. Admins can still grant an optional 14-day Business trial from the license console.</p>
+        <div class="cs-grid">
+          <article class="cs-card"><h3>Gmail / CloFix login</h3><p>@gmail.com and @clofix.com accounts authenticate to shield.clofix.com.</p></article>
+          <article class="cs-card"><h3>Signed rule sync</h3><p>Ed25519-verified packs keep phishing, malware, scam, and tracker lists current.</p></article>
+          <article class="cs-card"><h3>Admin controls</h3><p>Change plan, grant 14-day trial, clean devices, and publish rules from the CloFix license dashboard.</p></article>
+        </div>
+        <div class="cs-cta" style="margin-top:24px">
+          <a class="cs-btn cs-btn--primary" href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+            <svg class="cs-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#20123A"/><path fill="#FF7139" d="M12 3.2c2.2 0 4.1.8 5.5 2.1-.7-.3-1.5-.4-2.4-.4-3.1 0-5.5 2.1-6.2 4.9C7.7 8.2 6.6 7.8 5.8 8c.7-2.8 3.2-4.8 6.2-4.8z"/><path fill="#FFA500" d="M18.2 7.1c.6.8 1 1.8 1.1 2.9-.5-.9-1.4-1.6-2.5-2-.2-.7-.6-1.3-1.1-1.8.9.1 1.7.4 2.5.9z"/><path fill="#FFDE4B" d="M16.8 10.8c0 2.6-2.1 4.7-4.7 4.7S7.4 13.4 7.4 10.8 9.5 6.1 12.1 6.1s4.7 2.1 4.7 4.7z"/><circle cx="12.1" cy="10.8" r="2.3" fill="#0060DF"/></svg>
+            Install Firefox add-on
+            <span class="cs-btn__badge">Live</span>
+          </a>
+          <span class="cs-btn cs-btn--soon" aria-disabled="true" title="Chrome extension coming soon">
+            <svg class="cs-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#fff"/><path fill="#EA4335" d="M12 1.5A10.5 10.5 0 0 1 21.3 7.2L15.7 7.2A5.4 5.4 0 0 0 12 5.7 5.4 5.4 0 0 0 7.2 8.1L3.4 4.9A10.5 10.5 0 0 1 12 1.5z"/><path fill="#FBBC04" d="M3.4 4.9 7.2 8.1A5.4 5.4 0 0 0 6.6 12c0 1.2.4 2.3 1 3.2L3.8 18.4A10.5 10.5 0 0 1 1.5 12c0-2.7.7-5.2 1.9-7.1z"/><path fill="#34A853" d="M7.6 15.2A5.4 5.4 0 0 0 12 17.4c1.7 0 3.2-.8 4.2-2l4.1 2.4A10.5 10.5 0 0 1 3.8 18.4l3.8-3.2z"/><path fill="#4285F4" d="M16.2 15.4A5.4 5.4 0 0 0 17.4 12c0-.9-.2-1.7-.6-2.4h4.5c.2.8.3 1.6.3 2.4a10.5 10.5 0 0 1-1.3 5.1l-4.1-2.4z"/><circle cx="12" cy="12" r="2.6" fill="#4285F4"/></svg>
+            Get Chrome extension
+            <span class="cs-btn__badge">Coming soon</span>
+          </span>
+          <span class="cs-btn cs-btn--soon" aria-disabled="true" title="Android app coming soon">
+            <svg class="cs-btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3DDC84" d="M17.6 8.2H6.4C5.6 8.2 5 8.8 5 9.6v7.3c0 .8.6 1.4 1.4 1.4h1.1v2.2c0 .6.5 1.1 1.1 1.1s1.1-.5 1.1-1.1v-2.2h5.6v2.2c0 .6.5 1.1 1.1 1.1s1.1-.5 1.1-1.1v-2.2h1.1c.8 0 1.4-.6 1.4-1.4V9.6c0-.8-.6-1.4-1.4-1.4z"/><path fill="#3DDC84" d="M8.7 6.4 7.6 4.5c-.2-.3-.1-.6.2-.7.3-.2.6-.1.7.2l1 1.8c.5-.2 1.1-.3 1.7-.3s1.2.1 1.7.3l1-1.8c.2-.3.5-.4.7-.2.3.2.4.5.2.7l-1.1 1.9"/><circle cx="9.2" cy="11.2" r=".8" fill="#0b1220"/><circle cx="14.8" cy="11.2" r=".8" fill="#0b1220"/><path fill="#3DDC84" d="M4.2 10.2c-.5 0-.9.4-.9.9v3.4c0 .5.4.9.9.9s.9-.4.9-.9v-3.4c0-.5-.4-.9-.9-.9zm15.6 0c-.5 0-.9.4-.9.9v3.4c0 .5.4.9.9.9s.9-.4.9-.9v-3.4c0-.5-.4-.9-.9-.9z"/></svg>
+            Get Android app
+            <span class="cs-btn__badge">Coming soon</span>
+          </span>
+</div>
+      </div>
+    </div>
+  </section>
+<section class="cs-section" id="cs-feature-index" aria-label="CloFix Shield full feature index">
+<div class="cs-wrap">
+<h2>Full CloFix Shield feature index</h2>
+<p class="lead">Complete crawlable catalog of all Android engines, browser protections, and signed rule feeds (154 items).</p>
+<h3 id="features-android">Android engines · 96</h3>
+<div class="cs-grid">
+<article class="cs-card" id="feature-android-1"><h3>VPN Firewall</h3><p>Selective VPN tunnel for DNS filter and IP drops</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-2"><h3>DNS Protection</h3><p>Filters DNS against threat lists on the tunnel</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-3"><h3>Phishing Guard</h3><p>Blocks known phishing hosts via DNS</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-4"><h3>Malicious IP Blocking</h3><p>Drops known bad IPv4 destinations</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-5"><h3>Domain Reputation</h3><p>Scores host reputation locally</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-6"><h3>Network Traffic Analysis</h3><p>Observes DNS block and allow counters</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-7"><h3>Suspicious Domain Blocking</h3><p>Blocks suspicious or malicious reputation hosts</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-8"><h3>C2 Domain Blocking</h3><p>Blocks command-and-control style hosts</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-9"><h3>DNS Tunneling Detection</h3><p>Heuristic long DNS labels and tunnel patterns</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-10"><h3>Network Anomaly</h3><p>Flags anomalous DNS block/allow ratios</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-11"><h3>Wi-Fi Security Assessment</h3><p>Audits Wi-Fi transport and validation signals</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-12"><h3>Ad &amp; Tracker Blocking</h3><p>Blocks ad and tracker hosts when Ad Protection is on</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-13"><h3>Malicious Website Blocking</h3><p>Blocks known malicious websites</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-14"><h3>Cryptomining Domain Blocking</h3><p>Blocks miner and crypto-mining hosts</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-15"><h3>Malicious Download URL Blocking</h3><p>Blocks crack and malicious download hosts</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-16"><h3>Custom Domain Blocklist</h3><p>Admin or user custom domain blocks</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-17"><h3>Custom IP Blocklist</h3><p>Admin or user custom IP drops</p><span class="cs-meta">Network</span></article>
+<article class="cs-card" id="feature-android-18"><h3>Known Malware Network Blocking</h3><p>Malware-related hosts and bad package indicators</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-19"><h3>APK Static Analysis</h3><p>Audits APK metadata for visible apps</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-20"><h3>Application Reputation</h3><p>Uses installer package as reputation signal</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-21"><h3>App Risk Scanner</h3><p>Scores apps by permission density</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-22"><h3>Permission Risk Detection</h3><p>Flags high-risk permission combinations</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-23"><h3>Spyware Communication Blocking</h3><p>Spyware-like apps and spyware C2 hosts</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-24"><h3>Stalkerware Network Blocking</h3><p>Stalkerware-style apps and monitoring hosts</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-25"><h3>Ransomware Risk Indicators</h3><p>Device-admin style app risk signals</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-26"><h3>Sideloaded App Risk Detection</h3><p>Non-Play installer signals</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-27"><h3>Application Update Risk</h3><p>Stale install versus update gaps</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-28"><h3>Accessibility Abuse Risk</h3><p>Lists enabled accessibility services</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-29"><h3>Overlay Attack Risk</h3><p>Apps requesting SYSTEM_ALERT_WINDOW</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-30"><h3>Malicious App Server Blocking</h3><p>Blocks bad app backend hosts</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-31"><h3>Suspicious App Internet Access Blocking</h3><p>Restricts suspicious app traffic via CloFix DNS/IP</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-32"><h3>Per-App Wi-Fi Access Blocking</h3><p>Wi-Fi DNS/IP filtering through CloFix VPN</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-33"><h3>Per-App Mobile Data Access Blocking</h3><p>Mobile-data DNS/IP filtering through CloFix VPN</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-34"><h3>Untrusted App Network Isolation</h3><p>Isolates untrusted destinations via blocklists</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-35"><h3>App-Specific Domain Blocking</h3><p>Domain blocks on app traffic through VPN DNS</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-36"><h3>App-Specific IP Blocking</h3><p>IP drops on app traffic through VPN routes</p><span class="cs-meta">Application</span></article>
+<article class="cs-card" id="feature-android-37"><h3>Privacy Risk Assessment</h3><p>Aggregates privacy risk signals</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-38"><h3>Privacy Auditor</h3><p>Audits sensitive permission declarations</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-39"><h3>Camera Microphone Permission Audit</h3><p>Lists apps with camera or mic grants</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-40"><h3>Location Tracing Guard</h3><p>Location-telemetry DNS, permission audit, and settings guide</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-41"><h3>Clipboard Privacy Guidance</h3><p>Guidance only - does not read clipboard</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-42"><h3>Personal Data Exposure Risk</h3><p>Heuristic exposure from permission sets</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-43"><h3>Sensitive Domain Connection Blocking</h3><p>Blocks sensitive or exfil-style hosts</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-44"><h3>Tracking Domain Blocking</h3><p>Blocks tracker hosts with Ad &amp; Tracker</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-45"><h3>Device Configuration Security</h3><p>Audits ADB and unknown-sources settings</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-46"><h3>Screen Lock Encryption Audit</h3><p>Checks keyguard and lock-screen security</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-47"><h3>Advertising Network Blocking</h3><p>Blocks ad network hosts</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-48"><h3>Analytics Endpoint Blocking</h3><p>Blocks analytics and telemetry endpoints</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-49"><h3>Known Data Collection Endpoint Blocking</h3><p>Blocks known data-collection hosts</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-50"><h3>App-Specific Tracker Blocking</h3><p>Tracker blocks on app VPN traffic</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-51"><h3>Background Network Access Blocking</h3><p>Background DNS/IP via CloFix VPN filter</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-52"><h3>Custom Privacy Filtering Rules</h3><p>Custom privacy domain blocks</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-53"><h3>Microphone Hard Protection</h3><p>Monitor and mic guidance; hard mute only if platform supports</p><span class="cs-meta">Privacy</span></article>
+<article class="cs-card" id="feature-android-54"><h3>SMS Scam Analysis</h3><p>Analyzes user-shared SMS text for scam language</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-55"><h3>Smishing URL Blocking</h3><p>Checks SMS phishing URLs in shared text</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-56"><h3>QR Phishing URL Blocking</h3><p>Checks decoded QR URLs against phishing lists</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-57"><h3>Banking Phishing Domain Blocking</h3><p>Blocks fake banking hosts</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-58"><h3>Fake Payment Website Blocking</h3><p>Blocks fraudulent payment hosts and links</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-59"><h3>Known OTP Scam Link Blocking</h3><p>OTP scam language and links - never silent OTP read</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-60"><h3>Social Engineering Risk Analysis</h3><p>Urgency and pressure language in shared text</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-61"><h3>Known Scam Domain Blocking</h3><p>EN and Bangla scam domains and keywords</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-62"><h3>Malicious Redirect Destination Blocking</h3><p>Multi-redirect URL pattern analysis</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-63"><h3>Credential Phishing URL Blocking</h3><p>Credential-harvest phishing hosts</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-64"><h3>Fake Shopping Website Blocking</h3><p>Fake storefront and shopping phishing hosts</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-65"><h3>Known Fraud Infrastructure Blocking</h3><p>Known fraud infrastructure hosts and IPs</p><span class="cs-meta">Scam</span></article>
+<article class="cs-card" id="feature-android-66"><h3>Real-Time Threat Rule Enforcement</h3><p>Aggregates local TI for live DNS/IP enforcement</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-67"><h3>Offline Threat Blocklist Enforcement</h3><p>Serves offline domain and IP indicators</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-68"><h3>AI Threat Analysis</h3><p>Local heuristic classifier - not a remote LLM</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-69"><h3>Behavioral Anomaly Scoring</h3><p>Scores verified findings only</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-70"><h3>Threat Correlation</h3><p>Correlates findings by host and engine</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-71"><h3>Explainable Threat Decisions</h3><p>Human-readable decision text</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-72"><h3>False Positive Management</h3><p>User-suppressed indicators locally</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-73"><h3>Signed Threat Rule Updates</h3><p>Applies only Ed25519-verified packs</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-74"><h3>Emergency Threat Rule Deployment</h3><p>Heightened emergency block posture</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-75"><h3>Threat Indicator-Based Blocking</h3><p>Blocks hosts matching local threat indicators</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-76"><h3>High-Confidence Threat Auto-Blocking</h3><p>Auto-blocks high-confidence malware and phishing hosts</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-77"><h3>User-Approved Custom Blocking</h3><p>User-approved custom domain and IP entries</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-78"><h3>Threat Rule Rollback Protection</h3><p>Keeps previous rule snapshot for safe rollback</p><span class="cs-meta">Threat intel</span></article>
+<article class="cs-card" id="feature-android-79"><h3>Android Security Patch Audit</h3><p>Reads SECURITY_PATCH property</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-80"><h3>Root Device Integrity Risk</h3><p>Heuristic su and binary presence</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-81"><h3>Developer Options Debugging Risk</h3><p>Checks whether ADB is enabled</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-82"><h3>USB Protection Mode</h3><p>Monitors USB and ADB risk; guides hardening</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-83"><h3>Security Incident Response</h3><p>Guided incident playbooks</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-84"><h3>Emergency Network Lockdown</h3><p>Heightened lockdown and alerting mode</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-85"><h3>Security Alert Notification</h3><p>Queues security alerts for UI and OS</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-86"><h3>Security Health Score</h3><p>Score from verified findings only</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-87"><h3>Emergency App Internet Blocking</h3><p>Emergency DNS/IP lockdown via CloFix VPN</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-88"><h3>Emergency Malicious Domain Blocking</h3><p>Forces malicious-domain DNS blocking</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-89"><h3>Emergency Tracker Blocking</h3><p>Forces tracker and ad DNS blocking</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-90"><h3>User-Controlled Network Access Restriction</h3><p>User toggle for CloFix VPN DNS restriction</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-91"><h3>VPN Always-On Protection Support</h3><p>Guides Android Always-on VPN for CloFix</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-92"><h3>VPN Lockdown Mode Integration</h3><p>Guides block connections without VPN</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-93"><h3>Protection Against DNS Rule Tampering</h3><p>Rejects unsigned rule packs</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-94"><h3>Security Rule Integrity Enforcement</h3><p>Signature-valid rule application only</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-95"><h3>Unauthorized Local Configuration Change Prevention</h3><p>Protection prefs gated by in-app controls</p><span class="cs-meta">Device</span></article>
+<article class="cs-card" id="feature-android-96"><h3>Porn / Adult Protection</h3><p>Blocks adult hosts when Adult Protection is on</p><span class="cs-meta">Family</span></article>
+</div>
+<h3 id="features-browser">Browser protections · 43</h3>
+<div class="cs-grid">
+<article class="cs-card" id="feature-browser-1"><h3>Ad &amp; Tracker Blocking</h3><p>Blocks advertising and tracker network requests</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-2"><h3>Phishing Protection</h3><p>Blocks known phishing destinations</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-3"><h3>Malicious Website Blocking</h3><p>Blocks malware and malicious sites</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-4"><h3>Cross-site Tracking</h3><p>Hardens cross-site tracking paths</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-5"><h3>Cryptojacking Protection</h3><p>Blocks mining and crypto-jacking scripts and hosts</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-6"><h3>Malicious Script Blocking</h3><p>Stops dangerous script patterns</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-7"><h3>Pop-up &amp; Redirect Protection</h3><p>Stops abusive pop-ups and redirect chains</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-8"><h3>Dangerous Download Protection</h3><p>Warns on risky download destinations</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-9"><h3>Browser Fingerprint Protection</h3><p>Reduces fingerprinting surface</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-10"><h3>WebRTC IP Leak Protection</h3><p>Limits WebRTC IP exposure</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-11"><h3>Tracking URL Cleaner</h3><p>Strips tracking parameters from URLs</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-12"><h3>Malicious Form Protection</h3><p>Detects risky credential and form traps</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-13"><h3>Fake Login Detection</h3><p>Flags brand lookalike login pages</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-14"><h3>Clickjacking Protection</h3><p>Hardens against UI redress attacks</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-15"><h3>Browser Notification Protection</h3><p>Guards abusive notification prompts</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-16"><h3>Malvertising Protection</h3><p>Blocks malicious ad delivery paths</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-17"><h3>HTTPS Upgrade</h3><p>Upgrades eligible requests to HTTPS</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-18"><h3>Web Beacons Blocking</h3><p>Blocks tracking pixels and beacons</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-19"><h3>Suspicious Extension Monitoring</h3><p>Reviews other extensions for risk signals</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-20"><h3>Privacy Leak Protection</h3><p>Reduces common privacy leak vectors</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-21"><h3>Clipboard Hijack Detection</h3><p>Detects clipboard abuse patterns</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-22"><h3>Password Reuse &amp; Leak Warning</h3><p>Optional reuse and leak warnings</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-23"><h3>File / Picture Guard</h3><p>Scans embeds for script, URL, and tracker payloads</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-24"><h3>Private Network Access Guard</h3><p>Blocks public pages from probing private nets</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-25"><h3>OAuth Phishing Protection</h3><p>Guards against OAuth consent phishing</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-26"><h3>Homograph Domain Protection</h3><p>Detects lookalike Unicode domains</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-27"><h3>QR Code Phishing Protection</h3><p>Checks QR-driven navigations</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-28"><h3>Browser Permission Guard</h3><p>Watches sensitive permission prompts</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-29"><h3>WebSocket Threat Protection</h3><p>Blocks abusive WebSocket destinations</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-30"><h3>Service Worker Abuse Detection</h3><p>Detects abusive service-worker patterns</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-31"><h3>Fake CAPTCHA Protection</h3><p>Flags fake CAPTCHA social-engineering pages</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-32"><h3>Fake Browser Update Protection</h3><p>Blocks fake update scareware pages</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-33"><h3>Banking Protection Mode</h3><p>Heightened posture for banking sessions</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-34"><h3>Payment Redirect Protection</h3><p>Guards payment redirect abuse</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-35"><h3>Sensitive Upload Protection</h3><p>Warns on risky sensitive uploads</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-36"><h3>Image Metadata Protection</h3><p>Helps reduce image metadata exposure</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-37"><h3>File Signature Verification</h3><p>Checks file signatures for mismatch risk</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-38"><h3>SVG Threat Protection</h3><p>Blocks hostile SVG payloads</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-39"><h3>Browser Storage Risk Detection</h3><p>Flags abusive storage patterns</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-40"><h3>Tabnabbing Protection</h3><p>Hardens against tabnabbing</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-41"><h3>AI Scam Website Detection</h3><p>Heuristic AI scam page detection</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-42"><h3>Threat Intelligence Protection</h3><p>Applies synced CloFix threat intel rules</p><span class="cs-meta">Browser</span></article>
+<article class="cs-card" id="feature-browser-43"><h3>Website Security Inspector</h3><p>Auto and deep site inspection reports</p><span class="cs-meta">Browser</span></article>
+</div>
+<h3 id="features-rules">Rule feeds · 15</h3>
+<div class="cs-grid">
+<article class="cs-card" id="feature-rules-1"><h3>Malware</h3><p>Known malware, C2, and malicious site hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-2"><h3>Phishing</h3><p>Fake login and credential-theft hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-3"><h3>Ads &amp; trackers</h3><p>Ad and tracker hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-4"><h3>Malicious IPs</h3><p>Exact IPv4 or compact CIDR drops</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-5"><h3>Adult content</h3><p>Adult hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-6"><h3>Location tracing</h3><p>Location SDK and telemetry hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-7"><h3>Cryptomining</h3><p>Miner hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-8"><h3>Malicious downloads</h3><p>Crack and malicious download hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-9"><h3>Analytics</h3><p>Analytics and telemetry endpoints</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-10"><h3>Spyware</h3><p>Spyware communication hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-11"><h3>Stalkerware</h3><p>Stalkerware monitoring hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-12"><h3>Scam</h3><p>Known scam website hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-13"><h3>Payment fraud</h3><p>Fake payment and checkout hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-14"><h3>Ransomware</h3><p>Ransomware C2 and payment hosts</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-15"><h3>Scam keywords</h3><p>EN and Bangla keyword match for shared text or URLs</p><span class="cs-meta">Rules</span></article>
+</div>
+</div></section>
+</main>
+
+<script>
+
+const DATA = {
+  android: [{"n": 1, "id": "vpn_firewall", "name": "VPN Firewall", "cat": "Network", "desc": "Selective VPN tunnel for DNS filter and IP drops"}, {"n": 2, "id": "dns_shield", "name": "DNS Protection", "cat": "Network", "desc": "Filters DNS against threat lists on the tunnel"}, {"n": 3, "id": "phishing_guard", "name": "Phishing Guard", "cat": "Network", "desc": "Blocks known phishing hosts via DNS"}, {"n": 4, "id": "malicious_ip_blocking", "name": "Malicious IP Blocking", "cat": "Network", "desc": "Drops known bad IPv4 destinations"}, {"n": 5, "id": "domain_reputation", "name": "Domain Reputation", "cat": "Network", "desc": "Scores host reputation locally"}, {"n": 6, "id": "network_traffic_analysis", "name": "Network Traffic Analysis", "cat": "Network", "desc": "Observes DNS block and allow counters"}, {"n": 7, "id": "suspicious_connection_detection", "name": "Suspicious Domain Blocking", "cat": "Network", "desc": "Blocks suspicious or malicious reputation hosts"}, {"n": 8, "id": "c2_detection", "name": "C2 Domain Blocking", "cat": "Network", "desc": "Blocks command-and-control style hosts"}, {"n": 9, "id": "dns_tunneling_detection", "name": "DNS Tunneling Detection", "cat": "Network", "desc": "Heuristic long DNS labels and tunnel patterns"}, {"n": 10, "id": "network_anomaly", "name": "Network Anomaly", "cat": "Network", "desc": "Flags anomalous DNS block/allow ratios"}, {"n": 11, "id": "wifi_security_assessment", "name": "Wi-Fi Security Assessment", "cat": "Network", "desc": "Audits Wi-Fi transport and validation signals"}, {"n": 12, "id": "tracker_ad_domain_blocking", "name": "Ad & Tracker Blocking", "cat": "Network", "desc": "Blocks ad and tracker hosts when Ad Protection is on"}, {"n": 13, "id": "malicious_website_blocking", "name": "Malicious Website Blocking", "cat": "Network", "desc": "Blocks known malicious websites"}, {"n": 14, "id": "cryptomining_domain_blocking", "name": "Cryptomining Domain Blocking", "cat": "Network", "desc": "Blocks miner and crypto-mining hosts"}, {"n": 15, "id": "malicious_download_url_blocking", "name": "Malicious Download URL Blocking", "cat": "Network", "desc": "Blocks crack and malicious download hosts"}, {"n": 16, "id": "custom_domain_blocklist", "name": "Custom Domain Blocklist", "cat": "Network", "desc": "Admin or user custom domain blocks"}, {"n": 17, "id": "custom_ip_blocklist", "name": "Custom IP Blocklist", "cat": "Network", "desc": "Admin or user custom IP drops"}, {"n": 18, "id": "malware_signature_detection", "name": "Known Malware Network Blocking", "cat": "Application", "desc": "Malware-related hosts and bad package indicators"}, {"n": 19, "id": "apk_static_analysis", "name": "APK Static Analysis", "cat": "Application", "desc": "Audits APK metadata for visible apps"}, {"n": 20, "id": "application_reputation", "name": "Application Reputation", "cat": "Application", "desc": "Uses installer package as reputation signal"}, {"n": 21, "id": "app_risk_scanner", "name": "App Risk Scanner", "cat": "Application", "desc": "Scores apps by permission density"}, {"n": 22, "id": "permission_risk_detection", "name": "Permission Risk Detection", "cat": "Application", "desc": "Flags high-risk permission combinations"}, {"n": 23, "id": "spyware_indicator_detection", "name": "Spyware Communication Blocking", "cat": "Application", "desc": "Spyware-like apps and spyware C2 hosts"}, {"n": 24, "id": "stalkerware_risk_detection", "name": "Stalkerware Network Blocking", "cat": "Application", "desc": "Stalkerware-style apps and monitoring hosts"}, {"n": 25, "id": "ransomware_risk_indicators", "name": "Ransomware Risk Indicators", "cat": "Application", "desc": "Device-admin style app risk signals"}, {"n": 26, "id": "sideloaded_app_risk_detection", "name": "Sideloaded App Risk Detection", "cat": "Application", "desc": "Non-Play installer signals"}, {"n": 27, "id": "application_update_risk", "name": "Application Update Risk", "cat": "Application", "desc": "Stale install versus update gaps"}, {"n": 28, "id": "accessibility_abuse_risk", "name": "Accessibility Abuse Risk", "cat": "Application", "desc": "Lists enabled accessibility services"}, {"n": 29, "id": "overlay_attack_risk", "name": "Overlay Attack Risk", "cat": "Application", "desc": "Apps requesting SYSTEM_ALERT_WINDOW"}, {"n": 30, "id": "malicious_app_server_blocking", "name": "Malicious App Server Blocking", "cat": "Application", "desc": "Blocks bad app backend hosts"}, {"n": 31, "id": "suspicious_app_internet_blocking", "name": "Suspicious App Internet Access Blocking", "cat": "Application", "desc": "Restricts suspicious app traffic via CloFix DNS/IP"}, {"n": 32, "id": "per_app_wifi_blocking", "name": "Per-App Wi-Fi Access Blocking", "cat": "Application", "desc": "Wi-Fi DNS/IP filtering through CloFix VPN"}, {"n": 33, "id": "per_app_mobile_data_blocking", "name": "Per-App Mobile Data Access Blocking", "cat": "Application", "desc": "Mobile-data DNS/IP filtering through CloFix VPN"}, {"n": 34, "id": "untrusted_app_network_isolation", "name": "Untrusted App Network Isolation", "cat": "Application", "desc": "Isolates untrusted destinations via blocklists"}, {"n": 35, "id": "app_specific_domain_blocking", "name": "App-Specific Domain Blocking", "cat": "Application", "desc": "Domain blocks on app traffic through VPN DNS"}, {"n": 36, "id": "app_specific_ip_blocking", "name": "App-Specific IP Blocking", "cat": "Application", "desc": "IP drops on app traffic through VPN routes"}, {"n": 37, "id": "privacy_risk_assessment", "name": "Privacy Risk Assessment", "cat": "Privacy", "desc": "Aggregates privacy risk signals"}, {"n": 38, "id": "privacy_auditor", "name": "Privacy Auditor", "cat": "Privacy", "desc": "Audits sensitive permission declarations"}, {"n": 39, "id": "camera_microphone_permission_audit", "name": "Camera Microphone Permission Audit", "cat": "Privacy", "desc": "Lists apps with camera or mic grants"}, {"n": 40, "id": "location_permission_risk", "name": "Location Tracing Guard", "cat": "Privacy", "desc": "Location-telemetry DNS, permission audit, and settings guide"}, {"n": 41, "id": "clipboard_privacy_guidance", "name": "Clipboard Privacy Guidance", "cat": "Privacy", "desc": "Guidance only - does not read clipboard"}, {"n": 42, "id": "personal_data_exposure_risk", "name": "Personal Data Exposure Risk", "cat": "Privacy", "desc": "Heuristic exposure from permission sets"}, {"n": 43, "id": "data_exfiltration_indicators", "name": "Sensitive Domain Connection Blocking", "cat": "Privacy", "desc": "Blocks sensitive or exfil-style hosts"}, {"n": 44, "id": "app_tracker_detection", "name": "Tracking Domain Blocking", "cat": "Privacy", "desc": "Blocks tracker hosts with Ad & Tracker"}, {"n": 45, "id": "device_configuration_security", "name": "Device Configuration Security", "cat": "Privacy", "desc": "Audits ADB and unknown-sources settings"}, {"n": 46, "id": "screen_lock_encryption_audit", "name": "Screen Lock Encryption Audit", "cat": "Privacy", "desc": "Checks keyguard and lock-screen security"}, {"n": 47, "id": "advertising_network_blocking", "name": "Advertising Network Blocking", "cat": "Privacy", "desc": "Blocks ad network hosts"}, {"n": 48, "id": "analytics_endpoint_blocking", "name": "Analytics Endpoint Blocking", "cat": "Privacy", "desc": "Blocks analytics and telemetry endpoints"}, {"n": 49, "id": "data_collection_endpoint_blocking", "name": "Known Data Collection Endpoint Blocking", "cat": "Privacy", "desc": "Blocks known data-collection hosts"}, {"n": 50, "id": "app_specific_tracker_blocking", "name": "App-Specific Tracker Blocking", "cat": "Privacy", "desc": "Tracker blocks on app VPN traffic"}, {"n": 51, "id": "background_network_access_blocking", "name": "Background Network Access Blocking", "cat": "Privacy", "desc": "Background DNS/IP via CloFix VPN filter"}, {"n": 52, "id": "custom_privacy_filtering_rules", "name": "Custom Privacy Filtering Rules", "cat": "Privacy", "desc": "Custom privacy domain blocks"}, {"n": 53, "id": "microphone_hard_protection", "name": "Microphone Hard Protection", "cat": "Privacy", "desc": "Monitor and mic guidance; hard mute only if platform supports"}, {"n": 54, "id": "sms_scam_analysis", "name": "SMS Scam Analysis", "cat": "Scam", "desc": "Analyzes user-shared SMS text for scam language"}, {"n": 55, "id": "smishing_detection", "name": "Smishing URL Blocking", "cat": "Scam", "desc": "Checks SMS phishing URLs in shared text"}, {"n": 56, "id": "qr_code_phishing_scanner", "name": "QR Phishing URL Blocking", "cat": "Scam", "desc": "Checks decoded QR URLs against phishing lists"}, {"n": 57, "id": "fake_banking_website_detection", "name": "Banking Phishing Domain Blocking", "cat": "Scam", "desc": "Blocks fake banking hosts"}, {"n": 58, "id": "fake_payment_link_detection", "name": "Fake Payment Website Blocking", "cat": "Scam", "desc": "Blocks fraudulent payment hosts and links"}, {"n": 59, "id": "otp_scam_risk_detection", "name": "Known OTP Scam Link Blocking", "cat": "Scam", "desc": "OTP scam language and links - never silent OTP read"}, {"n": 60, "id": "social_engineering_risk_analysis", "name": "Social Engineering Risk Analysis", "cat": "Scam", "desc": "Urgency and pressure language in shared text"}, {"n": 61, "id": "scam_detection", "name": "Known Scam Domain Blocking", "cat": "Scam", "desc": "EN and Bangla scam domains and keywords"}, {"n": 62, "id": "suspicious_url_redirect_analysis", "name": "Malicious Redirect Destination Blocking", "cat": "Scam", "desc": "Multi-redirect URL pattern analysis"}, {"n": 63, "id": "credential_phishing_detection", "name": "Credential Phishing URL Blocking", "cat": "Scam", "desc": "Credential-harvest phishing hosts"}, {"n": 64, "id": "fake_shopping_website_blocking", "name": "Fake Shopping Website Blocking", "cat": "Scam", "desc": "Fake storefront and shopping phishing hosts"}, {"n": 65, "id": "fraud_infrastructure_blocking", "name": "Known Fraud Infrastructure Blocking", "cat": "Scam", "desc": "Known fraud infrastructure hosts and IPs"}, {"n": 66, "id": "threat_intelligence_aggregation", "name": "Real-Time Threat Rule Enforcement", "cat": "Threat intel", "desc": "Aggregates local TI for live DNS/IP enforcement"}, {"n": 67, "id": "offline_threat_database", "name": "Offline Threat Blocklist Enforcement", "cat": "Threat intel", "desc": "Serves offline domain and IP indicators"}, {"n": 68, "id": "ai_threat_analysis", "name": "AI Threat Analysis", "cat": "Threat intel", "desc": "Local heuristic classifier - not a remote LLM"}, {"n": 69, "id": "behavioral_anomaly_scoring", "name": "Behavioral Anomaly Scoring", "cat": "Threat intel", "desc": "Scores verified findings only"}, {"n": 70, "id": "threat_correlation", "name": "Threat Correlation", "cat": "Threat intel", "desc": "Correlates findings by host and engine"}, {"n": 71, "id": "explainable_threat_decisions", "name": "Explainable Threat Decisions", "cat": "Threat intel", "desc": "Human-readable decision text"}, {"n": 72, "id": "false_positive_management", "name": "False Positive Management", "cat": "Threat intel", "desc": "User-suppressed indicators locally"}, {"n": 73, "id": "signed_security_rule_updates", "name": "Signed Threat Rule Updates", "cat": "Threat intel", "desc": "Applies only Ed25519-verified packs"}, {"n": 74, "id": "emergency_threat_rule_deployment", "name": "Emergency Threat Rule Deployment", "cat": "Threat intel", "desc": "Heightened emergency block posture"}, {"n": 75, "id": "threat_indicator_blocking", "name": "Threat Indicator-Based Blocking", "cat": "Threat intel", "desc": "Blocks hosts matching local threat indicators"}, {"n": 76, "id": "high_confidence_auto_blocking", "name": "High-Confidence Threat Auto-Blocking", "cat": "Threat intel", "desc": "Auto-blocks high-confidence malware and phishing hosts"}, {"n": 77, "id": "user_approved_custom_blocking", "name": "User-Approved Custom Blocking", "cat": "Threat intel", "desc": "User-approved custom domain and IP entries"}, {"n": 78, "id": "threat_rule_rollback_protection", "name": "Threat Rule Rollback Protection", "cat": "Threat intel", "desc": "Keeps previous rule snapshot for safe rollback"}, {"n": 79, "id": "android_security_patch_audit", "name": "Android Security Patch Audit", "cat": "Device", "desc": "Reads SECURITY_PATCH property"}, {"n": 80, "id": "root_device_integrity_risk", "name": "Root Device Integrity Risk", "cat": "Device", "desc": "Heuristic su and binary presence"}, {"n": 81, "id": "developer_options_debugging_risk", "name": "Developer Options Debugging Risk", "cat": "Device", "desc": "Checks whether ADB is enabled"}, {"n": 82, "id": "usb_security_configuration_audit", "name": "USB Protection Mode", "cat": "Device", "desc": "Monitors USB and ADB risk; guides hardening"}, {"n": 83, "id": "security_incident_response", "name": "Security Incident Response", "cat": "Device", "desc": "Guided incident playbooks"}, {"n": 84, "id": "emergency_protection_mode", "name": "Emergency Network Lockdown", "cat": "Device", "desc": "Heightened lockdown and alerting mode"}, {"n": 85, "id": "security_alert_notification", "name": "Security Alert Notification", "cat": "Device", "desc": "Queues security alerts for UI and OS"}, {"n": 86, "id": "security_health_score", "name": "Security Health Score", "cat": "Device", "desc": "Score from verified findings only"}, {"n": 87, "id": "emergency_app_internet_blocking", "name": "Emergency App Internet Blocking", "cat": "Device", "desc": "Emergency DNS/IP lockdown via CloFix VPN"}, {"n": 88, "id": "emergency_malicious_domain_blocking", "name": "Emergency Malicious Domain Blocking", "cat": "Device", "desc": "Forces malicious-domain DNS blocking"}, {"n": 89, "id": "emergency_tracker_blocking", "name": "Emergency Tracker Blocking", "cat": "Device", "desc": "Forces tracker and ad DNS blocking"}, {"n": 90, "id": "user_controlled_network_restriction", "name": "User-Controlled Network Access Restriction", "cat": "Device", "desc": "User toggle for CloFix VPN DNS restriction"}, {"n": 91, "id": "vpn_always_on_protection", "name": "VPN Always-On Protection Support", "cat": "Device", "desc": "Guides Android Always-on VPN for CloFix"}, {"n": 92, "id": "vpn_lockdown_mode_integration", "name": "VPN Lockdown Mode Integration", "cat": "Device", "desc": "Guides block connections without VPN"}, {"n": 93, "id": "dns_rule_tampering_protection", "name": "Protection Against DNS Rule Tampering", "cat": "Device", "desc": "Rejects unsigned rule packs"}, {"n": 94, "id": "security_rule_integrity_enforcement", "name": "Security Rule Integrity Enforcement", "cat": "Device", "desc": "Signature-valid rule application only"}, {"n": 95, "id": "unauthorized_config_change_prevention", "name": "Unauthorized Local Configuration Change Prevention", "cat": "Device", "desc": "Protection prefs gated by in-app controls"}, {"n": 96, "id": "family_protection", "name": "Porn / Adult Protection", "cat": "Family", "desc": "Blocks adult hosts when Adult Protection is on"}],
+  browser: [{"n": 1, "name": "Ad & Tracker Blocking", "cat": "Browser", "desc": "Blocks advertising and tracker network requests"}, {"n": 2, "name": "Phishing Protection", "cat": "Browser", "desc": "Blocks known phishing destinations"}, {"n": 3, "name": "Malicious Website Blocking", "cat": "Browser", "desc": "Blocks malware and malicious sites"}, {"n": 4, "name": "Cross-site Tracking", "cat": "Browser", "desc": "Hardens cross-site tracking paths"}, {"n": 5, "name": "Cryptojacking Protection", "cat": "Browser", "desc": "Blocks mining and crypto-jacking scripts and hosts"}, {"n": 6, "name": "Malicious Script Blocking", "cat": "Browser", "desc": "Stops dangerous script patterns"}, {"n": 7, "name": "Pop-up & Redirect Protection", "cat": "Browser", "desc": "Stops abusive pop-ups and redirect chains"}, {"n": 8, "name": "Dangerous Download Protection", "cat": "Browser", "desc": "Warns on risky download destinations"}, {"n": 9, "name": "Browser Fingerprint Protection", "cat": "Browser", "desc": "Reduces fingerprinting surface"}, {"n": 10, "name": "WebRTC IP Leak Protection", "cat": "Browser", "desc": "Limits WebRTC IP exposure"}, {"n": 11, "name": "Tracking URL Cleaner", "cat": "Browser", "desc": "Strips tracking parameters from URLs"}, {"n": 12, "name": "Malicious Form Protection", "cat": "Browser", "desc": "Detects risky credential and form traps"}, {"n": 13, "name": "Fake Login Detection", "cat": "Browser", "desc": "Flags brand lookalike login pages"}, {"n": 14, "name": "Clickjacking Protection", "cat": "Browser", "desc": "Hardens against UI redress attacks"}, {"n": 15, "name": "Browser Notification Protection", "cat": "Browser", "desc": "Guards abusive notification prompts"}, {"n": 16, "name": "Malvertising Protection", "cat": "Browser", "desc": "Blocks malicious ad delivery paths"}, {"n": 17, "name": "HTTPS Upgrade", "cat": "Browser", "desc": "Upgrades eligible requests to HTTPS"}, {"n": 18, "name": "Web Beacons Blocking", "cat": "Browser", "desc": "Blocks tracking pixels and beacons"}, {"n": 19, "name": "Suspicious Extension Monitoring", "cat": "Browser", "desc": "Reviews other extensions for risk signals"}, {"n": 20, "name": "Privacy Leak Protection", "cat": "Browser", "desc": "Reduces common privacy leak vectors"}, {"n": 21, "name": "Clipboard Hijack Detection", "cat": "Browser", "desc": "Detects clipboard abuse patterns"}, {"n": 22, "name": "Password Reuse & Leak Warning", "cat": "Browser", "desc": "Optional reuse and leak warnings"}, {"n": 23, "name": "File / Picture Guard", "cat": "Browser", "desc": "Scans embeds for script, URL, and tracker payloads"}, {"n": 24, "name": "Private Network Access Guard", "cat": "Browser", "desc": "Blocks public pages from probing private nets"}, {"n": 25, "name": "OAuth Phishing Protection", "cat": "Browser", "desc": "Guards against OAuth consent phishing"}, {"n": 26, "name": "Homograph Domain Protection", "cat": "Browser", "desc": "Detects lookalike Unicode domains"}, {"n": 27, "name": "QR Code Phishing Protection", "cat": "Browser", "desc": "Checks QR-driven navigations"}, {"n": 28, "name": "Browser Permission Guard", "cat": "Browser", "desc": "Watches sensitive permission prompts"}, {"n": 29, "name": "WebSocket Threat Protection", "cat": "Browser", "desc": "Blocks abusive WebSocket destinations"}, {"n": 30, "name": "Service Worker Abuse Detection", "cat": "Browser", "desc": "Detects abusive service-worker patterns"}, {"n": 31, "name": "Fake CAPTCHA Protection", "cat": "Browser", "desc": "Flags fake CAPTCHA social-engineering pages"}, {"n": 32, "name": "Fake Browser Update Protection", "cat": "Browser", "desc": "Blocks fake update scareware pages"}, {"n": 33, "name": "Banking Protection Mode", "cat": "Browser", "desc": "Heightened posture for banking sessions"}, {"n": 34, "name": "Payment Redirect Protection", "cat": "Browser", "desc": "Guards payment redirect abuse"}, {"n": 35, "name": "Sensitive Upload Protection", "cat": "Browser", "desc": "Warns on risky sensitive uploads"}, {"n": 36, "name": "Image Metadata Protection", "cat": "Browser", "desc": "Helps reduce image metadata exposure"}, {"n": 37, "name": "File Signature Verification", "cat": "Browser", "desc": "Checks file signatures for mismatch risk"}, {"n": 38, "name": "SVG Threat Protection", "cat": "Browser", "desc": "Blocks hostile SVG payloads"}, {"n": 39, "name": "Browser Storage Risk Detection", "cat": "Browser", "desc": "Flags abusive storage patterns"}, {"n": 40, "name": "Tabnabbing Protection", "cat": "Browser", "desc": "Hardens against tabnabbing"}, {"n": 41, "name": "AI Scam Website Detection", "cat": "Browser", "desc": "Heuristic AI scam page detection"}, {"n": 42, "name": "Threat Intelligence Protection", "cat": "Browser", "desc": "Applies synced CloFix threat intel rules"}, {"n": 43, "name": "Website Security Inspector", "cat": "Browser", "desc": "Auto and deep site inspection reports"}],
+  rules: [{"n": 1, "name": "Malware", "id": "blocked_domains", "cat": "Rules", "desc": "Known malware, C2, and malicious site hosts"}, {"n": 2, "name": "Phishing", "id": "phishing_domains", "cat": "Rules", "desc": "Fake login and credential-theft hosts"}, {"n": 3, "name": "Ads & trackers", "id": "tracker_domains", "cat": "Rules", "desc": "Ad and tracker hosts"}, {"n": 4, "name": "Malicious IPs", "id": "malicious_ips", "cat": "Rules", "desc": "Exact IPv4 or compact CIDR drops"}, {"n": 5, "name": "Adult content", "id": "adult_domains", "cat": "Rules", "desc": "Adult hosts"}, {"n": 6, "name": "Location tracing", "id": "location_tracing_domains", "cat": "Rules", "desc": "Location SDK and telemetry hosts"}, {"n": 7, "name": "Cryptomining", "id": "cryptomining_domains", "cat": "Rules", "desc": "Miner hosts"}, {"n": 8, "name": "Malicious downloads", "id": "download_block_domains", "cat": "Rules", "desc": "Crack and malicious download hosts"}, {"n": 9, "name": "Analytics", "id": "analytics_domains", "cat": "Rules", "desc": "Analytics and telemetry endpoints"}, {"n": 10, "name": "Spyware", "id": "spyware_domains", "cat": "Rules", "desc": "Spyware communication hosts"}, {"n": 11, "name": "Stalkerware", "id": "stalkerware_domains", "cat": "Rules", "desc": "Stalkerware monitoring hosts"}, {"n": 12, "name": "Scam", "id": "scam_domains", "cat": "Rules", "desc": "Known scam website hosts"}, {"n": 13, "name": "Payment fraud", "id": "payment_fraud_domains", "cat": "Rules", "desc": "Fake payment and checkout hosts"}, {"n": 14, "name": "Ransomware", "id": "ransomware_domains", "cat": "Rules", "desc": "Ransomware C2 and payment hosts"}, {"n": 15, "name": "Scam keywords", "id": "scam_keywords_*", "cat": "Rules", "desc": "EN and Bangla keyword match for shared text or URLs"}]
+};
+
+let tab = "android";
+let cat = "All";
+const listEl = document.getElementById("csList");
+const catsEl = document.getElementById("csCats");
+const countEl = document.getElementById("csCount");
+const searchEl = document.getElementById("csSearch");
+
+function rows() {
+  const q = (searchEl.value || "").trim().toLowerCase();
+  return (DATA[tab] || []).filter((row) => {
+    if (cat !== "All" && row.cat !== cat) return false;
+    if (!q) return true;
+    const hay = (row.name + " " + row.desc + " " + row.cat + " " + (row.id || "")).toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function renderCats() {
+  const cats = ["All", ...Array.from(new Set((DATA[tab] || []).map((r) => r.cat)))];
+  catsEl.innerHTML = cats.map((c) => {
+    const on = c === cat ? " is-on" : "";
+    return `<button type="button" data-cat="${c.replace(/"/g, "&quot;")}" class="${on.trim()}">${c}</button>`;
+  }).join("");
+  catsEl.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      cat = btn.getAttribute("data-cat");
+      render();
+    });
+  });
+}
+
+function render() {
+  const items = rows();
+  countEl.textContent = `${items.length} feature${items.length === 1 ? "" : "s"}`;
+  listEl.innerHTML = items.map((row) => `
+    <article class="cs-item">
+      <div class="cs-num">${row.n}</div>
+      <div>
+        <h3>${row.name}</h3>
+        <p>${row.desc}</p>
+        <span class="cs-meta">${row.cat}</span>
+      </div>
+    </article>`).join("");
+  renderCats();
+  document.querySelectorAll(".cs-tabs button").forEach((btn) => {
+    btn.classList.toggle("is-on", btn.getAttribute("data-tab") === tab);
+  });
+}
+
+document.querySelectorAll(".cs-tabs button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    tab = btn.getAttribute("data-tab");
+    cat = "All";
+    render();
+  });
+});
+searchEl.addEventListener("input", render);
+render();
+
+</script>
+
+<script src="js/chrome.js?v=20261015c" defer></script>
+
+<script src="js/i18n.js?v=20261114da1" defer></script>
+
+<!-- CloFix shared footer. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<footer class="footer notranslate" role="contentinfo" translate="no">
+  <div class="container c-footer">
+    <div class="c-footer__column c-footer__logo-column">
+      <a href="/" class="c-footer__brand">
+        <img src="img/logo.png" alt="CloFix" class="c-footer__logo" width="150" height="45" decoding="async" />
+      </a>
+      <p class="c-footer__text" data-i18n="footer.tagline"><strong>Secure. Automate. Scale</strong></p>
+      <p class="c-footer__contact">
+        <a href="https://wa.me/8801850603126">WhatsApp +880 1850-603126</a>
+      </p>
+      <ul class="social" aria-label="Social links">
+        <li class="social-li"><a href="https://www.facebook.com/share/1CjDhd7WfX/" target="_blank" rel="noopener" aria-label="Facebook"><img src="img/facebook_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://x.com/clofix19" target="_blank" rel="noopener" aria-label="X"><img src="img/X_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://www.linkedin.com/company/clofix-infotech" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/linkedin_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://wa.me/8801850603126" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="img/whatsapp_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://youtube.com/@clofix-infotech" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/youtube_clofix.png" alt="" width="28" height="28" /></a></li>
+      </ul>
+      <div class="google-play-wrapper c-footer__store-badges" aria-label="Download CloFix apps and extensions">
+        <a href="https://play.google.com/store/apps/details?id=com.clofix.waf" target="_blank" rel="noopener">
+          <img src="img/google-play-store-logo-png.png" alt="Get it on Google Play" class="c-footer__play-badge" width="150" height="52" />
+        </a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+          <img src="img/firefox-addons-badge.svg" alt="Get Firefox extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <a href="/clofix-shield" title="Chrome extension coming soon">
+          <img src="img/chrome-webstore-badge.svg" alt="Get Chrome extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+      </div>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.product">Core Services</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/waf">CloFix WAF</a></li>
+        <li><a href="/clofix-shield">CloFix Shield</a></li>
+        <li><a href="/clofix-cloud">CloFix Cloud</a></li>
+        <li><a href="/clofix-one">CloFix One</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.resources">Resources</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/event" data-i18n="footer.event">Free Event</a></li>
+        <li><a href="/documentation" data-i18n="footer.docs">Documentation</a></li>
+        <li><a href="/services" data-i18n="footer.services">Services</a></li>
+        <li><a href="/software-development" data-i18n="footer.software_dev">Software Development</a></li>
+        <li><a href="/blogs" data-i18n="footer.blogs">Blogs</a></li>
+        <li><a href="/our-insights" data-i18n="footer.insights">Our Insights</a></li>
+        <li><a href="/faq" data-i18n="footer.faq">FAQ</a></li>
+        <li><a href="/support" data-i18n="footer.support">Support</a></li>
+        <li><a href="/case-study" data-i18n="footer.case_study">Case Study</a></li>
+        <li><a href="/sitemap">HTML Sitemap</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.company">Company</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/about" data-i18n="footer.about">About</a></li>
+        <li><a href="/contact" data-i18n="footer.contact">Contact</a></li>
+        <li><a href="/careers" data-i18n="footer.careers">Careers</a></li>
+        <li><a href="/partner" data-i18n="footer.partners">Partners</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.legal">Legal</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/terms" data-i18n="footer.terms">Terms</a></li>
+        <li><a href="/sla" data-i18n="footer.sla">SLA</a></li>
+        <li><a href="/privacy-policy" data-i18n="footer.privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container c-footer__bottom">
+    <p class="footer__text" data-i18n="footer.copyright">© 2026 CloFix InfoTech - Global AI-Powered WAF &amp; Cloud Security. All Rights Reserved.</p>
+    <ul class="c-footer__listed">
+      <li><a href="https://www.g2.com/products/clofix-infotech/reviews" target="_blank" rel="noopener">G2</a></li>
+      <li><a href="https://www.cbinsights.com/company/clofix-infotech" target="_blank" rel="noopener">CB Insights</a></li>
+      <li><a href="https://www.producthunt.com/products/clofix-waf" target="_blank" rel="noopener">Product Hunt</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
