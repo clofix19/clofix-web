@@ -19,7 +19,7 @@
   <meta property="og:title" content="CloFix Shield | Android &amp; Browser Protection" />
   <meta property="og:description" content="96 Android engines and 80 browser protections with signed CloFix threat intel—phishing, malware, scam, trackers, and privacy." />
   <meta property="og:url" content="https://clofix.com/clofix-shield" />
-  <meta property="og:image" content="https://clofix.com/img/clofix-shield-screen.png" />
+  <meta property="og:image" content="https://clofix.com/img/share.jpg" />
   <meta property="og:image:width" content="472" />
   <meta property="og:image:height" content="1024" />
   <meta property="og:image:alt" content="CloFix Shield Smart Shield dashboard on Android" />
@@ -27,7 +27,7 @@
   <meta name="twitter:site" content="@clofix19" />
   <meta name="twitter:title" content="CloFix Shield | Android &amp; Browser Protection" />
   <meta name="twitter:description" content="Protect phones and browsers with 96 Android engines, 80 extension defenses, and signed CloFix rule feeds." />
-  <meta name="twitter:image" content="https://clofix.com/img/clofix-shield-screen.png" />
+  <meta name="twitter:image" content="https://clofix.com/img/share.jpg" />
   <meta name="twitter:image:alt" content="CloFix Shield app screenshot" />
   <link rel="related" href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" title="CloFix Shield on Firefox Add-ons" />
   <link rel="related" href="https://clofix.com/downloads/clofix-shield-chrome-v1.8.36-20261201.zip" title="CloFix Shield Chrome ZIP" />
@@ -243,6 +243,53 @@
     .cs-band .cs-card h3 { color: #f8fafc; }
     .cs-band .cs-card p { color: #94a3b8; }
     .cs-count { color: var(--cs-muted); font-size: .9rem; margin-bottom: 12px; }
+
+    .cs-hero .cs-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+      gap: 28px 40px;
+      align-items: center;
+    }
+    .cs-hero__visual {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 220px);
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+    }
+    .cs-hero__rules-total {
+      position: relative;
+      z-index: 3;
+      min-width: 148px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      text-align: right;
+      background: linear-gradient(160deg, rgba(14,165,233,.22), rgba(8,47,73,.92));
+      border: 1px solid rgba(125,211,252,.4);
+      box-shadow: 0 14px 34px rgba(2,6,23,.4);
+      backdrop-filter: blur(10px);
+    }
+    .cs-hero__rules-num {
+      font-family: var(--cf-font-heading, Hind, "Open Sans", sans-serif);
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      font-weight: 800; letter-spacing: -.03em;
+      color: #f0f9ff; line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .cs-hero__rules-label {
+      margin-top: 4px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; color: #7dd3fc;
+    }
+    .cs-hero__rules-sub {
+      margin-top: 2px; font-size: .75rem; color: #94a3b8;
+    }
+    @media (max-width: 860px) {
+      .cs-hero .cs-wrap { grid-template-columns: 1fr; }
+      .cs-hero__visual { justify-self: center; width: auto; order: -1; }
+      .cs-hero__rules-total { min-width: 132px; padding: 10px 12px; }
+    }
     @media (max-width: 860px) {
       .cs-platforms { grid-template-columns: 1fr; margin-top: 24px; }
       .cs-item { grid-template-columns: 48px 1fr; }
@@ -268,7 +315,7 @@
   "softwareVersion": "Browser 1.8.36",
   "downloadUrl": "https://clofix.com/downloads/clofix-shield-firefox-v1.8.36-20261201.zip",
   "url": "https://clofix.com/clofix-shield",
-  "image": "https://clofix.com/img/clofix-shield-screen.png",
+  "image": "https://clofix.com/img/share.jpg",
   "description": "Android and browser protection with 96 mobile engines, 80 extension defenses, and 15 Ed25519-signed CloFix threat-intel rule feeds covering phishing, malware, scam, trackers, privacy, and device integrity.",
   "brand": {
     "@type": "Brand",
@@ -471,7 +518,7 @@
     "description": "Technical feature guide for CloFix Shield mobile and browser protection, including phishing, malware, scam, privacy, and signed rule sync.",
     "url": "https://clofix.com/clofix-shield",
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://clofix.com/clofix-shield" },
-    "image": "https://clofix.com/img/clofix-shield-screen.png",
+    "image": "https://clofix.com/img/share.jpg",
     "datePublished": "2026-11-29",
     "dateModified": "2026-11-29",
     "inLanguage": "en-US",
@@ -3724,6 +3771,13 @@
           <a class="cs-btn cs-btn--ghost" href="#features">Browse all features</a>
         </div>
       </div>
+      <div class="cs-hero__visual">
+        <aside class="cs-hero__rules-total" aria-label="Signed threat-intel rule data">
+          <div class="cs-hero__rules-num">693,014</div>
+          <div class="cs-hero__rules-label">Rule data</div>
+          <div class="cs-hero__rules-sub">Listed entries · live pack</div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -4062,21 +4116,21 @@
 </div>
 <h3 id="features-rules">Rule feeds · 15</h3>
 <div class="cs-grid">
-<article class="cs-card" id="feature-rules-1"><h3>Malware</h3><p>Known malware, C2, and malicious site hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-2"><h3>Phishing</h3><p>Fake login and credential-theft hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-3"><h3>Ads &amp; trackers</h3><p>Ad and tracker hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-4"><h3>Malicious IPs</h3><p>Exact IPv4 or compact CIDR drops</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-5"><h3>Adult content</h3><p>Adult hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-6"><h3>Location tracing</h3><p>Location SDK and telemetry hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-7"><h3>Cryptomining</h3><p>Miner hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-8"><h3>Malicious downloads</h3><p>Crack and malicious download hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-9"><h3>Analytics</h3><p>Analytics and telemetry endpoints</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-10"><h3>Spyware</h3><p>Spyware communication hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-11"><h3>Stalkerware</h3><p>Stalkerware monitoring hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-12"><h3>Scam</h3><p>Known scam website hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-13"><h3>Payment fraud</h3><p>Fake payment and checkout hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-14"><h3>Ransomware</h3><p>Ransomware C2 and payment hosts</p><span class="cs-meta">Rules</span></article>
-<article class="cs-card" id="feature-rules-15"><h3>Scam keywords</h3><p>EN and Bangla keyword match for shared text or URLs</p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-1"><h3>Malware</h3><p>Known malware, C2, and malicious site hosts - <strong>72,766</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-2"><h3>Phishing</h3><p>Fake login and credential-theft hosts - <strong>42,753</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-3"><h3>Ads &amp; trackers</h3><p>Ad and tracker hosts - <strong>72,757</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-4"><h3>Malicious IPs</h3><p>Exact IPv4 or compact CIDR drops - <strong>62,022</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-5"><h3>Adult content</h3><p>Adult hosts - <strong>82,713</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-6"><h3>Location tracing</h3><p>Location SDK and telemetry hosts - <strong>30,000</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-7"><h3>Cryptomining</h3><p>Miner hosts - <strong>30,000</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-8"><h3>Malicious downloads</h3><p>Crack and malicious download hosts - <strong>30,000</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-9"><h3>Analytics</h3><p>Analytics and telemetry endpoints - <strong>30,000</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-10"><h3>Spyware</h3><p>Spyware communication hosts - <strong>30,000</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-11"><h3>Stalkerware</h3><p>Stalkerware monitoring hosts - <strong>30,000</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-12"><h3>Scam</h3><p>Known scam website hosts - <strong>40,003</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-13"><h3>Payment fraud</h3><p>Fake payment and checkout hosts - <strong>30,000</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-14"><h3>Ransomware</h3><p>Ransomware C2 and payment hosts - <strong>30,000</strong></p><span class="cs-meta">Rules</span></article>
+<article class="cs-card" id="feature-rules-15"><h3>Scam keywords</h3><p>EN and Bangla keyword match for shared text or URLs - <strong>20,000</strong></p><span class="cs-meta">Rules</span></article>
 </div>
 </div></section>
 </main>
