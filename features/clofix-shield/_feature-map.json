@@ -6,7 +6,7 @@
     "slug": "vpn-firewall",
     "url_path": "/features/clofix-shield/vpn-firewall/",
     "cat": "Network",
-    "summary": "Selective VPN tunnel for DNS filter and IP drops. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Selective VPN tunnel for DNS filter and IP drops. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 2,
@@ -15,7 +15,7 @@
     "slug": "dns-shield",
     "url_path": "/features/clofix-shield/dns-shield/",
     "cat": "Network",
-    "summary": "Filters DNS against threat lists on the tunnel. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Filters DNS against threat lists on the tunnel. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 3,
@@ -24,7 +24,7 @@
     "slug": "phishing-guard",
     "url_path": "/features/clofix-shield/phishing-guard/",
     "cat": "Network",
-    "summary": "Blocks known phishing hosts via DNS. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Blocks known phishing hosts via DNS. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 4,
@@ -33,7 +33,7 @@
     "slug": "malicious-ip-blocking",
     "url_path": "/features/clofix-shield/malicious-ip-blocking/",
     "cat": "Network",
-    "summary": "Drops known bad IPv4 destinations. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Drops known bad IPv4 destinations. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 5,
@@ -42,7 +42,7 @@
     "slug": "domain-reputation",
     "url_path": "/features/clofix-shield/domain-reputation/",
     "cat": "Network",
-    "summary": "Scores host reputation locally. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Scores host reputation locally. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 6,
@@ -51,7 +51,7 @@
     "slug": "network-traffic-analysis",
     "url_path": "/features/clofix-shield/network-traffic-analysis/",
     "cat": "Network",
-    "summary": "Observes DNS block and allow counters. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Observes DNS block and allow counters. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 7,
@@ -60,7 +60,7 @@
     "slug": "suspicious-connection-detection",
     "url_path": "/features/clofix-shield/suspicious-connection-detection/",
     "cat": "Network",
-    "summary": "Blocks suspicious or malicious reputation hosts. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Blocks suspicious or malicious reputation hosts. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 8,
@@ -69,7 +69,7 @@
     "slug": "c2-detection",
     "url_path": "/features/clofix-shield/c2-detection/",
     "cat": "Network",
-    "summary": "Blocks command-and-control style hosts. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Blocks command-and-control style hosts. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 9,
@@ -78,7 +78,7 @@
     "slug": "dns-tunneling-detection",
     "url_path": "/features/clofix-shield/dns-tunneling-detection/",
     "cat": "Network",
-    "summary": "Heuristic long DNS labels and tunnel patterns. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Heuristic long DNS labels and tunnel patterns. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 10,
@@ -87,7 +87,7 @@
     "slug": "network-anomaly",
     "url_path": "/features/clofix-shield/network-anomaly/",
     "cat": "Network",
-    "summary": "Flags anomalous DNS block/allow ratios. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Flags anomalous DNS block/allow ratios. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 11,
@@ -96,7 +96,7 @@
     "slug": "wifi-security-assessment",
     "url_path": "/features/clofix-shield/wifi-security-assessment/",
     "cat": "Network",
-    "summary": "Audits Wi-Fi transport and validation signals. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Audits Wi-Fi transport and validation signals. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 12,
@@ -105,7 +105,7 @@
     "slug": "tracker-ad-domain-blocking",
     "url_path": "/features/clofix-shield/tracker-ad-domain-blocking/",
     "cat": "Network",
-    "summary": "Blocks ad and tracker hosts when Ad Protection is on. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Blocks ad and tracker hosts when Ad Protection is on. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 13,
@@ -114,7 +114,7 @@
     "slug": "malicious-website-blocking",
     "url_path": "/features/clofix-shield/malicious-website-blocking/",
     "cat": "Network",
-    "summary": "Blocks known malicious websites. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Blocks known malicious websites. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 14,
@@ -123,7 +123,7 @@
     "slug": "cryptomining-domain-blocking",
     "url_path": "/features/clofix-shield/cryptomining-domain-blocking/",
     "cat": "Network",
-    "summary": "Blocks miner and crypto-mining hosts. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Blocks miner and crypto-mining hosts. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 15,
@@ -132,7 +132,7 @@
     "slug": "malicious-download-url-blocking",
     "url_path": "/features/clofix-shield/malicious-download-url-blocking/",
     "cat": "Network",
-    "summary": "Blocks crack and malicious download hosts. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Blocks crack and malicious download hosts. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 16,
@@ -141,7 +141,7 @@
     "slug": "custom-domain-blocklist",
     "url_path": "/features/clofix-shield/custom-domain-blocklist/",
     "cat": "Network",
-    "summary": "Admin or user custom domain blocks. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Admin or user custom domain blocks. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 17,
@@ -150,7 +150,7 @@
     "slug": "custom-ip-blocklist",
     "url_path": "/features/clofix-shield/custom-ip-blocklist/",
     "cat": "Network",
-    "summary": "Admin or user custom IP drops. Protects network traffic — blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
+    "summary": "Admin or user custom IP drops. Protects network traffic - blocks phishing, malware, ads, trackers, and bad destinations via CloFix VPN DNS/IP filtering. Platform: Android."
   },
   {
     "n": 18,
@@ -159,7 +159,7 @@
     "slug": "malware-signature-detection",
     "url_path": "/features/clofix-shield/malware-signature-detection/",
     "cat": "Application",
-    "summary": "Malware-related hosts and bad package indicators. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Malware-related hosts and bad package indicators. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 19,
@@ -168,7 +168,7 @@
     "slug": "apk-static-analysis",
     "url_path": "/features/clofix-shield/apk-static-analysis/",
     "cat": "Application",
-    "summary": "Audits APK metadata for visible apps. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Audits APK metadata for visible apps. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 20,
@@ -177,7 +177,7 @@
     "slug": "application-reputation",
     "url_path": "/features/clofix-shield/application-reputation/",
     "cat": "Application",
-    "summary": "Uses installer package as reputation signal. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Uses installer package as reputation signal. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 21,
@@ -186,7 +186,7 @@
     "slug": "app-risk-scanner",
     "url_path": "/features/clofix-shield/app-risk-scanner/",
     "cat": "Application",
-    "summary": "Scores apps by permission density. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Scores apps by permission density. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 22,
@@ -195,7 +195,7 @@
     "slug": "permission-risk-detection",
     "url_path": "/features/clofix-shield/permission-risk-detection/",
     "cat": "Application",
-    "summary": "Flags high-risk permission combinations. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Flags high-risk permission combinations. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 23,
@@ -204,7 +204,7 @@
     "slug": "spyware-indicator-detection",
     "url_path": "/features/clofix-shield/spyware-indicator-detection/",
     "cat": "Application",
-    "summary": "Spyware-like apps and spyware C2 hosts. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Spyware-like apps and spyware C2 hosts. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 24,
@@ -213,7 +213,7 @@
     "slug": "stalkerware-risk-detection",
     "url_path": "/features/clofix-shield/stalkerware-risk-detection/",
     "cat": "Application",
-    "summary": "Stalkerware-style apps and monitoring hosts. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Stalkerware-style apps and monitoring hosts. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 25,
@@ -222,7 +222,7 @@
     "slug": "ransomware-risk-indicators",
     "url_path": "/features/clofix-shield/ransomware-risk-indicators/",
     "cat": "Application",
-    "summary": "Device-admin style app risk signals. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Device-admin style app risk signals. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 26,
@@ -231,7 +231,7 @@
     "slug": "sideloaded-app-risk-detection",
     "url_path": "/features/clofix-shield/sideloaded-app-risk-detection/",
     "cat": "Application",
-    "summary": "Non-Play installer signals. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Non-Play installer signals. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 27,
@@ -240,7 +240,7 @@
     "slug": "application-update-risk",
     "url_path": "/features/clofix-shield/application-update-risk/",
     "cat": "Application",
-    "summary": "Stale install versus update gaps. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Stale install versus update gaps. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 28,
@@ -249,7 +249,7 @@
     "slug": "accessibility-abuse-risk",
     "url_path": "/features/clofix-shield/accessibility-abuse-risk/",
     "cat": "Application",
-    "summary": "Lists enabled accessibility services. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Lists enabled accessibility services. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 29,
@@ -258,7 +258,7 @@
     "slug": "overlay-attack-risk",
     "url_path": "/features/clofix-shield/overlay-attack-risk/",
     "cat": "Application",
-    "summary": "Apps requesting SYSTEM_ALERT_WINDOW. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Apps requesting SYSTEM_ALERT_WINDOW. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 30,
@@ -267,7 +267,7 @@
     "slug": "malicious-app-server-blocking",
     "url_path": "/features/clofix-shield/malicious-app-server-blocking/",
     "cat": "Application",
-    "summary": "Blocks bad app backend hosts. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Blocks bad app backend hosts. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 31,
@@ -276,7 +276,7 @@
     "slug": "suspicious-app-internet-blocking",
     "url_path": "/features/clofix-shield/suspicious-app-internet-blocking/",
     "cat": "Application",
-    "summary": "Restricts suspicious app traffic via CloFix DNS/IP. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Restricts suspicious app traffic via CloFix DNS/IP. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 32,
@@ -285,7 +285,7 @@
     "slug": "per-app-wifi-blocking",
     "url_path": "/features/clofix-shield/per-app-wifi-blocking/",
     "cat": "Application",
-    "summary": "Wi-Fi DNS/IP filtering through CloFix VPN. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Wi-Fi DNS/IP filtering through CloFix VPN. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 33,
@@ -294,7 +294,7 @@
     "slug": "per-app-mobile-data-blocking",
     "url_path": "/features/clofix-shield/per-app-mobile-data-blocking/",
     "cat": "Application",
-    "summary": "Mobile-data DNS/IP filtering through CloFix VPN. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Mobile-data DNS/IP filtering through CloFix VPN. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 34,
@@ -303,7 +303,7 @@
     "slug": "untrusted-app-network-isolation",
     "url_path": "/features/clofix-shield/untrusted-app-network-isolation/",
     "cat": "Application",
-    "summary": "Isolates untrusted destinations via blocklists. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Isolates untrusted destinations via blocklists. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 35,
@@ -312,7 +312,7 @@
     "slug": "app-specific-domain-blocking",
     "url_path": "/features/clofix-shield/app-specific-domain-blocking/",
     "cat": "Application",
-    "summary": "Domain blocks on app traffic through VPN DNS. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "Domain blocks on app traffic through VPN DNS. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 36,
@@ -321,7 +321,7 @@
     "slug": "app-specific-ip-blocking",
     "url_path": "/features/clofix-shield/app-specific-ip-blocking/",
     "cat": "Application",
-    "summary": "IP drops on app traffic through VPN routes. Protects the device from risky or malicious apps — permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
+    "summary": "IP drops on app traffic through VPN routes. Protects the device from risky or malicious apps - permission abuse, spyware/stalkerware signals, sideloading, and app network isolation. Platform: Android."
   },
   {
     "n": 37,
@@ -330,7 +330,7 @@
     "slug": "privacy-risk-assessment",
     "url_path": "/features/clofix-shield/privacy-risk-assessment/",
     "cat": "Privacy",
-    "summary": "Aggregates privacy risk signals. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Aggregates privacy risk signals. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 38,
@@ -339,7 +339,7 @@
     "slug": "privacy-auditor",
     "url_path": "/features/clofix-shield/privacy-auditor/",
     "cat": "Privacy",
-    "summary": "Audits sensitive permission declarations. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Audits sensitive permission declarations. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 39,
@@ -348,7 +348,7 @@
     "slug": "camera-microphone-permission-audit",
     "url_path": "/features/clofix-shield/camera-microphone-permission-audit/",
     "cat": "Privacy",
-    "summary": "Lists apps with camera or mic grants. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Lists apps with camera or mic grants. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 40,
@@ -357,7 +357,7 @@
     "slug": "location-permission-risk",
     "url_path": "/features/clofix-shield/location-permission-risk/",
     "cat": "Privacy",
-    "summary": "Location-telemetry DNS, permission audit, and settings guide. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Location-telemetry DNS, permission audit, and settings guide. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 41,
@@ -366,7 +366,7 @@
     "slug": "clipboard-privacy-guidance",
     "url_path": "/features/clofix-shield/clipboard-privacy-guidance/",
     "cat": "Privacy",
-    "summary": "Guidance only - does not read clipboard. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Guidance only - does not read clipboard. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 42,
@@ -375,7 +375,7 @@
     "slug": "personal-data-exposure-risk",
     "url_path": "/features/clofix-shield/personal-data-exposure-risk/",
     "cat": "Privacy",
-    "summary": "Heuristic exposure from permission sets. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Heuristic exposure from permission sets. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 43,
@@ -384,7 +384,7 @@
     "slug": "data-exfiltration-indicators",
     "url_path": "/features/clofix-shield/data-exfiltration-indicators/",
     "cat": "Privacy",
-    "summary": "Blocks sensitive or exfil-style hosts. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Blocks sensitive or exfil-style hosts. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 44,
@@ -393,7 +393,7 @@
     "slug": "app-tracker-detection",
     "url_path": "/features/clofix-shield/app-tracker-detection/",
     "cat": "Privacy",
-    "summary": "Blocks tracker hosts with Ad & Tracker. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Blocks tracker hosts with Ad & Tracker. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 45,
@@ -402,7 +402,7 @@
     "slug": "device-configuration-security",
     "url_path": "/features/clofix-shield/device-configuration-security/",
     "cat": "Privacy",
-    "summary": "Audits ADB and unknown-sources settings. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Audits ADB and unknown-sources settings. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 46,
@@ -411,7 +411,7 @@
     "slug": "screen-lock-encryption-audit",
     "url_path": "/features/clofix-shield/screen-lock-encryption-audit/",
     "cat": "Privacy",
-    "summary": "Checks keyguard and lock-screen security. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Checks keyguard and lock-screen security. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 47,
@@ -420,7 +420,7 @@
     "slug": "advertising-network-blocking",
     "url_path": "/features/clofix-shield/advertising-network-blocking/",
     "cat": "Privacy",
-    "summary": "Blocks ad network hosts. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Blocks ad network hosts. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 48,
@@ -429,7 +429,7 @@
     "slug": "analytics-endpoint-blocking",
     "url_path": "/features/clofix-shield/analytics-endpoint-blocking/",
     "cat": "Privacy",
-    "summary": "Blocks analytics and telemetry endpoints. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Blocks analytics and telemetry endpoints. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 49,
@@ -438,7 +438,7 @@
     "slug": "data-collection-endpoint-blocking",
     "url_path": "/features/clofix-shield/data-collection-endpoint-blocking/",
     "cat": "Privacy",
-    "summary": "Blocks known data-collection hosts. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Blocks known data-collection hosts. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 50,
@@ -447,7 +447,7 @@
     "slug": "app-specific-tracker-blocking",
     "url_path": "/features/clofix-shield/app-specific-tracker-blocking/",
     "cat": "Privacy",
-    "summary": "Tracker blocks on app VPN traffic. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Tracker blocks on app VPN traffic. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 51,
@@ -456,7 +456,7 @@
     "slug": "background-network-access-blocking",
     "url_path": "/features/clofix-shield/background-network-access-blocking/",
     "cat": "Privacy",
-    "summary": "Background DNS/IP via CloFix VPN filter. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Background DNS/IP via CloFix VPN filter. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 52,
@@ -465,7 +465,7 @@
     "slug": "custom-privacy-filtering-rules",
     "url_path": "/features/clofix-shield/custom-privacy-filtering-rules/",
     "cat": "Privacy",
-    "summary": "Custom privacy domain blocks. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Custom privacy domain blocks. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 53,
@@ -474,7 +474,7 @@
     "slug": "microphone-hard-protection",
     "url_path": "/features/clofix-shield/microphone-hard-protection/",
     "cat": "Privacy",
-    "summary": "Monitor and mic guidance; hard mute only if platform supports. Protects personal data and sensors — camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
+    "summary": "Monitor and mic guidance; hard mute only if platform supports. Protects personal data and sensors - camera/mic/location exposure, trackers, analytics endpoints, and privacy-risk configurations. Platform: Android."
   },
   {
     "n": 54,
@@ -483,7 +483,7 @@
     "slug": "sms-scam-analysis",
     "url_path": "/features/clofix-shield/sms-scam-analysis/",
     "cat": "Scam",
-    "summary": "Analyzes user-shared SMS text for scam language. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Analyzes user-shared SMS text for scam language. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 55,
@@ -492,7 +492,7 @@
     "slug": "smishing-detection",
     "url_path": "/features/clofix-shield/smishing-detection/",
     "cat": "Scam",
-    "summary": "Checks SMS phishing URLs in shared text. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Checks SMS phishing URLs in shared text. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 56,
@@ -501,7 +501,7 @@
     "slug": "qr-code-phishing-scanner",
     "url_path": "/features/clofix-shield/qr-code-phishing-scanner/",
     "cat": "Scam",
-    "summary": "Checks decoded QR URLs against phishing lists. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Checks decoded QR URLs against phishing lists. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 57,
@@ -510,7 +510,7 @@
     "slug": "fake-banking-website-detection",
     "url_path": "/features/clofix-shield/fake-banking-website-detection/",
     "cat": "Scam",
-    "summary": "Blocks fake banking hosts. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Blocks fake banking hosts. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 58,
@@ -519,7 +519,7 @@
     "slug": "fake-payment-link-detection",
     "url_path": "/features/clofix-shield/fake-payment-link-detection/",
     "cat": "Scam",
-    "summary": "Blocks fraudulent payment hosts and links. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Blocks fraudulent payment hosts and links. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 59,
@@ -528,7 +528,7 @@
     "slug": "otp-scam-risk-detection",
     "url_path": "/features/clofix-shield/otp-scam-risk-detection/",
     "cat": "Scam",
-    "summary": "OTP scam language and links - never silent OTP read. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "OTP scam language and links - never silent OTP read. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 60,
@@ -537,7 +537,7 @@
     "slug": "social-engineering-risk-analysis",
     "url_path": "/features/clofix-shield/social-engineering-risk-analysis/",
     "cat": "Scam",
-    "summary": "Urgency and pressure language in shared text. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Urgency and pressure language in shared text. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 61,
@@ -546,7 +546,7 @@
     "slug": "scam-detection",
     "url_path": "/features/clofix-shield/scam-detection/",
     "cat": "Scam",
-    "summary": "EN and Bangla scam domains and keywords. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "EN and Bangla scam domains and keywords. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 62,
@@ -555,7 +555,7 @@
     "slug": "suspicious-url-redirect-analysis",
     "url_path": "/features/clofix-shield/suspicious-url-redirect-analysis/",
     "cat": "Scam",
-    "summary": "Multi-redirect URL pattern analysis. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Multi-redirect URL pattern analysis. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 63,
@@ -564,7 +564,7 @@
     "slug": "credential-phishing-detection",
     "url_path": "/features/clofix-shield/credential-phishing-detection/",
     "cat": "Scam",
-    "summary": "Credential-harvest phishing hosts. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Credential-harvest phishing hosts. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 64,
@@ -573,7 +573,7 @@
     "slug": "fake-shopping-website-blocking",
     "url_path": "/features/clofix-shield/fake-shopping-website-blocking/",
     "cat": "Scam",
-    "summary": "Fake storefront and shopping phishing hosts. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Fake storefront and shopping phishing hosts. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 65,
@@ -582,7 +582,7 @@
     "slug": "fraud-infrastructure-blocking",
     "url_path": "/features/clofix-shield/fraud-infrastructure-blocking/",
     "cat": "Scam",
-    "summary": "Known fraud infrastructure hosts and IPs. Protects against social-engineering fraud — smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
+    "summary": "Known fraud infrastructure hosts and IPs. Protects against social-engineering fraud - smishing, fake banking/payment pages, OTP scams, and scam keywords (EN/Bangla). Platform: Android."
   },
   {
     "n": 66,
@@ -591,7 +591,7 @@
     "slug": "threat-intelligence-aggregation",
     "url_path": "/features/clofix-shield/threat-intelligence-aggregation/",
     "cat": "Threat intel",
-    "summary": "Aggregates local TI for live DNS/IP enforcement. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Aggregates local TI for live DNS/IP enforcement. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 67,
@@ -600,7 +600,7 @@
     "slug": "offline-threat-database",
     "url_path": "/features/clofix-shield/offline-threat-database/",
     "cat": "Threat intel",
-    "summary": "Serves offline domain and IP indicators. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Serves offline domain and IP indicators. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 68,
@@ -609,7 +609,7 @@
     "slug": "ai-threat-analysis",
     "url_path": "/features/clofix-shield/ai-threat-analysis/",
     "cat": "Threat intel",
-    "summary": "Local heuristic classifier - not a remote LLM. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Local heuristic classifier - not a remote LLM. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 69,
@@ -618,7 +618,7 @@
     "slug": "behavioral-anomaly-scoring",
     "url_path": "/features/clofix-shield/behavioral-anomaly-scoring/",
     "cat": "Threat intel",
-    "summary": "Scores verified findings only. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Scores verified findings only. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 70,
@@ -627,7 +627,7 @@
     "slug": "threat-correlation",
     "url_path": "/features/clofix-shield/threat-correlation/",
     "cat": "Threat intel",
-    "summary": "Correlates findings by host and engine. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Correlates findings by host and engine. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 71,
@@ -636,7 +636,7 @@
     "slug": "explainable-threat-decisions",
     "url_path": "/features/clofix-shield/explainable-threat-decisions/",
     "cat": "Threat intel",
-    "summary": "Human-readable decision text. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Human-readable decision text. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 72,
@@ -645,7 +645,7 @@
     "slug": "false-positive-management",
     "url_path": "/features/clofix-shield/false-positive-management/",
     "cat": "Threat intel",
-    "summary": "User-suppressed indicators locally. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "User-suppressed indicators locally. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 73,
@@ -654,7 +654,7 @@
     "slug": "signed-security-rule-updates",
     "url_path": "/features/clofix-shield/signed-security-rule-updates/",
     "cat": "Threat intel",
-    "summary": "Applies only Ed25519-verified packs. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Applies only Ed25519-verified packs. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 74,
@@ -663,7 +663,7 @@
     "slug": "emergency-threat-rule-deployment",
     "url_path": "/features/clofix-shield/emergency-threat-rule-deployment/",
     "cat": "Threat intel",
-    "summary": "Heightened emergency block posture. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Heightened emergency block posture. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 75,
@@ -672,7 +672,7 @@
     "slug": "threat-indicator-blocking",
     "url_path": "/features/clofix-shield/threat-indicator-blocking/",
     "cat": "Threat intel",
-    "summary": "Blocks hosts matching local threat indicators. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Blocks hosts matching local threat indicators. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 76,
@@ -681,7 +681,7 @@
     "slug": "high-confidence-auto-blocking",
     "url_path": "/features/clofix-shield/high-confidence-auto-blocking/",
     "cat": "Threat intel",
-    "summary": "Auto-blocks high-confidence malware and phishing hosts. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Auto-blocks high-confidence malware and phishing hosts. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 77,
@@ -690,7 +690,7 @@
     "slug": "user-approved-custom-blocking",
     "url_path": "/features/clofix-shield/user-approved-custom-blocking/",
     "cat": "Threat intel",
-    "summary": "User-approved custom domain and IP entries. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "User-approved custom domain and IP entries. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 78,
@@ -699,7 +699,7 @@
     "slug": "threat-rule-rollback-protection",
     "url_path": "/features/clofix-shield/threat-rule-rollback-protection/",
     "cat": "Threat intel",
-    "summary": "Keeps previous rule snapshot for safe rollback. Protects with signed CloFix threat intelligence — live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
+    "summary": "Keeps previous rule snapshot for safe rollback. Protects with signed CloFix threat intelligence - live indicator blocking, offline lists, and verified rule integrity. Platform: Android."
   },
   {
     "n": 79,
@@ -708,7 +708,7 @@
     "slug": "android-security-patch-audit",
     "url_path": "/features/clofix-shield/android-security-patch-audit/",
     "cat": "Device",
-    "summary": "Reads SECURITY_PATCH property. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Reads SECURITY_PATCH property. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 80,
@@ -717,7 +717,7 @@
     "slug": "root-device-integrity-risk",
     "url_path": "/features/clofix-shield/root-device-integrity-risk/",
     "cat": "Device",
-    "summary": "Heuristic su and binary presence. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Heuristic su and binary presence. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 81,
@@ -726,7 +726,7 @@
     "slug": "developer-options-debugging-risk",
     "url_path": "/features/clofix-shield/developer-options-debugging-risk/",
     "cat": "Device",
-    "summary": "Checks whether ADB is enabled. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Checks whether ADB is enabled. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 82,
@@ -735,7 +735,7 @@
     "slug": "usb-security-configuration-audit",
     "url_path": "/features/clofix-shield/usb-security-configuration-audit/",
     "cat": "Device",
-    "summary": "Monitors USB and ADB risk; guides hardening. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Monitors USB and ADB risk; guides hardening. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 83,
@@ -744,7 +744,7 @@
     "slug": "security-incident-response",
     "url_path": "/features/clofix-shield/security-incident-response/",
     "cat": "Device",
-    "summary": "Guided incident playbooks. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Guided incident playbooks. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 84,
@@ -753,7 +753,7 @@
     "slug": "emergency-protection-mode",
     "url_path": "/features/clofix-shield/emergency-protection-mode/",
     "cat": "Device",
-    "summary": "Heightened lockdown and alerting mode. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Heightened lockdown and alerting mode. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 85,
@@ -762,7 +762,7 @@
     "slug": "security-alert-notification",
     "url_path": "/features/clofix-shield/security-alert-notification/",
     "cat": "Device",
-    "summary": "Queues security alerts for UI and OS. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Queues security alerts for UI and OS. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 86,
@@ -771,7 +771,7 @@
     "slug": "security-health-score",
     "url_path": "/features/clofix-shield/security-health-score/",
     "cat": "Device",
-    "summary": "Score from verified findings only. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Score from verified findings only. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 87,
@@ -780,7 +780,7 @@
     "slug": "emergency-app-internet-blocking",
     "url_path": "/features/clofix-shield/emergency-app-internet-blocking/",
     "cat": "Device",
-    "summary": "Emergency DNS/IP lockdown via CloFix VPN. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Emergency DNS/IP lockdown via CloFix VPN. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 88,
@@ -789,7 +789,7 @@
     "slug": "emergency-malicious-domain-blocking",
     "url_path": "/features/clofix-shield/emergency-malicious-domain-blocking/",
     "cat": "Device",
-    "summary": "Forces malicious-domain DNS blocking. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Forces malicious-domain DNS blocking. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 89,
@@ -798,7 +798,7 @@
     "slug": "emergency-tracker-blocking",
     "url_path": "/features/clofix-shield/emergency-tracker-blocking/",
     "cat": "Device",
-    "summary": "Forces tracker and ad DNS blocking. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Forces tracker and ad DNS blocking. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 90,
@@ -807,7 +807,7 @@
     "slug": "user-controlled-network-restriction",
     "url_path": "/features/clofix-shield/user-controlled-network-restriction/",
     "cat": "Device",
-    "summary": "User toggle for CloFix VPN DNS restriction. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "User toggle for CloFix VPN DNS restriction. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 91,
@@ -816,7 +816,7 @@
     "slug": "vpn-always-on-protection",
     "url_path": "/features/clofix-shield/vpn-always-on-protection/",
     "cat": "Device",
-    "summary": "Guides Android Always-on VPN for CloFix. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Guides Android Always-on VPN for CloFix. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 92,
@@ -825,7 +825,7 @@
     "slug": "vpn-lockdown-mode-integration",
     "url_path": "/features/clofix-shield/vpn-lockdown-mode-integration/",
     "cat": "Device",
-    "summary": "Guides block connections without VPN. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Guides block connections without VPN. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 93,
@@ -834,7 +834,7 @@
     "slug": "dns-rule-tampering-protection",
     "url_path": "/features/clofix-shield/dns-rule-tampering-protection/",
     "cat": "Device",
-    "summary": "Rejects unsigned rule packs. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Rejects unsigned rule packs. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 94,
@@ -843,7 +843,7 @@
     "slug": "security-rule-integrity-enforcement",
     "url_path": "/features/clofix-shield/security-rule-integrity-enforcement/",
     "cat": "Device",
-    "summary": "Signature-valid rule application only. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Signature-valid rule application only. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 95,
@@ -852,7 +852,7 @@
     "slug": "unauthorized-config-change-prevention",
     "url_path": "/features/clofix-shield/unauthorized-config-change-prevention/",
     "cat": "Device",
-    "summary": "Protection prefs gated by in-app controls. Protects device integrity — patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
+    "summary": "Protection prefs gated by in-app controls. Protects device integrity - patch/root/USB/ADB risk signals, emergency lockdown, and VPN always-on guidance. Platform: Android."
   },
   {
     "n": 96,
@@ -861,7 +861,7 @@
     "slug": "family-protection",
     "url_path": "/features/clofix-shield/family-protection/",
     "cat": "Family",
-    "summary": "Blocks adult hosts when Adult Protection is on. Protects family safety — adult and unwanted content hosts when Adult Protection is enabled. Platform: Android."
+    "summary": "Blocks adult hosts when Adult Protection is on. Protects family safety - adult and unwanted content hosts when Adult Protection is enabled. Platform: Android."
   },
   {
     "n": 1,
@@ -870,7 +870,7 @@
     "slug": "ad-tracker-blocking",
     "url_path": "/features/clofix-shield/ad-tracker-blocking/",
     "cat": "Browser",
-    "summary": "Blocks advertising and tracker network requests. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks advertising and tracker network requests. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 2,
@@ -879,7 +879,7 @@
     "slug": "phishing-protection",
     "url_path": "/features/clofix-shield/phishing-protection/",
     "cat": "Browser",
-    "summary": "Blocks known phishing destinations. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks known phishing destinations. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 3,
@@ -888,7 +888,7 @@
     "slug": "browser-malicious-website-blocking",
     "url_path": "/features/clofix-shield/browser-malicious-website-blocking/",
     "cat": "Browser",
-    "summary": "Blocks malware and malicious sites. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks malware and malicious sites. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 4,
@@ -897,7 +897,7 @@
     "slug": "cross-site-tracking",
     "url_path": "/features/clofix-shield/cross-site-tracking/",
     "cat": "Browser",
-    "summary": "Hardens cross-site tracking paths. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Hardens cross-site tracking paths. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 5,
@@ -906,7 +906,7 @@
     "slug": "cryptojacking-protection",
     "url_path": "/features/clofix-shield/cryptojacking-protection/",
     "cat": "Browser",
-    "summary": "Blocks mining and crypto-jacking scripts and hosts. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks mining and crypto-jacking scripts and hosts. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 6,
@@ -915,7 +915,7 @@
     "slug": "malicious-script-blocking",
     "url_path": "/features/clofix-shield/malicious-script-blocking/",
     "cat": "Browser",
-    "summary": "Stops dangerous script patterns. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Stops dangerous script patterns. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 7,
@@ -924,7 +924,7 @@
     "slug": "pop-up-redirect-protection",
     "url_path": "/features/clofix-shield/pop-up-redirect-protection/",
     "cat": "Browser",
-    "summary": "Stops abusive pop-ups and redirect chains. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Stops abusive pop-ups and redirect chains. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 8,
@@ -933,7 +933,7 @@
     "slug": "dangerous-download-protection",
     "url_path": "/features/clofix-shield/dangerous-download-protection/",
     "cat": "Browser",
-    "summary": "Warns on risky download destinations. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Warns on risky download destinations. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 9,
@@ -942,7 +942,7 @@
     "slug": "browser-fingerprint-protection",
     "url_path": "/features/clofix-shield/browser-fingerprint-protection/",
     "cat": "Browser",
-    "summary": "Best-effort canvas, WebGL, and audio fingerprint noise. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Best-effort canvas, WebGL, and audio fingerprint noise. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": "9b",
@@ -951,7 +951,7 @@
     "slug": "hardware-info",
     "url_path": "/features/clofix-shield/hardware-info/",
     "cat": "Browser",
-    "summary": "Spoofs hardware concurrency, device memory, and WebGL renderer signals. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Spoofs hardware concurrency, device memory, and WebGL renderer signals. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 10,
@@ -960,7 +960,7 @@
     "slug": "webrtc-ip-leak-protection",
     "url_path": "/features/clofix-shield/webrtc-ip-leak-protection/",
     "cat": "Browser",
-    "summary": "Limits WebRTC IP exposure. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Limits WebRTC IP exposure. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 11,
@@ -969,7 +969,7 @@
     "slug": "tracking-url-cleaner",
     "url_path": "/features/clofix-shield/tracking-url-cleaner/",
     "cat": "Browser",
-    "summary": "Strips tracking parameters from URLs. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Strips tracking parameters from URLs. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 12,
@@ -978,7 +978,7 @@
     "slug": "malicious-form-protection",
     "url_path": "/features/clofix-shield/malicious-form-protection/",
     "cat": "Browser",
-    "summary": "Detects risky credential and form traps. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects risky credential and form traps. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 13,
@@ -987,7 +987,7 @@
     "slug": "fake-login-detection",
     "url_path": "/features/clofix-shield/fake-login-detection/",
     "cat": "Browser",
-    "summary": "Flags brand lookalike login pages. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Flags brand lookalike login pages. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 14,
@@ -996,7 +996,7 @@
     "slug": "clickjacking-protection",
     "url_path": "/features/clofix-shield/clickjacking-protection/",
     "cat": "Browser",
-    "summary": "Hardens against UI redress attacks. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Hardens against UI redress attacks. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 15,
@@ -1005,7 +1005,7 @@
     "slug": "browser-notification-protection",
     "url_path": "/features/clofix-shield/browser-notification-protection/",
     "cat": "Browser",
-    "summary": "Guards abusive notification prompts. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Guards abusive notification prompts. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 16,
@@ -1014,7 +1014,7 @@
     "slug": "malvertising-protection",
     "url_path": "/features/clofix-shield/malvertising-protection/",
     "cat": "Browser",
-    "summary": "Blocks malicious ad delivery paths. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks malicious ad delivery paths. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 17,
@@ -1023,7 +1023,7 @@
     "slug": "https-upgrade",
     "url_path": "/features/clofix-shield/https-upgrade/",
     "cat": "Browser",
-    "summary": "Upgrades eligible requests to HTTPS. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Upgrades eligible requests to HTTPS. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 18,
@@ -1032,7 +1032,7 @@
     "slug": "web-beacons-blocking",
     "url_path": "/features/clofix-shield/web-beacons-blocking/",
     "cat": "Browser",
-    "summary": "Blocks tracking pixels and beacons. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks tracking pixels and beacons. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 19,
@@ -1041,7 +1041,7 @@
     "slug": "suspicious-extension-monitoring",
     "url_path": "/features/clofix-shield/suspicious-extension-monitoring/",
     "cat": "Browser",
-    "summary": "Reviews other extensions for risk signals. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Reviews other extensions for risk signals. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 20,
@@ -1050,7 +1050,7 @@
     "slug": "privacy-leak-protection",
     "url_path": "/features/clofix-shield/privacy-leak-protection/",
     "cat": "Browser",
-    "summary": "Reduces common privacy leak vectors. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Reduces common privacy leak vectors. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 21,
@@ -1059,7 +1059,7 @@
     "slug": "clipboard-hijack-detection",
     "url_path": "/features/clofix-shield/clipboard-hijack-detection/",
     "cat": "Browser",
-    "summary": "Detects clipboard abuse patterns. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects clipboard abuse patterns. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 22,
@@ -1068,7 +1068,7 @@
     "slug": "password-reuse-leak-warning",
     "url_path": "/features/clofix-shield/password-reuse-leak-warning/",
     "cat": "Browser",
-    "summary": "Optional reuse and leak warnings. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Optional reuse and leak warnings. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 23,
@@ -1077,7 +1077,7 @@
     "slug": "file-picture-guard",
     "url_path": "/features/clofix-shield/file-picture-guard/",
     "cat": "Browser",
-    "summary": "Scans embeds for script, URL, and tracker payloads. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Scans embeds for script, URL, and tracker payloads. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 24,
@@ -1086,7 +1086,7 @@
     "slug": "private-network-access-guard",
     "url_path": "/features/clofix-shield/private-network-access-guard/",
     "cat": "Browser",
-    "summary": "Blocks public pages from probing private nets. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks public pages from probing private nets. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 25,
@@ -1095,7 +1095,7 @@
     "slug": "oauth-phishing-protection",
     "url_path": "/features/clofix-shield/oauth-phishing-protection/",
     "cat": "Browser",
-    "summary": "Guards against OAuth consent phishing. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Guards against OAuth consent phishing. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 26,
@@ -1104,7 +1104,7 @@
     "slug": "homograph-domain-protection",
     "url_path": "/features/clofix-shield/homograph-domain-protection/",
     "cat": "Browser",
-    "summary": "Detects lookalike Unicode domains. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects lookalike Unicode domains. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 27,
@@ -1113,7 +1113,7 @@
     "slug": "qr-code-phishing-protection",
     "url_path": "/features/clofix-shield/qr-code-phishing-protection/",
     "cat": "Browser",
-    "summary": "Checks QR-driven navigations. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Checks QR-driven navigations. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 28,
@@ -1122,7 +1122,7 @@
     "slug": "browser-permission-guard",
     "url_path": "/features/clofix-shield/browser-permission-guard/",
     "cat": "Browser",
-    "summary": "Watches sensitive permission prompts. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Watches sensitive permission prompts. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 29,
@@ -1131,7 +1131,7 @@
     "slug": "websocket-threat-protection",
     "url_path": "/features/clofix-shield/websocket-threat-protection/",
     "cat": "Browser",
-    "summary": "Blocks abusive WebSocket destinations. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks abusive WebSocket destinations. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 30,
@@ -1140,7 +1140,7 @@
     "slug": "service-worker-abuse-detection",
     "url_path": "/features/clofix-shield/service-worker-abuse-detection/",
     "cat": "Browser",
-    "summary": "Detects abusive service-worker patterns. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects abusive service-worker patterns. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 31,
@@ -1149,7 +1149,7 @@
     "slug": "fake-captcha-protection",
     "url_path": "/features/clofix-shield/fake-captcha-protection/",
     "cat": "Browser",
-    "summary": "Flags fake CAPTCHA social-engineering pages. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Flags fake CAPTCHA social-engineering pages. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 32,
@@ -1158,7 +1158,7 @@
     "slug": "fake-browser-update-protection",
     "url_path": "/features/clofix-shield/fake-browser-update-protection/",
     "cat": "Browser",
-    "summary": "Blocks fake update scareware pages. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks fake update scareware pages. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 33,
@@ -1167,7 +1167,7 @@
     "slug": "banking-protection-mode",
     "url_path": "/features/clofix-shield/banking-protection-mode/",
     "cat": "Browser",
-    "summary": "Heightened posture for banking sessions. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Heightened posture for banking sessions. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 34,
@@ -1176,7 +1176,7 @@
     "slug": "payment-redirect-protection",
     "url_path": "/features/clofix-shield/payment-redirect-protection/",
     "cat": "Browser",
-    "summary": "Guards payment redirect abuse. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Guards payment redirect abuse. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 35,
@@ -1185,7 +1185,7 @@
     "slug": "sensitive-upload-protection",
     "url_path": "/features/clofix-shield/sensitive-upload-protection/",
     "cat": "Browser",
-    "summary": "Warns on risky sensitive uploads. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Warns on risky sensitive uploads. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 36,
@@ -1194,7 +1194,7 @@
     "slug": "image-metadata-protection",
     "url_path": "/features/clofix-shield/image-metadata-protection/",
     "cat": "Browser",
-    "summary": "Helps reduce image metadata exposure. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Helps reduce image metadata exposure. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 37,
@@ -1203,7 +1203,7 @@
     "slug": "file-signature-verification",
     "url_path": "/features/clofix-shield/file-signature-verification/",
     "cat": "Browser",
-    "summary": "Checks file signatures for mismatch risk. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Checks file signatures for mismatch risk. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 38,
@@ -1212,7 +1212,7 @@
     "slug": "svg-threat-protection",
     "url_path": "/features/clofix-shield/svg-threat-protection/",
     "cat": "Browser",
-    "summary": "Blocks hostile SVG payloads. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks hostile SVG payloads. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 39,
@@ -1221,7 +1221,7 @@
     "slug": "browser-storage-risk-detection",
     "url_path": "/features/clofix-shield/browser-storage-risk-detection/",
     "cat": "Browser",
-    "summary": "Flags abusive storage patterns. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Flags abusive storage patterns. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 40,
@@ -1230,7 +1230,7 @@
     "slug": "tabnabbing-protection",
     "url_path": "/features/clofix-shield/tabnabbing-protection/",
     "cat": "Browser",
-    "summary": "Hardens against tabnabbing. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Hardens against tabnabbing. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 41,
@@ -1239,7 +1239,7 @@
     "slug": "ai-scam-website-detection",
     "url_path": "/features/clofix-shield/ai-scam-website-detection/",
     "cat": "Browser",
-    "summary": "Heuristic AI scam page detection. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Heuristic AI scam page detection. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 42,
@@ -1248,7 +1248,7 @@
     "slug": "threat-intelligence-protection",
     "url_path": "/features/clofix-shield/threat-intelligence-protection/",
     "cat": "Browser",
-    "summary": "Applies synced CloFix threat intel rules. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Applies synced CloFix threat intel rules. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 43,
@@ -1257,7 +1257,7 @@
     "slug": "website-security-inspector",
     "url_path": "/features/clofix-shield/website-security-inspector/",
     "cat": "Browser",
-    "summary": "Auto and deep site inspection reports. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Auto and deep site inspection reports. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 44,
@@ -1266,7 +1266,7 @@
     "slug": "malicious-iframe-blocking",
     "url_path": "/features/clofix-shield/malicious-iframe-blocking/",
     "cat": "Browser",
-    "summary": "Blocks hostile iframes and nested frame abuse. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks hostile iframes and nested frame abuse. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 45,
@@ -1275,7 +1275,7 @@
     "slug": "redirect-chain-protection",
     "url_path": "/features/clofix-shield/redirect-chain-protection/",
     "cat": "Browser",
-    "summary": "Stops long malicious redirect chains. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Stops long malicious redirect chains. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 46,
@@ -1284,7 +1284,7 @@
     "slug": "xss-attack-detection",
     "url_path": "/features/clofix-shield/xss-attack-detection/",
     "cat": "Browser",
-    "summary": "Scrubs and flags cross-site scripting patterns. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Scrubs and flags cross-site scripting patterns. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 47,
@@ -1293,7 +1293,7 @@
     "slug": "webassembly-risk-detection",
     "url_path": "/features/clofix-shield/webassembly-risk-detection/",
     "cat": "Browser",
-    "summary": "Flags risky WebAssembly payloads. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Flags risky WebAssembly payloads. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 48,
@@ -1302,7 +1302,7 @@
     "slug": "browser-exploit-detection",
     "url_path": "/features/clofix-shield/browser-exploit-detection/",
     "cat": "Browser",
-    "summary": "Heuristic browser exploit and drive-by signals. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Heuristic browser exploit and drive-by signals. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 49,
@@ -1311,7 +1311,7 @@
     "slug": "drive-by-download-protection",
     "url_path": "/features/clofix-shield/drive-by-download-protection/",
     "cat": "Browser",
-    "summary": "Blocks silent drive-by download attempts. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks silent drive-by download attempts. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 50,
@@ -1320,7 +1320,7 @@
     "slug": "youtube-video-ad-blocking",
     "url_path": "/features/clofix-shield/youtube-video-ad-blocking/",
     "cat": "Browser",
-    "summary": "Blocks YouTube video ads with a large synced ad-host list and page scrub. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks YouTube video ads with a large synced ad-host list and page scrub. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 51,
@@ -1329,7 +1329,7 @@
     "slug": "clofix-url-exposer",
     "url_path": "/features/clofix-shield/clofix-url-exposer/",
     "cat": "Browser",
-    "summary": "Hover short links to reveal the long URL and block malicious destinations. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Hover short links to reveal the long URL and block malicious destinations. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 52,
@@ -1338,7 +1338,7 @@
     "slug": "privacy-cookie-consent-guard",
     "url_path": "/features/clofix-shield/privacy-cookie-consent-guard/",
     "cat": "Browser",
-    "summary": "Auto Reject All on cookie consent banners when protection is on. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Auto Reject All on cookie consent banners when protection is on. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 54,
@@ -1347,7 +1347,7 @@
     "slug": "session-hijacking-guard",
     "url_path": "/features/clofix-shield/session-hijacking-guard/",
     "cat": "Browser",
-    "summary": "Detects suspicious session and token exposure. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects suspicious session and token exposure. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 55,
@@ -1356,7 +1356,7 @@
     "slug": "browser-data-exfiltration-guard",
     "url_path": "/features/clofix-shield/browser-data-exfiltration-guard/",
     "cat": "Browser",
-    "summary": "Soft-blocks sensitive forms posting to unauthorized cross-origin domains. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Soft-blocks sensitive forms posting to unauthorized cross-origin domains. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 56,
@@ -1365,7 +1365,7 @@
     "slug": "credential-theft-protection",
     "url_path": "/features/clofix-shield/credential-theft-protection/",
     "cat": "Browser",
-    "summary": "Detects suspicious scripts and cross-origin login credential theft attempts. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects suspicious scripts and cross-origin login credential theft attempts. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 57,
@@ -1374,7 +1374,7 @@
     "slug": "account-takeover-risk-detection",
     "url_path": "/features/clofix-shield/account-takeover-risk-detection/",
     "cat": "Browser",
-    "summary": "Flags suspicious account verification and takeover-style login pages. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Flags suspicious account verification and takeover-style login pages. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 58,
@@ -1383,7 +1383,7 @@
     "slug": "browser-in-the-browser-protection",
     "url_path": "/features/clofix-shield/browser-in-the-browser-protection/",
     "cat": "Browser",
-    "summary": "Detects fake Google, Microsoft, or Facebook login popup UI. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects fake Google, Microsoft, or Facebook login popup UI. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 59,
@@ -1392,7 +1392,7 @@
     "slug": "javascript-supply-chain-guard",
     "url_path": "/features/clofix-shield/javascript-supply-chain-guard/",
     "cat": "Browser",
-    "summary": "Removes known-suspicious third-party script sources. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Removes known-suspicious third-party script sources. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 60,
@@ -1401,7 +1401,7 @@
     "slug": "formjacking-protection",
     "url_path": "/features/clofix-shield/formjacking-protection/",
     "cat": "Browser",
-    "summary": "Watches payment and login form action and field tampering. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Watches payment and login form action and field tampering. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 61,
@@ -1410,7 +1410,7 @@
     "slug": "dom-tampering-protection",
     "url_path": "/features/clofix-shield/dom-tampering-protection/",
     "cat": "Browser",
-    "summary": "Observes sensitive DOM elements for hostile removals. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Observes sensitive DOM elements for hostile removals. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 62,
@@ -1419,7 +1419,7 @@
     "slug": "clipboard-data-leak-guard",
     "url_path": "/features/clofix-shield/clipboard-data-leak-guard/",
     "cat": "Browser",
-    "summary": "Warns before pasting passwords, API keys, or sensitive data. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Warns before pasting passwords, API keys, or sensitive data. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 63,
@@ -1428,7 +1428,7 @@
     "slug": "browser-command-scam-protection",
     "url_path": "/features/clofix-shield/browser-command-scam-protection/",
     "cat": "Browser",
-    "summary": "Detects Win+R, PowerShell, and CMD copy-paste scam pages. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects Win+R, PowerShell, and CMD copy-paste scam pages. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 64,
@@ -1437,7 +1437,7 @@
     "slug": "malicious-browser-protocol-guard",
     "url_path": "/features/clofix-shield/malicious-browser-protocol-guard/",
     "cat": "Browser",
-    "summary": "Blocks suspicious external application protocol launches. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Blocks suspicious external application protocol launches. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 65,
@@ -1446,7 +1446,7 @@
     "slug": "dns-rebinding-guard",
     "url_path": "/features/clofix-shield/dns-rebinding-guard/",
     "cat": "Browser",
-    "summary": "Detects public pages probing private network addresses. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects public pages probing private network addresses. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 66,
@@ -1455,7 +1455,7 @@
     "slug": "browser-cache-risk-detection",
     "url_path": "/features/clofix-shield/browser-cache-risk-detection/",
     "cat": "Browser",
-    "summary": "Soft signal when sensitive page content lacks cache controls. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Soft signal when sensitive page content lacks cache controls. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 67,
@@ -1464,7 +1464,7 @@
     "slug": "security-header-inspector",
     "url_path": "/features/clofix-shield/security-header-inspector/",
     "cat": "Browser",
-    "summary": "Checks CSP, HSTS, and related response security headers. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Checks CSP, HSTS, and related response security headers. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 68,
@@ -1473,7 +1473,7 @@
     "slug": "ssl-tls-risk-guard",
     "url_path": "/features/clofix-shield/ssl-tls-risk-guard/",
     "cat": "Browser",
-    "summary": "Detects insecure HTTP pages and form HTTPS downgrade risks. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects insecure HTTP pages and form HTTPS downgrade risks. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 69,
@@ -1482,7 +1482,7 @@
     "slug": "domain-reputation-engine",
     "url_path": "/features/clofix-shield/domain-reputation-engine/",
     "cat": "Browser",
-    "summary": "Scores new, suspicious, or low-reputation domains. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Scores new, suspicious, or low-reputation domains. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 70,
@@ -1491,7 +1491,7 @@
     "slug": "browser-extension-change-guard",
     "url_path": "/features/clofix-shield/browser-extension-change-guard/",
     "cat": "Browser",
-    "summary": "Logs other extension install, enable, and permission-related changes. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Logs other extension install, enable, and permission-related changes. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 71,
@@ -1500,7 +1500,7 @@
     "slug": "malicious-document-guard",
     "url_path": "/features/clofix-shield/malicious-document-guard/",
     "cat": "Browser",
-    "summary": "Checks PDF, HTML, and document links for embedded hostile schemes. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Checks PDF, HTML, and document links for embedded hostile schemes. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 72,
@@ -1509,7 +1509,7 @@
     "slug": "browser-version-security-guard",
     "url_path": "/features/clofix-shield/browser-version-security-guard/",
     "cat": "Browser",
-    "summary": "Warns on outdated Chrome or Firefox major versions. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Warns on outdated Chrome or Firefox major versions. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 73,
@@ -1518,7 +1518,7 @@
     "slug": "email-link-protection",
     "url_path": "/features/clofix-shield/email-link-protection/",
     "cat": "Browser",
-    "summary": "Checks webmail outbound links against threat intel. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Checks webmail outbound links against threat intel. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 74,
@@ -1527,7 +1527,7 @@
     "slug": "e-commerce-scam-protection",
     "url_path": "/features/clofix-shield/e-commerce-scam-protection/",
     "cat": "Browser",
-    "summary": "Detects fake shopping and suspicious checkout page signals. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects fake shopping and suspicious checkout page signals. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 75,
@@ -1536,7 +1536,7 @@
     "slug": "cryptocurrency-scam-protection",
     "url_path": "/features/clofix-shield/cryptocurrency-scam-protection/",
     "cat": "Browser",
-    "summary": "Detects fake wallet, airdrop, and wallet-drainer indicators. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects fake wallet, airdrop, and wallet-drainer indicators. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 76,
@@ -1545,7 +1545,7 @@
     "slug": "ai-prompt-injection-guard",
     "url_path": "/features/clofix-shield/ai-prompt-injection-guard/",
     "cat": "Browser",
-    "summary": "Detects suspicious prompt-injection text on AI sites. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Detects suspicious prompt-injection text on AI sites. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 77,
@@ -1554,7 +1554,7 @@
     "slug": "ai-data-privacy-guard",
     "url_path": "/features/clofix-shield/ai-data-privacy-guard/",
     "cat": "Browser",
-    "summary": "Warns before submitting sensitive data to AI chat sites. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Warns before submitting sensitive data to AI chat sites. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 78,
@@ -1563,7 +1563,7 @@
     "slug": "browser-network-anomaly-detection",
     "url_path": "/features/clofix-shield/browser-network-anomaly-detection/",
     "cat": "Browser",
-    "summary": "Flags unusually large third-party outbound connection sets. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Flags unusually large third-party outbound connection sets. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 79,
@@ -1572,7 +1572,7 @@
     "slug": "cross-origin-data-leak-guard",
     "url_path": "/features/clofix-shield/cross-origin-data-leak-guard/",
     "cat": "Browser",
-    "summary": "Warns on sensitive cross-origin form posts. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Warns on sensitive cross-origin form posts. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 80,
@@ -1581,7 +1581,7 @@
     "slug": "browser-security-autopilot",
     "url_path": "/features/clofix-shield/browser-security-autopilot/",
     "cat": "Browser",
-    "summary": "Tightens session protection policy when page risk is high. Protects the browser session — phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
+    "summary": "Tightens session protection policy when page risk is high. Protects the browser session - phishing, malware pages, trackers, downloads, fingerprinting, and web threat heuristics. Platform: Browser."
   },
   {
     "n": 1,
@@ -1590,7 +1590,7 @@
     "slug": "blocked-domains",
     "url_path": "/features/clofix-shield/blocked-domains/",
     "cat": "Rules",
-    "summary": "Known malware, C2, and malicious site hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Known malware, C2, and malicious site hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 2,
@@ -1599,7 +1599,7 @@
     "slug": "phishing-domains",
     "url_path": "/features/clofix-shield/phishing-domains/",
     "cat": "Rules",
-    "summary": "Fake login and credential-theft hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Fake login and credential-theft hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 3,
@@ -1608,7 +1608,7 @@
     "slug": "tracker-domains",
     "url_path": "/features/clofix-shield/tracker-domains/",
     "cat": "Rules",
-    "summary": "Ad and tracker hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Ad and tracker hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 4,
@@ -1617,7 +1617,7 @@
     "slug": "malicious-ips",
     "url_path": "/features/clofix-shield/malicious-ips/",
     "cat": "Rules",
-    "summary": "Exact IPv4 or compact CIDR drops. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Exact IPv4 or compact CIDR drops. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 5,
@@ -1626,7 +1626,7 @@
     "slug": "adult-domains",
     "url_path": "/features/clofix-shield/adult-domains/",
     "cat": "Rules",
-    "summary": "Adult hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Adult hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 6,
@@ -1635,7 +1635,7 @@
     "slug": "location-tracing-domains",
     "url_path": "/features/clofix-shield/location-tracing-domains/",
     "cat": "Rules",
-    "summary": "Location SDK and telemetry hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Location SDK and telemetry hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 7,
@@ -1644,7 +1644,7 @@
     "slug": "cryptomining-domains",
     "url_path": "/features/clofix-shield/cryptomining-domains/",
     "cat": "Rules",
-    "summary": "Miner hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Miner hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 8,
@@ -1653,7 +1653,7 @@
     "slug": "download-block-domains",
     "url_path": "/features/clofix-shield/download-block-domains/",
     "cat": "Rules",
-    "summary": "Crack and malicious download hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Crack and malicious download hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 9,
@@ -1662,7 +1662,7 @@
     "slug": "analytics-domains",
     "url_path": "/features/clofix-shield/analytics-domains/",
     "cat": "Rules",
-    "summary": "Analytics and telemetry endpoints. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Analytics and telemetry endpoints. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 10,
@@ -1671,7 +1671,7 @@
     "slug": "spyware-domains",
     "url_path": "/features/clofix-shield/spyware-domains/",
     "cat": "Rules",
-    "summary": "Spyware communication hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Spyware communication hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 11,
@@ -1680,7 +1680,7 @@
     "slug": "stalkerware-domains",
     "url_path": "/features/clofix-shield/stalkerware-domains/",
     "cat": "Rules",
-    "summary": "Stalkerware monitoring hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Stalkerware monitoring hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 12,
@@ -1689,7 +1689,7 @@
     "slug": "scam-domains",
     "url_path": "/features/clofix-shield/scam-domains/",
     "cat": "Rules",
-    "summary": "Known scam website hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Known scam website hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 13,
@@ -1698,7 +1698,7 @@
     "slug": "payment-fraud-domains",
     "url_path": "/features/clofix-shield/payment-fraud-domains/",
     "cat": "Rules",
-    "summary": "Fake payment and checkout hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Fake payment and checkout hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 14,
@@ -1707,7 +1707,7 @@
     "slug": "ransomware-domains",
     "url_path": "/features/clofix-shield/ransomware-domains/",
     "cat": "Rules",
-    "summary": "Ransomware C2 and payment hosts. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "Ransomware C2 and payment hosts. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   },
   {
     "n": 15,
@@ -1716,6 +1716,6 @@
     "slug": "scam-keywords",
     "url_path": "/features/clofix-shield/scam-keywords/",
     "cat": "Rules",
-    "summary": "EN and Bangla keyword match for shared text or URLs. Signed CloFix rule feed — keeps blocklists current for this threat class across Shield clients. Platform: Rules."
+    "summary": "EN and Bangla keyword match for shared text or URLs. Signed CloFix rule feed - keeps blocklists current for this threat class across Shield clients. Platform: Rules."
   }
 ]
