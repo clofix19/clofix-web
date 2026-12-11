@@ -237,6 +237,8 @@
 
     /* Secure Git Gateway */
     .gw-block { margin-top: 2.5rem; }
+    .gw-providers { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+    .gw-providers span { padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(30, 41, 59, 0.6); color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; }
     .gw-block > h3 { font-size: 1.25rem; color: #f8fafc; margin-bottom: 0.9rem; }
     .gw-block > h3 span { font: 700 0.8rem var(--font-mono); color: var(--brand); margin-right: 0.5rem; }
     .gw-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
@@ -856,11 +858,12 @@
         <div class="section-head">
           <p class="eyebrow">CloFix command example</p>
           <h2 id="example-title">One command from key to shell.</h2>
-          <p class="lead">The user never sees a server IP, SSH port or password file. Choose how they log in to the Linux server: <strong>password login</strong> with their own local account, or <strong>SSH key (PEM) login</strong>, where the server's Ed25519 key signs the session and no password is typed.</p>
+          <p class="lead">The user never sees a server IP, SSH port or password file. Choose how they log in to the Linux server: <strong>password login</strong> with their own local account, or <strong>SSH key (PEM) login</strong>, where the server's Ed25519 key signs the session and no password is typed. For source code, <strong>Git login</strong> signs the computer in once, then plain <code>git</code> works against GitHub, GitLab and Bitbucket with no provider token on the laptop.</p>
         </div>
-        <div class="tabs" role="tablist" aria-label="Server login mode">
+        <div class="tabs" role="tablist" aria-label="Login mode">
           <button type="button" class="tab" role="tab" id="tab-login-pass" aria-controls="panel-login-pass" aria-selected="true">Password login</button>
           <button type="button" class="tab" role="tab" id="tab-login-key" aria-controls="panel-login-key" aria-selected="false" tabindex="-1">SSH key (PEM) login</button>
+          <button type="button" class="tab" role="tab" id="tab-login-git" aria-controls="panel-login-git" aria-selected="false" tabindex="-1">Git login</button>
         </div>
         <div class="cmd-demo">
           <div class="tab-panel" role="tabpanel" id="panel-login-pass" aria-labelledby="tab-login-pass">
@@ -939,9 +942,60 @@ logout
           </figure>
           <p class="tab-note">Key mode: the agent generates an Ed25519 PEM key on the server, the admin keeps it encrypted and signs each login. It is never added to <code>authorized_keys</code> and rotates automatically (7, 30 or 90 days).</p>
           </div>
+          <div class="tab-panel" role="tabpanel" id="panel-login-git" aria-labelledby="tab-login-git" hidden>
+          <figure class="term">
+            <div class="term-bar" aria-hidden="true">
+              <span class="term-dot" style="background:#f87171"></span>
+              <span class="term-dot" style="background:#fbbf24"></span>
+              <span class="term-dot" style="background:#34d399"></span>
+              <span class="term-title">alice@laptop - clofix git</span>
+            </div>
+            <figcaption class="sr-only">Git login: clofix git login prints a code that alice approves in the ConnectX admin as herself; afterwards plain git clones and pushes GitHub, GitLab and Bitbucket repositories through the ConnectX relay, and a push to main waits for a security reviewer.</figcaption>
+<pre class="term-body"><span class="t-c"># once per computer, after clofix setup (route from Client setup → Your Git access)</span>
+<span class="t-p">$</span> clofix git login K7Q2
+
+Approve this Git login in ConnectX admin, signed in as alice@example.com:
+
+    https://connectx.example.com/#/git-approve?code=Y59A-CPG4
+
+  code: Y59A-CPG4
+
+Waiting for approval…
+<span class="t-ok">[✓]</span> Signed in to ConnectX Git as <span class="t-h">alice@example.com</span> until Dec 12 18:00
+
+<span class="t-c"># your repositories: &lt;connection&gt;/&lt;path&gt;</span>
+<span class="t-p">$</span> clofix git status
+https://relay.example.com/git  signed in as alice@example.com until Dec 12 18:00
+  github/acme/app                  write https://relay.example.com/git/github/acme/app.git
+  gitlab/platform/infra/terraform  read  https://relay.example.com/git/gitlab/platform/infra/terraform.git
+  bitbucket/acme/mobile            write https://relay.example.com/git/bitbucket/acme/mobile.git
+
+<span class="t-c"># plain git from here on - clofix is only the credential helper</span>
+<span class="t-p">$</span> clofix git clone github/acme/app
+git clone https://relay.example.com/git/github/acme/app.git
+<span class="t-p">$</span> cd app &amp;&amp; git checkout -b feature/login &amp;&amp; git commit -qam "login"
+<span class="t-p">$</span> git push origin feature/login
+<span class="t-ok">To</span> https://relay.example.com/git/github/acme/app.git
+ * [new branch]      feature/login -&gt; feature/login
+
+<span class="t-c"># protected branch: waits until a security reviewer approves in ConnectX</span>
+<span class="t-p">$</span> git push origin main
+<span class="t-ok">To</span> https://relay.example.com/git/github/acme/app.git
+   4f2c1aa..9b7e03d  main -&gt; main
+
+<span class="t-p">$</span> git push origin --delete feature/login
+remote: <span class="t-m">ConnectX: deleting refs/heads/feature/login is not allowed</span></pre>
+          </figure>
+          <p class="tab-note">Git mode: only the owner of this computer's setup key can approve the login. clofix keeps a short-lived <code>cxg_</code> session in <code>~/.clofix/git.cf</code> (0600) and never writes it to <code>.git/config</code>; ConnectX holds the GitHub App, GitLab token or Bitbucket credential and checks every clone, fetch and push.</p>
+          </div>
           <ul class="cmd-list" aria-label="clofix commands">
             <li><code>clofix CF-…</code><span>Pair, OTP, server login (skipped in key mode), shell</span></li>
             <li><code>clofix files CF-…</code><span>Two-pane file window (<code>--tui</code> in a terminal)</span></li>
+            <li><code>clofix git login [route]</code><span>Sign this computer in for Git (approve as yourself)</span></li>
+            <li><code>clofix git status</code><span>Git session, repositories and clone URLs</span></li>
+            <li><code>clofix git clone &lt;connection&gt;/&lt;path&gt;</code><span>Clone through ConnectX, e.g. <code>gitlab/group/project</code></span></li>
+            <li><code>clofix git url &lt;connection&gt;/&lt;path&gt;</code><span>Clone URL for an existing checkout</span></li>
+            <li><code>clofix git logout</code><span>End the Git session on this computer</span></li>
             <li><code>clofix setup &lt;url&gt; &lt;key&gt; &lt;CXU-…&gt;</code><span>Trust a deployment once, as your user</span></li>
             <li><code>clofix config</code><span>List trusted deployments</span></li>
             <li><code>clofix device</code><span>Show this computer's device ID</span></li>
@@ -1031,7 +1085,7 @@ logout
           <div class="control"><span class="control-n">10</span><div><h3>Download approval and quarantine</h3><p>Sensitive downloads wait for approval; suspicious uploads are held for review.</p></div></div>
           <div class="control"><span class="control-n">11</span><div><h3>Integrity and drift</h3><p>Watched files are hashed, and config changes show as diffs tied to the session.</p></div></div>
           <div class="control"><span class="control-n">12</span><div><h3>Immutable audit and DR</h3><p>Signed exports to S3 Object Lock, encrypted backups and a restore drill.</p></div></div>
-          <div class="control"><span class="control-n">13</span><div><h3>Secure Git Gateway</h3><p>Normal Git with no GitHub token on laptops; per-repo access, push approval, temporary access, lockdown and full Git audit.</p></div></div>
+          <div class="control"><span class="control-n">13</span><div><h3>Secure Git Gateway</h3><p>Normal Git to GitHub, GitLab and Bitbucket with no provider token on laptops; per-repo access, push approval, temporary access, lockdown and full Git audit.</p></div></div>
         </div>
       </div>
     </section>
@@ -1040,8 +1094,11 @@ logout
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">ConnectX Secure Git Gateway</p>
-          <h2 id="git-gateway-title">Normal Git on every developer PC. GitHub access and policy controlled by ConnectX.</h2>
-          <p class="lead">Developers keep using <code>git</code> from their own computers. ConnectX decides who may clone or push which repository, holds the GitHub credentials, and records every operation, without storing any source code on the ConnectX admin.</p>
+          <h2 id="git-gateway-title">Normal Git on every developer PC. GitHub, GitLab and Bitbucket access controlled by ConnectX.</h2>
+          <p class="lead">Developers keep using <code>git</code> from their own computers. ConnectX decides who may clone or push which repository, holds the provider credentials, and records every operation, without storing any source code on the ConnectX admin.</p>
+          <div class="gw-providers" aria-label="Supported Git providers">
+            <span>GitHub</span><span>GitHub Enterprise Server</span><span>GitLab.com</span><span>GitLab self-managed</span><span>Bitbucket Cloud</span><span>Bitbucket Data Center</span>
+          </div>
         </div>
 
         <div class="gw-block">
@@ -1055,7 +1112,7 @@ logout
             <article class="card">
               <span class="tag">Anywhere</span>
               <h3>Work from anywhere</h3>
-              <p>Reach GitHub repositories from your own PC through the ConnectX relay, with no GitHub token, personal access token or SSH key on the laptop.</p>
+              <p>Reach GitHub, GitLab and Bitbucket repositories from your own PC through the ConnectX relay, with no provider token, personal access token, app password or SSH key on the laptop.</p>
             </article>
             <article class="card">
               <span class="tag">Tools</span>
@@ -1071,10 +1128,11 @@ logout
             <table class="gw-table">
               <thead><tr><th>Benefit</th><th>How it works</th></tr></thead>
               <tbody>
-                <tr><td>Private key protection</td><td>The GitHub App private key is sealed inside ConnectX with AES-256-GCM, like Vault secrets. The admin console only ever shows its fingerprint.</td></tr>
-                <tr><td>No token exposure</td><td>GitHub tokens are minted per operation for one repository and stay on the ConnectX side. Developers hold only a short-lived, revocable ConnectX Git session.</td></tr>
+                <tr><td>Private key protection</td><td>GitHub App keys, GitLab and Bitbucket access tokens and Bitbucket OAuth secrets are sealed inside ConnectX with AES-256-GCM, like Vault secrets. The admin console only ever shows fingerprints.</td></tr>
+                <tr><td>No token exposure</td><td>Provider credentials stay on the ConnectX side: GitHub tokens are minted per operation for one repository, Bitbucket Cloud tokens last about 2 hours, and GitLab tokens are rotated automatically. Developers hold only a short-lived, revocable ConnectX Git session.</td></tr>
+                <tr><td>One policy for every provider</td><td>Several GitHub, GitLab and Bitbucket connections, cloud or self-hosted, under the same grants, push approval, lockdown and audit.</td></tr>
                 <tr><td>Centralized access</td><td>Admins allow repositories and set read or write per account from one access grid.</td></tr>
-                <tr><td>Read-only mode</td><td>Chosen users can only clone, fetch and pull; their pushes are refused before GitHub is contacted.</td></tr>
+                <tr><td>Read-only mode</td><td>Chosen users can only clone, fetch and pull; their pushes are refused before the provider is contacted.</td></tr>
                 <tr><td>Push restriction</td><td>Pushes can be turned off per repository, or held for approval on protected branches or for every push.</td></tr>
                 <tr><td>Session revocation</td><td>Revoking a Git session, disabling the account or removing access stops Git at once, including transfers in progress.</td></tr>
                 <tr><td>Audit trail</td><td>Who did which operation on which repository: user, refs, bytes, duration, IP and computer, in the hash-chained audit log and your SIEM.</td></tr>
@@ -1086,12 +1144,12 @@ logout
 
         <div class="gw-block">
           <h3><span>03</span>Infrastructure benefits: a stateless Git proxy</h3>
-          <div class="gw-flow" role="img" aria-label="Developer PC to CloFix ConnectX proxy to GitHub">
+          <div class="gw-flow" role="img" aria-label="Developer PC to CloFix ConnectX proxy to GitHub, GitLab or Bitbucket">
             <div class="gw-node"><b>Developer PC</b><p>Local source code and Git working directory.</p></div>
             <div class="gw-arrow">Git traffic<br>streamed</div>
             <div class="gw-node gw-node--cx"><b>CloFix ConnectX proxy</b><p>Authentication · Authorization · Policy · Audit</p><small>No repository storage</small></div>
-            <div class="gw-arrow">one-repo<br>token</div>
-            <div class="gw-node"><b>GitHub</b><p>Original repository and Git hosting.</p></div>
+            <div class="gw-arrow">provider<br>credential</div>
+            <div class="gw-node"><b>GitHub · GitLab · Bitbucket</b><p>Original repository and Git hosting, cloud or self-hosted.</p></div>
           </div>
           <ul class="gw-facts">
             <li>No Git repository storage on the admin</li>
@@ -1116,6 +1174,7 @@ logout
                 <tr><td>Unauthorized code push</td><td>Push restriction, read-only accounts and approval before protected-branch pushes.</td></tr>
                 <tr><td>Compliance audit</td><td>Metadata of every Git operation, exportable as PDF, Excel or CSV and forwarded to SIEM.</td></tr>
                 <tr><td>Multiple development teams</td><td>Centralized Git access policies per repository and per account.</td></tr>
+                <tr><td>Code spread over several Git hosts</td><td>GitHub, GitLab and Bitbucket (cloud or self-hosted) behind one gateway, one login and one audit trail.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1124,7 +1183,7 @@ logout
         <div class="gw-block">
           <h3><span>05</span>Gateway controls</h3>
           <div class="controls">
-            <div class="control"><span class="control-n">G1</span><div><h3>Git push approval</h3><p>Pushes to production repositories wait for a security reviewer's approval before they reach GitHub.</p></div></div>
+            <div class="control"><span class="control-n">G1</span><div><h3>Git push approval</h3><p>Pushes to production repositories wait for a security reviewer's approval before they reach the Git provider.</p></div></div>
             <div class="control"><span class="control-n">G2</span><div><h3>Protected branch policy</h3><p><code>main</code>, <code>production</code>, <code>release/*</code> or tags get stricter rules; branch and tag deletes can be blocked.</p></div></div>
             <div class="control"><span class="control-n">G3</span><div><h3>Temporary repository access</h3><p>30 minutes, 1 hour or a custom expiry; access ends by itself.</p></div></div>
             <div class="control"><span class="control-n">G4</span><div><h3>Git activity risk detection</h3><p>Unusual volume, many repositories in a short time and repeated denied access raise alerts, with optional automatic session revoke.</p></div></div>
@@ -1136,7 +1195,8 @@ logout
           <h3><span>06</span>Why ConnectX Secure Git Gateway</h3>
           <ol class="gw-diff">
             <li><b>No code storage.</b> The ConnectX admin never stores source code.</li>
-            <li><b>No GitHub token on the client.</b> GitHub credentials stay on the ConnectX side.</li>
+            <li><b>No provider token on the client.</b> GitHub, GitLab and Bitbucket credentials stay on the ConnectX side.</li>
+            <li><b>Multi-provider.</b> GitHub, GitLab and Bitbucket, cloud or self-hosted, under one policy.</li>
             <li><b>Zero Trust Git access.</b> Every Git request is authorized.</li>
             <li><b>Centralized Git governance.</b> Control users, repositories and push permissions.</li>
             <li><b>Secure remote Git.</b> Git operations run through ConnectX infrastructure.</li>
@@ -1145,7 +1205,7 @@ logout
           </ol>
         </div>
 
-        <p class="gw-note"><strong>What a Git proxy does not do:</strong> it cannot fully prevent source-code exfiltration. A developer who may clone a repository has the code on their PC. ConnectX governs the GitHub credentials, who gets remote access to which repository, and every Git operation, and records it all. Keep GitHub branch protection on as well: ConnectX checks branch names, not force pushes, and Git LFS and SSH remotes are not proxied.</p>
+        <p class="gw-note"><strong>What a Git proxy does not do:</strong> it cannot fully prevent source-code exfiltration. A developer who may clone a repository has the code on their PC. ConnectX governs the provider credentials, who gets remote access to which repository, and every Git operation, and records it all. Keep branch protection on at GitHub, GitLab or Bitbucket as well: ConnectX checks branch names, not force pushes, and Git LFS and SSH remotes are not proxied.</p>
       </div>
     </section>
 
@@ -1246,17 +1306,18 @@ logout
             </ul>
           </article>
           <article class="feat">
-            <h3>Secure Git Gateway (GitHub)</h3>
+            <h3>Secure Git Gateway (GitHub, GitLab, Bitbucket)</h3>
             <ul>
               <li><code>clofix git login</code> approved in the admin by the setup key's owner; plain <code>git clone</code>, <code>pull</code>, <code>push</code> afterwards</li>
-              <li>No GitHub token, PAT or SSH key on developer computers</li>
-              <li>GitHub App installation tokens minted per operation, one repository, read or write</li>
+              <li>GitHub and GitHub Enterprise Server, GitLab.com and self-managed, Bitbucket Cloud and Data Center; several connections at once</li>
+              <li>No provider token, PAT, app password or SSH key on developer computers</li>
+              <li>Native credentials: GitHub App tokens per operation and repository, GitLab access tokens with automatic rotation, Bitbucket Cloud OAuth tokens (about 2 h), Bitbucket Data Center tokens with expiry warnings</li>
               <li>Repository allowlist and per-account read / write grid, permanent or time-limited</li>
               <li><strong>Emergency lockdown:</strong> stop all pushes or all Git access in one click</li>
               <li>Protected branches and tags wait for approval; branch and tag deletes blocked</li>
               <li>Rate, concurrency, idle, duration and size limits; streaming relay, nothing on disk</li>
               <li>Audit of every clone, fetch and push with refs and bytes; alerts for many repos, volume and repeated denials</li>
-              <li>Live transfers with Stop, revocable sessions, GitHub Enterprise Server support</li>
+              <li>Live transfers with Stop, revocable sessions</li>
             </ul>
           </article>
           <article class="feat">
@@ -1502,16 +1563,17 @@ deploy@web-01:~$</code></pre></div>
             </article>
 
             <article id="doc-git">
-              <h3>6. Secure Git Gateway (GitHub)</h3>
-              <p>Developers clone and push GitHub repositories through the relay. ConnectX holds a GitHub App and mints a short-lived token for one repository per operation, so no GitHub token, personal access token or SSH key ever reaches a laptop.</p>
+              <h3>6. Secure Git Gateway (GitHub, GitLab, Bitbucket)</h3>
+              <p>Developers clone and push GitHub, GitLab and Bitbucket repositories, cloud or self-hosted, through the relay. ConnectX holds each provider's credential and hands it to the relay for one operation, so no provider token, personal access token or SSH key ever reaches a laptop.</p>
               <ol>
-                <li><strong>Admin:</strong> create a GitHub App (Contents read and write, Metadata read), install it on your repositories, then enter the App ID, installation id and private key on the <strong>GitHub</strong> page. Allow repositories and give each account <strong>read</strong> or <strong>write</strong>.</li>
+                <li><strong>Admin:</strong> on the <strong>Git</strong> page, add a connection per provider account: a GitHub App (Contents read and write, Metadata read), a GitLab group or project access token (rotated automatically), a Bitbucket Cloud OAuth consumer, or a Bitbucket Data Center HTTP access token. ConnectX checks it with the provider and seals it. Allow repositories and give each account <strong>read</strong> or <strong>write</strong>.</li>
                 <li><strong>Developer:</strong> run the command shown under <strong>Client setup → Your Git access</strong> and approve the printed link while signed in as yourself:</li>
               </ol>
               <div class="code"><pre><code>clofix git login K7Q2
-clofix git clone acme/app
-cd app &amp;&amp; git pull &amp;&amp; git push</code></pre></div>
-              <p>Pushes to protected branches such as <code>main</code> wait for a security reviewer; deletes can be blocked; read-only accounts cannot push. Access can be given for a limited time (30 minutes, 1 hour, … or until a set date), and <strong>Emergency lockdown</strong> on the GitHub page stops every push, or all Git access, in one click. Every clone, fetch and push is audited with the user, repository, refs and bytes, and live transfers can be stopped from the GitHub page. Serve the relay over HTTPS in production.</p>
+clofix git status                         # your repositories: &lt;connection&gt;/&lt;path&gt;
+clofix git clone gitlab/group/sub/project
+cd project &amp;&amp; git pull &amp;&amp; git push</code></pre></div>
+              <p>Pushes to protected branches such as <code>main</code> wait for a security reviewer; deletes can be blocked; read-only accounts cannot push. Access can be given for a limited time (30 minutes, 1 hour, … or until a set date), and <strong>Emergency lockdown</strong> on the Git page stops every push, or all Git access, in one click. Every clone, fetch and push is audited with the user, provider, repository, refs and bytes, and live transfers can be stopped from the Git page. Serve the relay over HTTPS in production.</p>
             </article>
 
             <article id="doc-operate">
@@ -1563,7 +1625,7 @@ cd app &amp;&amp; git pull &amp;&amp; git push</code></pre></div>
                 <li>Run encrypted backups (<code>scripts/backup.sh</code>) and a regular restore drill (<code>scripts/dr-drill.sh</code>). Losing the discovery key means every client must run <code>clofix setup</code> again; to change it on purpose, use a planned rotation under <strong>Client setup → Trust key</strong>.</li>
                 <li>For tamper-proof evidence, enable the immutable S3 audit export and keep the manifest public key outside ConnectX.</li>
                 <li>Forward audit events to your SIEM over syslog (UDP, TCP, TLS) or a signed webhook.</li>
-                <li>Using ConnectX Git: serve the relay's <code>/git</code> over HTTPS (<code>CONNECTX_GIT_PROXY_URL</code>) and keep GitHub branch protection on.</li>
+                <li>Using ConnectX Git: serve the relay's <code>/git</code> over HTTPS (<code>CONNECTX_GIT_PROXY_URL</code>) and keep branch protection on at the provider. Enter Bitbucket Data Center token expiry dates so ConnectX can warn before they expire.</li>
               </ul>
             </article>
 
@@ -1581,6 +1643,8 @@ cd app &amp;&amp; git pull &amp;&amp; git push</code></pre></div>
                     <tr><td>Device waiting for approval</td><td>Send the operator the output of <code>clofix device</code>; they approve it under <strong>Devices</strong>.</td></tr>
                     <tr><td>Login refused</td><td>Use a local account with a password; check it is not locked, expired or set to <code>nologin</code>, and that policy allows that user.</td></tr>
                     <tr><td><code>git</code> says authentication failed</td><td>The Git sign-in expired, was revoked or the setup key changed. Run <code>clofix git login</code> again and approve it as the user whose setup command the computer ran.</td></tr>
+                    <tr><td><code>clofix git clone</code> says <code>use &lt;connection&gt;/&lt;path&gt;</code> or <code>repository … is not allowed</code></td><td>Use the exact name from <code>clofix git status</code>, which starts with the connection, for example <code>gitlab/group/sub/project</code> or <code>bitbucket/team/app</code>. Ask an admin to allow the repository and grant you access.</td></tr>
+                    <tr><td><code>remote: ConnectX: could not get GitLab access …</code></td><td>The admin's connection credential failed, for example an expired Bitbucket Data Center token or a GitLab token without <code>write_repository</code>. An admin fixes it on the <strong>Git</strong> page (<strong>Test</strong>, <strong>Rotate token</strong> or paste a new token).</td></tr>
                     <tr><td>"No login key yet" in key mode</td><td>The agent has not sent its key. Update the agent with a new install command and check it is online; the key status next to <strong>Server Login</strong> turns <strong>Ready</strong> within a minute.</td></tr>
                   </tbody>
                 </table>
@@ -1594,7 +1658,7 @@ cd app &amp;&amp; git pull &amp;&amp; git push</code></pre></div>
                 <li>Terminal size is fixed at 120×40; window resizes are not forwarded yet.</li>
                 <li>Command deny and approval rules are a best-effort line filter, not a sandbox.</li>
                 <li>A live session cannot move to another relay; if its relay goes down, the user reconnects.</li>
-                <li>ConnectX Git supports GitHub and GitHub Enterprise Server over HTTPS; Git LFS, SSH remotes and force-push detection are not included.</li>
+                <li>ConnectX Git supports GitHub, GitHub Enterprise Server, GitLab (cloud and self-managed) and Bitbucket (Cloud and Data Center) over HTTP(S); Git LFS, SSH remotes and force-push detection are not included, and Bitbucket Data Center tokens are rotated by hand (ConnectX warns before expiry).</li>
               </ul>
             </article>
           </div>
@@ -1626,8 +1690,8 @@ cd app &amp;&amp; git pull &amp;&amp; git push</code></pre></div>
             <p>No. It is the deployment's public Ed25519 key, so it is safe to share; it only lets clofix check that addresses really come from your deployment. The private key never leaves the discovery service. Admins can rotate it from <strong>Client setup → Trust key</strong>: a planned rotation announces the new key in advance and updated clients switch by themselves, while an emergency replace stops the old key at once and users run the new setup command.</p>
           </details>
           <details>
-            <summary>Can developers use GitHub without a personal token?</summary>
-            <p>Yes. With ConnectX Git they run <code>clofix git login</code> once, approve it in the admin, and then use normal <code>git clone</code>, <code>pull</code> and <code>push</code> through the relay. ConnectX mints a GitHub App token for one repository per operation and keeps it off the laptop; admins choose who can read or write each repository, and protected branches can require approval.</p>
+            <summary>Can developers use GitHub, GitLab or Bitbucket without a personal token?</summary>
+            <p>Yes. With ConnectX Git they run <code>clofix git login</code> once, approve it in the admin, and then use normal <code>git clone</code>, <code>pull</code> and <code>push</code> through the relay. ConnectX holds the provider credential (a GitHub App token for one repository per operation, a rotated GitLab access token, a Bitbucket OAuth or access token) and keeps it off the laptop; admins choose who can read or write each repository, and protected branches can require approval.</p>
           </details>
           <details>
             <summary>What is the <code>CXU-…</code> part of the setup command?</summary>
