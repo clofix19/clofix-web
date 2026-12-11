@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="576" viewBox="0 0 1024 576" role="img" aria-labelledby="t d">
+  <title id="t">CloFix ConnectX architecture</title>
+  <desc id="d">A user runs clofix with a one-time pairing key, the operator approves an OTP in the admin console, and the session runs through an SSH relay to an agent that only dials out from the Linux server.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#94a3b8" stroke-opacity="0.07"/>
+    </pattern>
+    <radialGradient id="glowA" cx="18%" cy="0%" r="60%">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="90%" cy="10%" r="55%">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16213a"/>
+      <stop offset="1" stop-color="#0f1729"/>
+    </linearGradient>
+    <linearGradient id="relay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c2a3d"/>
+      <stop offset="1" stop-color="#10213a"/>
+    </linearGradient>
+    <marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="1024" height="576" fill="#0b1220"/>
+  <rect width="1024" height="576" fill="url(#grid)"/>
+  <rect width="1024" height="576" fill="url(#glowA)"/>
+  <rect width="1024" height="576" fill="url(#glowB)"/>
+
+  <g font-family="Sora, 'Segoe UI', Arial, sans-serif">
+    <!-- Title bar -->
+    <rect x="0" y="0" width="1024" height="52" fill="#0d1526"/>
+    <line x1="0" y1="52" x2="1024" y2="52" stroke="#1e2b44"/>
+    <circle cx="28" cy="26" r="6" fill="#f87171"/>
+    <circle cx="48" cy="26" r="6" fill="#fbbf24"/>
+    <circle cx="68" cy="26" r="6" fill="#34d399"/>
+    <text x="96" y="31" fill="#e2e8f0" font-size="15" font-weight="700">CloFix <tspan fill="#f59e0b">ConnectX</tspan><tspan dx="14" fill="#94a3b8" font-size="13" font-weight="400">secure remote shell for Linux fleets</tspan></text>
+    <rect x="828" y="13" width="176" height="26" rx="13" fill="#0f2f26" stroke="#34d399" stroke-opacity="0.55"/>
+    <circle cx="846" cy="26" r="4" fill="#34d399"/>
+    <text x="858" y="30.5" fill="#6ee7b7" font-size="12" font-weight="600">No inbound ports</text>
+
+    <!-- Admin console -->
+    <rect x="357" y="74" width="310" height="112" rx="14" fill="url(#card)" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <text x="377" y="100" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="1.2">ADMIN CONSOLE</text>
+    <text x="377" y="124" fill="#e2e8f0" font-size="14" font-weight="600">Pending login · web-01</text>
+    <text x="377" y="143" fill="#94a3b8" font-size="12">Device MacBook-Pro · 203.0.113.24</text>
+    <rect x="377" y="154" width="150" height="22" rx="6" fill="#0b1220" stroke="#1e2b44"/>
+    <text x="388" y="169.5" fill="#e2e8f0" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">OTP 4821 0937</text>
+    <rect x="567" y="152" width="82" height="26" rx="7" fill="#f59e0b"/>
+    <text x="608" y="169.5" fill="#1c1406" font-size="12" font-weight="700" text-anchor="middle">Approve</text>
+
+    <!-- Admin links -->
+    <line x1="512" y1="186" x2="512" y2="226" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrA)"/>
+    <text x="522" y="211" fill="#fbbf24" font-size="11">policy + attach job</text>
+    <path d="M851 226V130H667" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrA)"/>
+    <text x="760" y="121" fill="#fbbf24" font-size="11" text-anchor="middle">HTTPS long-poll (outbound)</text>
+    <path d="M173 226V130H357" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrS)"/>
+    <text x="265" y="121" fill="#7dd3fc" font-size="11" text-anchor="middle">signed discovery + OTP</text>
+
+    <!-- User laptop -->
+    <rect x="40" y="228" width="266" height="196" rx="14" fill="url(#card)" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <text x="60" y="254" fill="#7dd3fc" font-size="11" font-weight="700" letter-spacing="1.2">USER · CLOFIX CLIENT</text>
+    <text x="60" y="274" fill="#94a3b8" font-size="12">Windows · macOS · Linux</text>
+    <rect x="56" y="286" width="234" height="124" rx="8" fill="#060b16" stroke="#1e2b44"/>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">
+      <text x="68" y="307" fill="#e2e8f0"><tspan fill="#34d399">$</tspan> clofix CF-7Q4M…K2</text>
+      <text x="68" y="327" fill="#94a3b8">✓ discovery signature ok</text>
+      <text x="68" y="347" fill="#94a3b8">OTP: <tspan fill="#e2e8f0">••••••••</tspan></text>
+      <text x="68" y="367" fill="#94a3b8">login: <tspan fill="#e2e8f0">deploy</tspan></text>
+      <text x="68" y="392" fill="#34d399">deploy@web-01:~$ <tspan fill="#e2e8f0">_</tspan></text>
+    </g>
+
+    <!-- Relay -->
+    <rect x="379" y="228" width="266" height="196" rx="14" fill="url(#relay)" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.4"/>
+    <text x="399" y="254" fill="#7dd3fc" font-size="11" font-weight="700" letter-spacing="1.2">RELAY · :8091</text>
+    <text x="399" y="278" fill="#e2e8f0" font-size="15" font-weight="700">SSH data plane</text>
+    <text x="399" y="298" fill="#94a3b8" font-size="12">Ed25519 host key, pinned</text>
+    <g font-size="11" font-weight="600">
+      <rect x="399" y="314" width="108" height="24" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-opacity="0.4"/>
+      <text x="453" y="330" fill="#bae6fd" text-anchor="middle">Zero Trust</text>
+      <rect x="515" y="314" width="112" height="24" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-opacity="0.4"/>
+      <text x="571" y="330" fill="#bae6fd" text-anchor="middle">Recording</text>
+      <rect x="399" y="346" width="108" height="24" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-opacity="0.4"/>
+      <text x="453" y="362" fill="#bae6fd" text-anchor="middle">Deny list</text>
+      <rect x="515" y="346" width="112" height="24" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-opacity="0.4"/>
+      <text x="571" y="362" fill="#bae6fd" text-anchor="middle">Kill / pause</text>
+    </g>
+    <text x="399" y="400" fill="#94a3b8" font-size="12">Idle and max-duration timeouts</text>
+
+    <!-- Linux server -->
+    <rect x="718" y="228" width="266" height="196" rx="14" fill="url(#card)" stroke="#34d399" stroke-opacity="0.4"/>
+    <text x="738" y="254" fill="#6ee7b7" font-size="11" font-weight="700" letter-spacing="1.2">LINUX SERVER · AGENT</text>
+    <text x="738" y="278" fill="#e2e8f0" font-size="15" font-weight="700">connectx-agent</text>
+    <g font-size="12" fill="#cbd5e1">
+      <text x="738" y="306"><tspan fill="#34d399">●</tspan>  Dials out only</text>
+      <text x="738" y="330"><tspan fill="#34d399">●</tspan>  Login checked in /etc/shadow</text>
+      <text x="738" y="354"><tspan fill="#34d399">●</tspan>  PTY shell as the real user</text>
+      <text x="738" y="378"><tspan fill="#34d399">●</tspan>  Files, integrity, drift</text>
+    </g>
+    <text x="738" y="404" fill="#94a3b8" font-size="12">Ubuntu · RHEL · Rocky · Alpine …</text>
+
+    <!-- Data plane arrows -->
+    <line x1="308" y1="330" x2="375" y2="330" stroke="#38bdf8" stroke-width="2" marker-start="url(#arrS)" marker-end="url(#arrS)"/>
+    <text x="341.5" y="320" fill="#7dd3fc" font-size="11" font-weight="600" text-anchor="middle">SSH</text>
+    <line x1="716" y1="330" x2="649" y2="330" stroke="#34d399" stroke-width="2" marker-end="url(#arrS)"/>
+    <text x="682.5" y="320" fill="#6ee7b7" font-size="11" font-weight="600" text-anchor="middle">dial out</text>
+
+    <!-- Feature chips -->
+    <g font-size="12" font-weight="600" text-anchor="middle">
+      <rect x="40" y="456" width="146" height="34" rx="9" fill="#111b30" stroke="#1e2b44"/>
+      <text x="113" y="477.5" fill="#e2e8f0">One-time key</text>
+      <rect x="199.6" y="456" width="146" height="34" rx="9" fill="#111b30" stroke="#1e2b44"/>
+      <text x="272.6" y="477.5" fill="#e2e8f0">Operator OTP</text>
+      <rect x="359.2" y="456" width="146" height="34" rx="9" fill="#111b30" stroke="#1e2b44"/>
+      <text x="432.2" y="477.5" fill="#e2e8f0">Command approval</text>
+      <rect x="518.8" y="456" width="146" height="34" rx="9" fill="#111b30" stroke="#1e2b44"/>
+      <text x="591.8" y="477.5" fill="#e2e8f0">Two-person rule</text>
+      <rect x="678.4" y="456" width="146" height="34" rx="9" fill="#111b30" stroke="#1e2b44"/>
+      <text x="751.4" y="477.5" fill="#e2e8f0">Secret injection</text>
+      <rect x="838" y="456" width="146" height="34" rx="9" fill="#111b30" stroke="#1e2b44"/>
+      <text x="911" y="477.5" fill="#e2e8f0">Immutable audit</text>
+    </g>
+
+    <text x="512" y="532" fill="#94a3b8" font-size="13" text-anchor="middle">Pairing key  →  operator OTP  →  server login  →  shell, recorded and policy-checked end to end</text>
+  </g>
+</svg>

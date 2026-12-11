@@ -18,6 +18,7 @@
     { id: "shield", name: "CloFix Shield", source: "#heroShieldContent" },
     { id: "cloud", name: "CloFix Cloud", source: ".cf-spotlight--cloud" },
     { id: "one", name: "CloFix One", source: ".cf-spotlight--one" },
+    { id: "connectx", name: "CloFix ConnectX", source: ".cf-spotlight--connectx" },
     { id: "sre", name: "CloFix SRE AI", source: "#heroSreContent" }
   ];
   var active = 0;

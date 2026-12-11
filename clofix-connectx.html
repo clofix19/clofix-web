@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://clofix.com/clofix-connectx" />
+  <link rel="alternate" hreflang="en" href="https://clofix.com/clofix-connectx" />
+  <link rel="alternate" hreflang="x-default" href="https://clofix.com/clofix-connectx" />
+
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="author" content="CloFix InfoTech" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="keywords" content="CloFix ConnectX, Zero Trust remote access, secure remote shell, SSH relay, bastion alternative, privileged access management, PAM, no inbound ports, one-time pairing key, OTP, password login, SSH key login, PEM key login, passwordless SSH, Ed25519, session recording, command approval, JIT root access, Linux server access, clofix client, connectx-agent, CloFix InfoTech" />
+
+  <title>CloFix ConnectX | Zero Trust Remote Shell for Linux Servers</title>
+  <meta name="description" content="CloFix ConnectX: Zero Trust shell and file access to Linux servers, no inbound ports. Pairing key + OTP, password or SSH key (PEM) login, recorded sessions." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CloFix InfoTech" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://clofix.com/clofix-connectx" />
+  <meta property="og:title" content="CloFix ConnectX | Zero Trust Remote Shell for Linux Servers" />
+  <meta property="og:description" content="Shell and file access to Linux servers through an SSH relay, with no inbound ports, a one-time pairing key, an operator OTP and full session recording." />
+  <meta property="og:image" content="https://clofix.com/img/clofix-connectx-spotlight.png" />
+  <meta property="og:image:secure_url" content="https://clofix.com/img/clofix-connectx-spotlight.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="576" />
+  <meta property="og:image:alt" content="CloFix ConnectX architecture: clofix client, admin console, SSH relay and outbound-only agent" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@clofix19" />
+  <meta name="twitter:creator" content="@clofix19" />
+  <meta name="twitter:title" content="CloFix ConnectX | Zero Trust Remote Shell for Linux Servers" />
+  <meta name="twitter:description" content="Shell and file access to Linux servers with no inbound ports, one-time keys, operator OTP and recorded sessions." />
+  <meta name="twitter:image" content="https://clofix.com/img/clofix-connectx-spotlight.png" />
+  <meta name="twitter:image:alt" content="CloFix ConnectX architecture preview" />
+
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
+  <link rel="shortcut icon" type="image/x-icon" href="/img/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="style.css?v=20261114css1" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #e2e8f0;
+      --ink-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --paper: #0f172a;
+      --paper-2: #1e293b;
+      --line: rgba(255, 255, 255, 0.1);
+      --brand: #f59e0b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #34d399;
+      --code-bg: #060b16;
+      --max: 1160px;
+      --radius: 14px;
+      --font-display: var(--cf-font-heading, "Hind", "Segoe UI", sans-serif);
+      --font-body: var(--cf-font-body, "Open Sans", "Segoe UI", sans-serif);
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main p, main li { color: var(--muted); }
+    main a { color: inherit; text-decoration: none; }
+    main img { max-width: 100%; display: block; }
+    main :target { scroll-margin-top: calc(var(--header-h, 110px) + 16px); }
+
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(56, 189, 248, 0.14), transparent 55%),
+        radial-gradient(700px 420px at 92% 8%, rgba(245, 158, 11, 0.12), transparent 50%),
+        linear-gradient(180deg, #020617 0%, var(--paper) 40%, #0f172a 100%);
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.35;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+      pointer-events: none;
+    }
+
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+
+    .breadcrumb { width: min(100% - 2rem, var(--max)); margin: 1.25rem auto 0; font-size: 0.82rem; }
+    .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; color: var(--muted); }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb [aria-current] { color: var(--ink-soft); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: #1c1406; }
+    .btn-primary:hover { background: #fbbf24; }
+    .btn-ghost { color: var(--ink-soft); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 3rem 0 3.5rem; }
+    .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 0.9fr 1.1fr; } }
+    .hero-brand {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+    }
+    .hero-brand em { font-style: normal; color: var(--brand); }
+    .hero h1 { font-size: clamp(1.15rem, 2.3vw, 1.45rem); font-weight: 600; color: #f8fafc; line-height: 1.4; margin-bottom: 1rem; }
+    .hero-sub { font-size: 1.08rem; max-width: 38rem; margin-bottom: 1.6rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.8rem; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+    .hero-facts li {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.6);
+    }
+    .hero-facts li::before { content: "●"; color: var(--ok); margin-right: 0.4rem; font-size: 0.6rem; vertical-align: 2px; }
+    .hero-shot {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
+      background: #0b1220;
+    }
+
+    /* Sections */
+    .section { padding: 3.5rem 0; }
+    .section-head { max-width: 46rem; margin-bottom: 2rem; }
+    .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent) !important; margin-bottom: 0.6rem; }
+    .section-head h2 { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.02em; color: #f8fafc; line-height: 1.2; margin-bottom: 0.75rem; }
+    .lead { font-size: 1.05rem; }
+
+    .cmd-demo { display: grid; gap: 1.25rem; align-items: start; }
+    @media (min-width: 960px) { .cmd-demo { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+    .term { border: 1px solid #1e2b44; border-radius: 14px; overflow: hidden; background: var(--code-bg); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35); }
+    .term-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.65rem 0.9rem; background: #0d1526; border-bottom: 1px solid #1e2b44; }
+    .term-dot { width: 11px; height: 11px; border-radius: 50%; }
+    figure.term { margin: 0; }
+    .tab-note { margin-top: 0.75rem; font-size: 0.92rem; }
+    .tab-note code { font-family: var(--font-mono); font-size: 0.85em; color: #bae6fd; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .term-title { margin-left: 0.6rem; font: 600 0.78rem var(--font-mono); color: var(--muted); }
+    .term-body { margin: 0; padding: 1.1rem 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.84rem/1.7 var(--font-mono); color: var(--ink); }
+    .term-body .t-c { color: #64748b; }
+    .term-body .t-p, .term-body .t-ok, .term-body .t-u { color: var(--ok); }
+    .term-body .t-d { color: var(--accent); }
+    .term-body .t-h { color: #fbbf24; }
+    .term-body .t-m { color: var(--muted); }
+    .cmd-list { list-style: none; display: grid; gap: 0.6rem; }
+    .cmd-list li { display: grid; gap: 0.2rem; padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(15, 23, 42, 0.55); font-size: 0.92rem; }
+    .cmd-list code { font: 600 0.88rem var(--font-mono); color: #bae6fd; }
+    .cmd-list span code { font-weight: 400; font-size: 0.8rem; }
+
+    .feat-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+    .feat { padding: 1.3rem 1.35rem; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, rgba(30, 41, 59, 0.55), rgba(15, 23, 42, 0.55)); }
+    .feat--wide { grid-column: 1 / -1; }
+    .feat h3 { font-size: 1.05rem; color: #f8fafc; margin-bottom: 0.75rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
+    .feat ul { list-style: none; display: grid; gap: 0.45rem; }
+    .feat li { position: relative; padding-left: 1.2rem; font-size: 0.92rem; line-height: 1.55; }
+    .feat li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--ok); font-weight: 700; }
+    .feat strong { color: var(--ink); }
+    .feat code { font-family: var(--font-mono); font-size: 0.8em; color: #bae6fd; }
+    .feat-cols { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 1.5rem; }
+    @media (max-width: 400px) { .feat-grid { grid-template-columns: 1fr; } }
+
+    .flow { list-style: none; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); counter-reset: step; }
+    .flow li {
+      counter-increment: step;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(30, 41, 59, 0.45);
+      font-size: 0.92rem;
+    }
+    .flow li::before { content: "0" counter(step); display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--brand); margin-bottom: 0.35rem; }
+    .flow b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 0.2rem; }
+
+    .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .card {
+      padding: 1.35rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.6));
+    }
+    .card h3 { font-size: 1.05rem; color: #f8fafc; margin-bottom: 0.45rem; }
+    .card p { font-size: 0.94rem; line-height: 1.55; }
+    .card .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ok); margin-bottom: 0.5rem; }
+
+    .controls { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .control { display: flex; gap: 0.85rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(15, 23, 42, 0.55); }
+    .control-n { flex: none; width: 2rem; height: 2rem; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 700 0.8rem var(--font-mono); }
+    .control h3 { font-size: 1rem; color: var(--ink); margin-bottom: 0.15rem; }
+    .control p { font-size: 0.92rem; line-height: 1.5; }
+
+    /* Documentation */
+    .docs-layout { display: grid; gap: 2rem; }
+    @media (min-width: 1000px) { .docs-layout { grid-template-columns: 230px minmax(0, 1fr); } }
+    .docs-toc { align-self: start; }
+    @media (min-width: 1000px) { .docs-toc { position: sticky; top: calc(var(--header-h, 110px) + 24px); } }
+    .docs-toc p { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.6rem; }
+    .docs-toc ol { list-style: none; display: grid; gap: 0.15rem; border-left: 1px solid var(--line); }
+    .docs-toc a { display: block; padding: 0.35rem 0.85rem; font-size: 0.9rem; color: var(--muted); border-left: 2px solid transparent; margin-left: -1px; }
+    .docs-toc a:hover, .docs-toc a.is-active { color: var(--ink); border-left-color: var(--brand); }
+
+    .doc { min-width: 0; }
+    .doc article { padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+    .doc article:last-child { border-bottom: 0; }
+    .doc h3 { font-size: 1.45rem; color: #f8fafc; margin-bottom: 0.75rem; }
+    .doc h4 { font-size: 1.08rem; color: var(--ink); margin: 1.5rem 0 0.5rem; }
+    .doc p { margin-bottom: 0.85rem; font-size: 1rem; }
+    .doc ul, .doc ol { padding-left: 1.25rem; margin-bottom: 0.85rem; font-size: 1rem; }
+    .doc li { margin-bottom: 0.3rem; }
+    .doc strong { color: var(--ink); }
+    .doc code { font-family: var(--font-mono); font-size: 0.85em; color: #bae6fd; background: rgba(56, 189, 248, 0.1); padding: 0.1rem 0.35rem; border-radius: 5px; }
+    .doc .note { padding: 0.85rem 1rem; border: 1px solid rgba(245, 158, 11, 0.35); border-left-width: 3px; border-radius: 10px; background: rgba(245, 158, 11, 0.06); font-size: 0.94rem; margin-bottom: 1rem; }
+
+    .code { position: relative; margin: 0.25rem 0 1rem; }
+    .code pre {
+      overflow-x: auto;
+      padding: 1rem 1.1rem;
+      padding-right: 4.5rem;
+      border: 1px solid #1e2b44;
+      border-radius: 10px;
+      background: var(--code-bg);
+      font: 0.84rem/1.65 var(--font-mono);
+      color: var(--ink);
+    }
+    .doc pre code { display: block; padding: 0; margin: 0; background: none; border-radius: 0; color: inherit; font: inherit; white-space: inherit; }
+    .code pre .c { color: #64748b; }
+    .copy-btn {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid #1e2b44;
+      border-radius: 7px;
+      background: #0f172a;
+      color: var(--muted);
+      font: 600 0.74rem var(--font-body);
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--ink); border-color: var(--accent); }
+
+    .table-wrap { overflow-x: auto; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 10px; }
+    .doc table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .doc th, .doc td { text-align: left; padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .doc th { color: var(--ink-soft); font-weight: 600; background: rgba(30, 41, 59, 0.6); white-space: nowrap; }
+    .doc td { color: var(--muted); }
+    .doc tr:last-child td { border-bottom: 0; }
+    .doc td:first-child { color: var(--ink); }
+
+    .tabs { display: flex; gap: 0.4rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+    .tab {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font: 600 0.82rem var(--font-body);
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] { color: #1c1406; background: var(--brand); border-color: var(--brand); }
+    .tab-panel[hidden] { display: none; }
+
+    /* FAQ + CTA */
+    .faq { display: grid; gap: 0.6rem; }
+    .faq details { border: 1px solid var(--line); border-radius: 12px; background: rgba(15, 23, 42, 0.55); }
+    .faq summary { cursor: pointer; padding: 1rem 1.15rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--ink); list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; float: right; color: var(--accent); }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { padding: 0 1.15rem 1rem; font-size: 0.95rem; }
+
+    .cta {
+      text-align: center;
+      padding: 2.75rem 1.5rem;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 18px;
+      background: radial-gradient(600px 240px at 50% 0%, rgba(245, 158, 11, 0.12), transparent 70%), rgba(15, 23, 42, 0.7);
+    }
+    .cta h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; color: #f8fafc; margin-bottom: 0.6rem; }
+    .cta p { max-width: 36rem; margin: 0 auto 1.4rem; }
+    .cta .hero-actions { justify-content: center; margin: 0; }
+
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn { transition: none; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://clofix.com/#organization",
+      "name": "CloFix InfoTech",
+      "url": "https://clofix.com",
+      "logo": { "@type": "ImageObject", "url": "https://clofix.com/img/logo.png" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://clofix.com/clofix-connectx#webpage",
+      "url": "https://clofix.com/clofix-connectx",
+      "name": "CloFix ConnectX | Zero Trust Remote Shell for Linux Servers",
+      "description": "CloFix ConnectX gives users shell and file access to Linux servers through an SSH relay, with no inbound ports, a one-time pairing key, an operator OTP and the server's own login.",
+      "isPartOf": { "@id": "https://clofix.com/#website" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://clofix.com/img/clofix-connectx-spotlight.png" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CloFix ConnectX",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Linux (servers); Windows, macOS, Linux (client)",
+      "publisher": { "@id": "https://clofix.com/#organization" },
+      "url": "https://clofix.com/clofix-connectx",
+      "image": "https://clofix.com/img/clofix-connectx-spotlight.png",
+      "description": "Zero Trust remote shell and file access for Linux servers: outbound-only agent, signed discovery, one-time pairing keys, operator OTP, session recording, command approval and tamper-evident audit."
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "CloFix ConnectX documentation",
+      "about": "Deploying the ConnectX admin, installing the agent, setting up the clofix client and operating sessions",
+      "url": "https://clofix.com/clofix-connectx#docs",
+      "author": { "@id": "https://clofix.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does ConnectX need an open SSH port on my servers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The connectx-agent only makes outbound connections: it long-polls the admin over HTTPS and dials the relay for each session. Servers need no inbound ports." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which accounts do users log in with?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Local Linux accounts on the server. In password mode the agent checks the password against /etc/shadow (yescrypt, SHA-512, SHA-256, bcrypt and MD5-crypt). In key mode every session logs in as one account chosen in the policy, with no password. LDAP, SSSD and PAM-only accounts are not supported yet." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can users log in without a server password?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. With key-based login the connectx-agent generates an Ed25519 login key on the server and hands it to the ConnectX admin, which signs each session for a fixed account. Users enter only the pairing key and the operator's OTP. The key never goes into authorized_keys, cannot be downloaded and rotates automatically every 7, 30 or 90 days." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the key in clofix setup a secret?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It is the deployment's public Ed25519 key, so it is safe to share; it only lets clofix check that addresses really come from your deployment. The private key never leaves the discovery service. Admins can rotate it: a planned rotation announces the new key in advance and updated clients switch by themselves, while an emergency replace stops the old key at once and users run the new setup command." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which operating systems are supported?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The agent runs on Ubuntu, Debian, RHEL, Rocky, AlmaLinux, CentOS, Fedora, Amazon Linux, openSUSE, Alpine and Arch with systemd, OpenRC or SysV. The clofix client runs on Windows 10/11, macOS 11+ and any Linux distribution." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are sessions recorded?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The relay records what the terminal displayed as asciicast v2 (keystrokes are not recorded), and every event goes into a SHA-256 hash-chained audit log that can be exported to S3 Object Lock storage." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WP02RFXGSE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WP02RFXGSE', { send_page_view: true, anonymize_ip: true });
+    gtag('event', 'page_view', { page_title: document.title, page_location: window.location.href });
+  </script>
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="cddKpvYTTvLyoVSQiDI8hA" async></script>
+
+</head>
+<body>
+<!-- CloFix shared header. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<header class="header notranslate" role="banner" itemscope itemtype="https://schema.org/WPHeader" translate="no">
+  <div class="container">
+    <div class="header__wrapper">
+      <a href="/" class="c-logo" itemscope itemtype="https://schema.org/Organization" aria-label="CloFix Home">
+        <img src="img/logo.png"
+             alt="CloFix"
+             class="c-logo__img"
+             itemprop="logo"
+             width="150"
+             height="45"
+             decoding="async">
+        <span class="c-logo__tagline" itemprop="description" data-i18n="nav.tagline">Global WAF</span>
+      </a>
+
+      <nav class="c-nav" role="navigation" aria-label="Main Navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+        <button class="c-nav__toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navContent">
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+        </button>
+
+        <div class="c-nav__content" id="navContent">
+          <ul class="c-list c-list--flex">
+            <li class="c-list__item">
+              <a href="/" class="c-link c-link--list" itemprop="url" data-i18n="nav.home"><span itemprop="name">Home</span></a>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="productDropdown">
+                <span data-i18n="nav.product">Product</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="productDropdown" role="menu" aria-label="Product Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix WAF</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link" data-i18n="nav.overview">Overview</a>
+                      <a role="menuitem" href="/features" class="c-dropdown__mega-link" data-i18n="nav.features">Features</a>
+                      <a role="menuitem" href="/pricing" class="c-dropdown__mega-link" data-i18n="nav.pricing">Pricing</a>
+                      <a role="menuitem" href="/free-trial" class="c-dropdown__mega-link" data-i18n="nav.free_trial">Free Trial</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.platform">Platform</h4>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-connectx" class="c-dropdown__mega-link">CloFix ConnectX</a>
+                      <a role="menuitem" href="/clofix-agent" class="c-dropdown__mega-link">Nano Agent</a>
+                      <a role="menuitem" href="/clofix-api" class="c-dropdown__mega-link">Core API</a>
+                      <a role="menuitem" href="/features/clofix-load-balancer/" class="c-dropdown__mega-link">Load Balancer</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="servicesDropdown">
+                <span data-i18n="nav.services">Services</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="servicesDropdown" role="menu" aria-label="Services Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.core_services">Core Services</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link">CloFix WAF</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/services" class="c-dropdown__mega-link" data-i18n="nav.all_services">All Services</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.engineering">Engineering</h4>
+                      <a role="menuitem" href="/software-development" class="c-dropdown__mega-link" data-i18n="nav.software_dev">Software Development</a>
+                      <a role="menuitem" href="/devsecops" class="c-dropdown__mega-link">DevSecOps</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.managed">Managed Services</h4>
+                      <a role="menuitem" href="/devops-support" class="c-dropdown__mega-link" data-i18n="nav.devops_manage">DevOps Manage Service</a>
+                      <a role="menuitem" href="/cloud-management" class="c-dropdown__mega-link" data-i18n="nav.cloud_manage">Cloud Infra Manage Service</a>
+                      <a role="menuitem" href="/infrastructure-management" class="c-dropdown__mega-link" data-i18n="nav.infrastructure">Infrastructure</a>
+                      <a role="menuitem" href="/free-consultancy" class="c-dropdown__mega-link">Free Consultancy</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="resourcesDropdown">
+                <span data-i18n="nav.resources">Resources</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="resourcesDropdown" role="menu" aria-label="Resources Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.learn">Learn</h4>
+                      <a role="menuitem" href="/event" class="c-dropdown__mega-link" data-i18n="nav.free_event">Free Event</a>
+                      <a role="menuitem" href="/documentation" class="c-dropdown__mega-link" data-i18n="nav.docs_hub">Documentation Hub</a>
+                      <a role="menuitem" href="/blogs" class="c-dropdown__mega-link" data-i18n="nav.blogs">Blogs</a>
+                      <a role="menuitem" href="/our-insights" class="c-dropdown__mega-link" data-i18n="nav.insights">Our Insights</a>
+                      <a role="menuitem" href="/faq" class="c-dropdown__mega-link" data-i18n="nav.faq">FAQ</a>
+                      <a role="menuitem" href="/support" class="c-dropdown__mega-link" data-i18n="nav.support">Support</a>
+                      <a role="menuitem" href="/case-study" class="c-dropdown__mega-link" data-i18n="nav.case_study">Case Study</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.documentation">Documentation</h4>
+                      <a role="menuitem" href="/clofix-waf-requst-workflow" class="c-dropdown__mega-link">WAF Workflow</a>
+                      <a role="menuitem" href="/clofix-cloud-features" class="c-dropdown__mega-link">CloFix Cloud Features</a>
+                      <a role="menuitem" href="/clofix-lua-script" class="c-dropdown__mega-link">LUA Script</a>
+                      <a role="menuitem" href="/clofix-js-script" class="c-dropdown__mega-link">JS Script</a>
+                      <a role="menuitem" href="/clofix-crs" class="c-dropdown__mega-link">CRS Script</a>
+                      <a role="menuitem" href="/clofix-wasm" class="c-dropdown__mega-link">WASM</a>
+                      <a role="menuitem" href="/clofix-cadre-script" class="c-dropdown__mega-link">CADRE Script</a>
+                      <a role="menuitem" href="/clofix-ai-protection-engine" class="c-dropdown__mega-link">AI Protection Engine</a>
+                      <a role="menuitem" href="/clofix-api-security-engine" class="c-dropdown__mega-link">API Security Engine</a>
+                      <a role="menuitem" href="/clofix-bot-management-engine" class="c-dropdown__mega-link">Bot Management Engine</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.tools">Tools</h4>
+                      <a role="menuitem" href="/cve" class="c-dropdown__mega-link">CVE Checker</a>
+                      <a role="menuitem" href="/waf-setup" class="c-dropdown__mega-link">WAF Setup</a>
+                      <a role="menuitem" href="/dns" class="c-dropdown__mega-link">DNS Checker</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="companyDropdown">
+                <span data-i18n="nav.company">Company</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="companyDropdown" role="menu" aria-label="Company Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix</h4>
+                      <a role="menuitem" href="/about" class="c-dropdown__mega-link" data-i18n="nav.about">About Us</a>
+                      <a role="menuitem" href="/careers" class="c-dropdown__mega-link" data-i18n="nav.careers">Careers</a>
+                      <a role="menuitem" href="/contact" class="c-dropdown__mega-link" data-i18n="nav.contact">Contact</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.partners_title">Partners</h4>
+                      <a role="menuitem" href="/our-clients" class="c-dropdown__mega-link" data-i18n="nav.our_clients">Our Clients</a>
+                      <a role="menuitem" href="/our-partners" class="c-dropdown__mega-link" data-i18n="nav.our_partners">Our Partners</a>
+                      <a role="menuitem" href="/partner" class="c-dropdown__mega-link" data-i18n="nav.become_partner">Become A Partner</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+          <div class="cf-header-aside">
+            <div class="cf-header-contact" aria-label="Contact CloFix">
+              <a class="cf-header-contact__item" href="tel:+8801850603126" title="Phone">
+                <span class="cf-header-contact__icon" aria-hidden="true">📞</span>
+                <span class="cf-header-contact__value">01850603126</span>
+              </a>
+              <span class="cf-header-contact__sep" aria-hidden="true"></span>
+              <a class="cf-header-contact__item" href="mailto:support@clofix.com" title="Email">
+                <span class="cf-header-contact__icon" aria-hidden="true">✉️</span>
+                <span class="cf-header-contact__value">support@clofix.com</span>
+              </a>
+            </div>
+            <div class="cf-header-ctas">
+              <a href="/contact" class="ticket-button c-button c-button--small c-button--primary" data-i18n="nav.contact">Contact</a>
+              <a href="/free-trial" class="ticket-button c-button c-button--small c-button--secondary" data-i18n="nav.free_trial">Free Trial</a>
+              <div class="cf-lang" data-i18n-ignore>
+                <button type="button" class="cf-lang__btn" id="langToggle" aria-expanded="false" aria-haspopup="listbox" aria-controls="langMenu" aria-label="Language: English, United States">
+                  <span class="cf-lang__current-flag" aria-hidden="true">🇺🇸</span>
+                  <span class="cf-lang__current-code">EN</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <div class="cf-lang__menu" id="langMenu" role="listbox" aria-label="Language">
+                  <button type="button" class="cf-lang__option" role="option" data-lang="en" lang="en" aria-current="true" aria-label="English, United States, +1"><span class="cf-lang__flag" aria-hidden="true">🇺🇸</span><span class="cf-lang__label">English</span><span class="cf-lang__dial">+1</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="zh" lang="zh" aria-label="中文 (Chinese), China, +86"><span class="cf-lang__flag" aria-hidden="true">🇨🇳</span><span class="cf-lang__label">中文 (Chinese)</span><span class="cf-lang__dial">+86</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="es" lang="es" aria-label="Español (Spanish), Spain, +34"><span class="cf-lang__flag" aria-hidden="true">🇪🇸</span><span class="cf-lang__label">Español (Spanish)</span><span class="cf-lang__dial">+34</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="hi" lang="hi" aria-label="हिन्दी (Hindi), India, +91"><span class="cf-lang__flag" aria-hidden="true">🇮🇳</span><span class="cf-lang__label">हिन्दी (Hindi)</span><span class="cf-lang__dial">+91</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ar" lang="ar" aria-label="العربية (Arabic), Saudi Arabia, +966"><span class="cf-lang__flag" aria-hidden="true">🇸🇦</span><span class="cf-lang__label">العربية (Arabic)</span><span class="cf-lang__dial">+966</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="bn" lang="bn" aria-label="বাংলা (Bangla), Bangladesh, +880"><span class="cf-lang__flag" aria-hidden="true">🇧🇩</span><span class="cf-lang__label">বাংলা (Bangla)</span><span class="cf-lang__dial">+880</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="pt" lang="pt" aria-label="Português (Portuguese), Brazil, +55"><span class="cf-lang__flag" aria-hidden="true">🇧🇷</span><span class="cf-lang__label">Português (Portuguese)</span><span class="cf-lang__dial">+55</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ru" lang="ru" aria-label="Русский (Russian), Russia, +7"><span class="cf-lang__flag" aria-hidden="true">🇷🇺</span><span class="cf-lang__label">Русский (Russian)</span><span class="cf-lang__dial">+7</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ja" lang="ja" aria-label="日本語 (Japanese), Japan, +81"><span class="cf-lang__flag" aria-hidden="true">🇯🇵</span><span class="cf-lang__label">日本語 (Japanese)</span><span class="cf-lang__dial">+81</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="fr" lang="fr" aria-label="Français (French), France, +33"><span class="cf-lang__flag" aria-hidden="true">🇫🇷</span><span class="cf-lang__label">Français (French)</span><span class="cf-lang__dial">+33</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="de" lang="de" aria-label="Deutsch (German), Germany, +49"><span class="cf-lang__flag" aria-hidden="true">🇩🇪</span><span class="cf-lang__label">Deutsch (German)</span><span class="cf-lang__dial">+49</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ko" lang="ko" aria-label="한국어 (Korean), South Korea, +82"><span class="cf-lang__flag" aria-hidden="true">🇰🇷</span><span class="cf-lang__label">한국어 (Korean)</span><span class="cf-lang__dial">+82</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="id" lang="id" aria-label="Bahasa Indonesia, Indonesia, +62"><span class="cf-lang__flag" aria-hidden="true">🇮🇩</span><span class="cf-lang__label">Bahasa Indonesia</span><span class="cf-lang__dial">+62</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="tr" lang="tr" aria-label="Türkçe (Turkish), Türkiye, +90"><span class="cf-lang__flag" aria-hidden="true">🇹🇷</span><span class="cf-lang__label">Türkçe (Turkish)</span><span class="cf-lang__dial">+90</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="vi" lang="vi" aria-label="Tiếng Việt, Vietnam, +84"><span class="cf-lang__flag" aria-hidden="true">🇻🇳</span><span class="cf-lang__label">Tiếng Việt</span><span class="cf-lang__dial">+84</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="it" lang="it" aria-label="Italiano (Italian), Italy, +39"><span class="cf-lang__flag" aria-hidden="true">🇮🇹</span><span class="cf-lang__label">Italiano (Italian)</span><span class="cf-lang__dial">+39</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="da" lang="da" aria-label="Dansk (Danish), Denmark, +45"><span class="cf-lang__flag" aria-hidden="true">🇩🇰</span><span class="cf-lang__label">Dansk (Danish)</span><span class="cf-lang__dial">+45</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var MQ = "(max-width: 1024px)";
+  function isCompact() {
+    return window.matchMedia(MQ).matches;
+  }
+  function syncHeaderHeight() {
+    var headerEl = document.querySelector("header.header");
+    if (!headerEl) return;
+    document.documentElement.style.setProperty("--header-h", headerEl.offsetHeight + "px");
+  }
+  function initNav(header) {
+    if (!header || header.getAttribute("data-nav-ready") === "1") return;
+    header.setAttribute("data-nav-ready", "1");
+    var navToggle = header.querySelector("#navToggle");
+    var navContent = header.querySelector(".c-nav__content");
+    var dropdowns = header.querySelectorAll(".c-dropdown");
+    function closeAllDropdowns() {
+      dropdowns.forEach(function (dd) {
+        dd.classList.remove("open");
+        var btn = dd.querySelector(".c-dropdown__toggle");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+    function closeMobile() {
+      if (!navContent || !navToggle) return;
+      navContent.classList.remove("active");
+      document.body.classList.remove("nav-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      closeAllDropdowns();
+    }
+    if (navToggle && navContent) {
+      navToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeLang();
+        var open = navContent.classList.toggle("active");
+        document.body.classList.toggle("nav-open", open);
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        syncHeaderHeight();
+        if (!open) closeAllDropdowns();
+      });
+    }
+    dropdowns.forEach(function (dd) {
+      var btn = dd.querySelector(".c-dropdown__toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var willOpen = !dd.classList.contains("open");
+        closeAllDropdowns();
+        closeLang();
+        if (willOpen) {
+          dd.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+    var langWrap = header.querySelector(".cf-lang");
+    var langToggle = header.querySelector("#langToggle");
+    var desktopLangParent = langWrap && langWrap.parentNode;
+    function syncLanguagePosition() {
+      if (!langWrap || !navToggle || !desktopLangParent) return;
+      var parent = isCompact() ? navToggle.parentNode : desktopLangParent;
+      if (langWrap.parentNode === parent) return;
+      closeLang();
+      if (isCompact()) parent.insertBefore(langWrap, navToggle);
+      else parent.appendChild(langWrap);
+    }
+    function closeLang() {
+      if (!langWrap || !langToggle) return;
+      langWrap.classList.remove("open");
+      langToggle.setAttribute("aria-expanded", "false");
+    }
+    if (langToggle && langWrap) {
+      langToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isCompact()) closeMobile();
+        closeAllDropdowns();
+        var open = langWrap.classList.toggle("open");
+        langToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest && (t.closest(".c-dropdown") || t.closest(".c-nav__toggle") || t.closest(".cf-lang"))) return;
+      if (navContent && navContent.classList.contains("active") && t.closest && t.closest(".c-nav__content")) return;
+      closeAllDropdowns();
+      closeLang();
+      if (isCompact() && navContent && navContent.classList.contains("active") && !(t.closest && t.closest(".c-nav"))) {
+        closeMobile();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeLang();
+        closeMobile();
+      }
+    });
+    window.addEventListener("resize", function () {
+      syncLanguagePosition();
+      syncHeaderHeight();
+      if (!isCompact()) closeMobile();
+    });
+    if (navContent) {
+      navContent.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (isCompact()) closeMobile();
+          else closeAllDropdowns();
+        });
+      });
+    }
+    syncLanguagePosition();
+    syncHeaderHeight();
+    window.addEventListener("load", syncHeaderHeight);
+  }
+  var header = document.currentScript && document.currentScript.previousElementSibling;
+  if (!header || !header.classList || !header.classList.contains("header")) {
+    header = document.querySelector("header.header");
+  }
+  initNav(header);
+})();
+</script>
+
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+<main id="top">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="/"><span itemprop="name">Home</span></a>
+          <meta itemprop="position" content="1" />
+        </li>
+        <li aria-hidden="true">/</li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <a itemprop="item" href="/services"><span itemprop="name">Products</span></a>
+          <meta itemprop="position" content="2" />
+        </li>
+        <li aria-hidden="true">/</li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+          <span itemprop="name" aria-current="page">CloFix ConnectX</span>
+          <meta itemprop="item" content="https://clofix.com/clofix-connectx" />
+          <meta itemprop="position" content="3" />
+        </li>
+      </ol>
+    </nav>
+
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-brand notranslate" translate="no">CloFix <em>ConnectX</em></p>
+          <h1 id="hero-heading">Zero Trust shell and file access to Linux servers - with no inbound ports.</h1>
+          <p class="hero-sub">
+            Users connect through an SSH relay with a one-time pairing key, an 8-digit OTP from an operator,
+            and the server's own login. The agent only dials out. Every session is policy-checked, recorded and audited.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/contact">Book a demo</a>
+            <a class="btn btn-ghost" href="#features">All features</a>
+            <a class="btn btn-ghost" href="#docs">Read the documentation</a>
+          </div>
+          <ul class="hero-facts" aria-label="Key facts">
+            <li>No inbound ports</li>
+            <li>Signed discovery</li>
+            <li>Session recording</li>
+            <li>Windows · macOS · Linux client</li>
+          </ul>
+        </div>
+        <div>
+          <img
+            class="hero-shot"
+            src="img/clofix-connectx-spotlight.png?v=20261211a"
+            alt="CloFix ConnectX architecture: clofix client, admin console OTP approval, SSH relay and an outbound-only agent on a Linux server"
+            width="1024"
+            height="576"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="example" aria-labelledby="example-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">CloFix command example</p>
+          <h2 id="example-title">One command from key to shell.</h2>
+          <p class="lead">The user never sees a server IP, SSH port or password file. Choose how they log in to the Linux server: <strong>password login</strong> with their own local account, or <strong>SSH key (PEM) login</strong>, where the server's Ed25519 key signs the session and no password is typed.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Server login mode">
+          <button type="button" class="tab" role="tab" id="tab-login-pass" aria-controls="panel-login-pass" aria-selected="true">Password login</button>
+          <button type="button" class="tab" role="tab" id="tab-login-key" aria-controls="panel-login-key" aria-selected="false" tabindex="-1">SSH key (PEM) login</button>
+        </div>
+        <div class="cmd-demo">
+          <div class="tab-panel" role="tabpanel" id="panel-login-pass" aria-labelledby="tab-login-pass">
+          <figure class="term">
+            <div class="term-bar" aria-hidden="true">
+              <span class="term-dot" style="background:#f87171"></span>
+              <span class="term-dot" style="background:#fbbf24"></span>
+              <span class="term-dot" style="background:#34d399"></span>
+              <span class="term-title">alice@laptop - clofix</span>
+            </div>
+            <figcaption class="sr-only">Password login: clofix connects to web-01 with a one-time pairing key, the operator's OTP and the user's Linux account password.</figcaption>
+<pre class="term-body"><span class="t-c"># once per computer: trust this ConnectX deployment</span>
+<span class="t-p">$</span> clofix setup https://discovery.example.com Xb3k…=
+<span class="t-ok">[✓]</span> Trusted https://discovery.example.com (5f3a…c21e)
+
+<span class="t-c"># connect with the one-time key from your operator</span>
+<span class="t-p">$</span> clofix CF-9QW4JDVGGGCAR4BFYZED52GXEBTYDHT0K7Q2
+<span class="t-ok">[✓]</span> Admin server discovered
+<span class="t-ok">[✓]</span> Signed endpoint verified
+<span class="t-ok">[✓]</span> Pairing key accepted for <span class="t-h">web-01</span>
+
+OTP verification required - ask your ConnectX operator for the 8-digit code.
+Enter OTP: <span class="t-m">********</span>
+
+Server login (a local account on web-01):
+Username: <span class="t-h">alice</span>
+Password: <span class="t-m"></span>
+<span class="t-ok">[✓]</span> Login accepted
+<span class="t-ok">[✓]</span> Secure transport established
+
+Connected to: <span class="t-h">web-01</span>
+Session ID:   3f9c2a71-…
+Idle logout:  15 minutes
+
+<span class="t-u">alice@web-01</span>:<span class="t-d">~</span>$ uptime
+ 14:05:12 up 41 days,  3:12,  1 user,  load average: 0.08, 0.05, 0.01
+<span class="t-u">alice@web-01</span>:<span class="t-d">~</span>$ exit
+logout
+[clofix] session closed</pre>
+          </figure>
+          <p class="tab-note">Password mode: the agent checks the password against <code>/etc/shadow</code> on the server. It is never stored or logged.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-login-key" aria-labelledby="tab-login-key" hidden>
+          <figure class="term">
+            <div class="term-bar" aria-hidden="true">
+              <span class="term-dot" style="background:#f87171"></span>
+              <span class="term-dot" style="background:#fbbf24"></span>
+              <span class="term-dot" style="background:#34d399"></span>
+              <span class="term-title">alice@laptop - clofix</span>
+            </div>
+            <figcaption class="sr-only">SSH key (PEM) login: clofix connects to web-01 with a one-time pairing key and the operator's OTP; the admin signs the login with the server's Ed25519 key, so no password is typed.</figcaption>
+<pre class="term-body"><span class="t-c"># once per computer: trust this ConnectX deployment</span>
+<span class="t-p">$</span> clofix setup https://discovery.example.com Xb3k…=
+<span class="t-ok">[✓]</span> Trusted https://discovery.example.com (5f3a…c21e)
+
+<span class="t-c"># connect with the one-time key - no server password needed</span>
+<span class="t-p">$</span> clofix CF-9QW4JDVGGGCAR4BFYZED52GXEBTYDHT0K7Q2
+<span class="t-ok">[✓]</span> Admin server discovered
+<span class="t-ok">[✓]</span> Signed endpoint verified
+<span class="t-ok">[✓]</span> Pairing key accepted for <span class="t-h">web-01</span>
+
+OTP verification required - ask your ConnectX operator for the 8-digit code.
+Enter OTP: <span class="t-m">********</span>
+<span class="t-ok">[✓]</span> Logged in as <span class="t-h">deploy</span> with the server key
+<span class="t-ok">[✓]</span> Secure transport established
+
+Connected to: <span class="t-h">web-01</span>
+Session ID:   8b21d4e0-…
+Idle logout:  15 minutes
+
+<span class="t-u">deploy@web-01</span>:<span class="t-d">~</span>$ uptime
+ 14:05:12 up 41 days,  3:12,  1 user,  load average: 0.08, 0.05, 0.01
+<span class="t-u">deploy@web-01</span>:<span class="t-d">~</span>$ exit
+logout
+[clofix] session closed</pre>
+          </figure>
+          <p class="tab-note">Key mode: the agent generates an Ed25519 PEM key on the server, the admin keeps it encrypted and signs each login. It is never added to <code>authorized_keys</code> and rotates automatically (7, 30 or 90 days).</p>
+          </div>
+          <ul class="cmd-list" aria-label="clofix commands">
+            <li><code>clofix CF-…</code><span>Pair, OTP, server login (skipped in key mode), shell</span></li>
+            <li><code>clofix files CF-…</code><span>Two-pane file window (<code>--tui</code> in a terminal)</span></li>
+            <li><code>clofix setup &lt;url&gt; &lt;key&gt;</code><span>Trust a deployment once</span></li>
+            <li><code>clofix config</code><span>List trusted deployments</span></li>
+            <li><code>clofix device</code><span>Show this computer's device ID</span></li>
+            <li><code>clofix version</code><span>Print the version</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How a connection works</p>
+          <h2 id="how-title">Three factors before a shell opens.</h2>
+          <p class="lead">Something the operator issues, something the operator approves, and something only the user knows on that server.</p>
+        </div>
+        <ol class="flow">
+          <li><b>Install the agent</b>The operator adds a server and runs the one-line installer. The agent enrolls and polls the admin over HTTPS.</li>
+          <li><b>Issue a key</b>The operator creates a one-time pairing key (<code>CF-…</code>, 5 minutes) and sends it to the user.</li>
+          <li><b>Verify discovery</b><code>clofix CF-…</code> fetches the admin and relay addresses and checks their Ed25519 signature.</li>
+          <li><b>Approve the OTP</b>The operator sees the pending login (device, IP) and issues an 8-digit OTP.</li>
+          <li><b>Server login</b>Password mode: the user signs in with a local account, checked against <code>/etc/shadow</code>. Key mode: no password - the admin signs the login with the server's key.</li>
+          <li><b>Open the shell</b>The agent dials the relay and starts a PTY shell as that user, under the server's Zero Trust policy.</li>
+          <li><b>Close cleanly</b>Exit, kill, idle or max-duration timeouts close the relay tunnel. The recording and audit stay.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section reveal" id="security" aria-labelledby="security-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Security model</p>
+          <h2 id="security-title">Built so a leaked address, key or password is not enough.</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="tag">Network</span>
+            <h3>Outbound-only agent</h3>
+            <p>No SSH port is exposed for logins. The agent long-polls the admin and dials the relay per session, so servers can sit behind NAT and strict firewalls.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Transport</span>
+            <h3>SSH data plane, pinned host key</h3>
+            <p>Client, relay and agent talk SSH with a pinned Ed25519 host key and modern algorithms only: curve25519, ChaCha20-Poly1305 and AES-GCM.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Trust</span>
+            <h3>Signed discovery</h3>
+            <p>The client never embeds an admin URL. It accepts only Ed25519-signed routes for the key, so a fake server cannot redirect a user. The trust key rotates on a schedule or at once in an emergency.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Identity</span>
+            <h3>Key + OTP + server login</h3>
+            <p>Pairing keys are 160-bit, single use and stored as peppered HMACs. OTPs are shown once. Server passwords live only in memory - or are not used at all with key-based login, where an auto-rotating Ed25519 key signs each session.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Policy</span>
+            <h3>Zero Trust per server</h3>
+            <p>Idle logout, max session length, allowed users, source IPs, countries, access schedule, device approval, command deny list and file rules.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Evidence</span>
+            <h3>Recorded and hash-chained</h3>
+            <p>asciicast recordings, a SHA-256 chained audit log, SIEM forwarding (syslog or signed webhook) and PDF, Excel or CSV export.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="controls" aria-labelledby="controls-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Advanced controls</p>
+          <h2 id="controls-title">Privileged access controls, included.</h2>
+          <p class="lead">Live session control, approvals and recovery tools ship with every deployment.</p>
+        </div>
+        <div class="controls">
+          <div class="control"><span class="control-n">01</span><div><h3>Command approval</h3><p>Matching commands wait for an operator's Approve or Deny. Timeout means deny.</p></div></div>
+          <div class="control"><span class="control-n">02</span><div><h3>JIT root access</h3><p>Root for 15, 30 or 60 minutes with a required reason; root shells close when it ends.</p></div></div>
+          <div class="control"><span class="control-n">03</span><div><h3>Pause, resume, kill</h3><p>Freeze or end any live session instantly from the Sessions view.</p></div></div>
+          <div class="control"><span class="control-n">04</span><div><h3>Session risk score</h3><p>0-100 from explained rules and per-user baselines, with alert, pause or kill at a threshold.</p></div></div>
+          <div class="control"><span class="control-n">05</span><div><h3>Two-person rule</h3><p>Critical actions such as policy changes or root grants need a second operator.</p></div></div>
+          <div class="control"><span class="control-n">06</span><div><h3>Scheduled access</h3><p>Logins only inside approved maintenance windows; sessions close when a window ends.</p></div></div>
+          <div class="control"><span class="control-n">07</span><div><h3>Break-glass codes</h3><p>Emergency access when no operator is available, always recorded and reviewed.</p></div></div>
+          <div class="control"><span class="control-n">08</span><div><h3>Secret injection</h3><p>Vault passwords are typed into the session without reaching the user's computer.</p></div></div>
+          <div class="control"><span class="control-n">09</span><div><h3>Watermark and clipboard</h3><p>Identity overlay on sessions and recordings; copy and paste limits per policy.</p></div></div>
+          <div class="control"><span class="control-n">10</span><div><h3>Download approval and quarantine</h3><p>Sensitive downloads wait for approval; suspicious uploads are held for review.</p></div></div>
+          <div class="control"><span class="control-n">11</span><div><h3>Integrity and drift</h3><p>Watched files are hashed, and config changes show as diffs tied to the session.</p></div></div>
+          <div class="control"><span class="control-n">12</span><div><h3>Immutable audit and DR</h3><p>Signed exports to S3 Object Lock, encrypted backups and a restore drill.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">All features</p>
+          <h2 id="features-title">Everything that ships with ConnectX.</h2>
+          <p class="lead">Every feature below is available in the current release.</p>
+        </div>
+        <div class="feat-grid">
+          <article class="feat">
+            <h3>Architecture and connectivity</h3>
+            <ul>
+              <li>No inbound ports: the agent only dials out</li>
+              <li>One relay port for the control API and SSH data plane</li>
+              <li>SSH-encrypted data plane with a pinned Ed25519 host key</li>
+              <li>Ed25519-signed discovery; no admin URL in the client</li>
+              <li>One client can trust several deployments</li>
+              <li>Active-active relays with health checks and client failover</li>
+              <li>Many users and servers on one relay port</li>
+              <li>One Docker image with Compose (PostgreSQL 16), <code>ha</code> and <code>demo</code> profiles</li>
+              <li>Agent and client downloads served by the admin</li>
+            </ul>
+          </article>
+          <article class="feat">
+            <h3>Server and agent management</h3>
+            <ul>
+              <li>Add a server with a name only - no IP or credentials</li>
+              <li>One-line installer: systemd, OpenRC or SysV</li>
+              <li>One-time, hashed <code>cxe_</code> enroll tokens (24 hours)</li>
+              <li>Per-server hashed agent credential, revoked on delete</li>
+              <li>Online status, hostname, OS and agent version</li>
+              <li>Agent commands: <code>enroll</code>, <code>run</code>, <code>status</code>, <code>sftp-server</code></li>
+              <li>Disable ConnectX per server; delete closes live sessions</li>
+              <li>Demo server container for trying it out</li>
+            </ul>
+          </article>
+          <article class="feat">
+            <h3>User login</h3>
+            <ul>
+              <li>One-time <code>CF-</code> pairing keys (160-bit, 2-60 min) with live countdown</li>
+              <li>Pending login view with device and IP before the OTP</li>
+              <li>8-digit operator OTP, shown once, limited attempts</li>
+              <li>Server account check: yescrypt, SHA-512/256, bcrypt, MD5-crypt</li>
+              <li>Locked, expired and <code>nologin</code> accounts refused</li>
+              <li>Passwords only in memory, never stored or logged</li>
+              <li><strong>Key-based login:</strong> no server password; sessions run as one policy account, signed with an Ed25519 key the agent generates on the server</li>
+              <li>Login key never in <code>authorized_keys</code>, not downloadable, auto-rotated every 7, 30 or 90 days</li>
+              <li>Escalating IP lockout with operator <strong>Allow</strong></li>
+              <li>Rate limits on pairing, challenge, OTP and key issue</li>
+              <li>Shell as the real user's uid, gid and groups</li>
+              <li>Files-only keys cannot open a shell, and vice versa</li>
+            </ul>
+          </article>
+          <article class="feat">
+            <h3>Zero Trust policy (per server)</h3>
+            <ul>
+              <li>Session: idle logout, max length, re-auth, concurrency, single device, IP binding</li>
+              <li>Access: server login (password or key) and key rotation, root rule, allowed users, IP allowlist, countries, schedule, device restriction, JIT</li>
+              <li>Commands: shell on/off, deny list, approval rules and timeout</li>
+              <li>Network: rate limits, risk threshold, suspicious-session action</li>
+              <li>Authentication: OTP and key expiry, lockout thresholds</li>
+              <li>File transfer: upload, download, overwrite, executables, size, restricted paths</li>
+              <li>Integrity: watched paths, interval, action on change</li>
+              <li>Audit: commands, file operations, recording</li>
+              <li>Each control labelled <strong>Live</strong> or <strong>Best-effort</strong></li>
+            </ul>
+          </article>
+          <article class="feat">
+            <h3>Live session control</h3>
+            <ul>
+              <li>Live and past sessions with user, device, IPs, relay and risk</li>
+              <li>Kill a session instantly</li>
+              <li>Pause and resume input and output</li>
+              <li>Command deny list with categories and suggested defaults</li>
+              <li>Command approval banner: Approve or Deny</li>
+              <li>JIT root for 15 / 30 / 60 minutes with a reason</li>
+              <li>Device trust: Pending, Allowed, Disabled</li>
+              <li>Session risk score 0-100 with alert, pause or kill</li>
+            </ul>
+          </article>
+          <article class="feat">
+            <h3>Files</h3>
+            <ul>
+              <li>Browser file explorer for operators: upload, download, edit, rename, delete</li>
+              <li>Server-to-server copy with no copy in between</li>
+              <li><code>clofix files</code>: two-pane window with drag and drop</li>
+              <li>Transfer queue with progress, speed, retry and cancel</li>
+              <li>Overwrite rules, bookmarks, history, synchronized browsing</li>
+              <li>Directory compare, viewer, editor, permissions, SHA-256</li>
+              <li><code>--tui</code> terminal explorer for headless machines</li>
+              <li>File policy enforced in the agent and again by the admin</li>
+              <li>Window served on <code>127.0.0.1</code> with one-time link and strict CSP</li>
+            </ul>
+          </article>
+          <article class="feat">
+            <h3>Audit, recording and monitoring</h3>
+            <ul>
+              <li>SHA-256 hash-chained audit log with secret redaction</li>
+              <li>Audit page with filters for user, server, action, result, date, IP and text</li>
+              <li>PDF, Excel and CSV export of filtered events</li>
+              <li>Audit retention from 1 day to 120 months</li>
+              <li>Command and file operation audit</li>
+              <li>asciicast session recording with in-page player (1x-8x)</li>
+              <li>File integrity monitor with baseline and acknowledge</li>
+              <li>SIEM forwarding: RFC 5424 syslog and HMAC-signed webhook</li>
+              <li>Fleet and per-server dashboards with drill-down</li>
+            </ul>
+          </article>
+          <article class="feat">
+            <h3>Operators and admin console</h3>
+            <ul>
+              <li>Roles: admin, operator and viewer</li>
+              <li>Operator management (add, edit, disable, remove)</li>
+              <li>TOTP two-factor, optional for everyone</li>
+              <li>Global and per-operator sign-in IP rules</li>
+              <li>Math challenge and lockout on the sign-in page</li>
+              <li>Hashed session cookie, CSRF header, CSP</li>
+              <li>Encrypted Vault with sharing and auto-lock</li>
+              <li>Browser terminal and files from a Vault login</li>
+              <li>Client setup page with downloads and the setup command</li>
+            </ul>
+          </article>
+          <article class="feat">
+            <h3>clofix client</h3>
+            <ul>
+              <li><code>clofix CF-…</code>, <code>files</code>, <code>setup</code>, <code>remove</code>, <code>config</code>, <code>device</code>, <code>version</code></li>
+              <li>Windows 10/11 and Server 2016+ (amd64, arm64, 386)</li>
+              <li>macOS 11+ (Intel and Apple silicon)</li>
+              <li>Any Linux distribution (amd64, arm64, arm, 386)</li>
+              <li>Single static binary, no dependencies</li>
+              <li>Relay failover from the signed list</li>
+              <li>Plain error messages for keys, lockouts, devices and policy</li>
+            </ul>
+          </article>
+          <article class="feat">
+            <h3>Agent platforms</h3>
+            <ul>
+              <li>Ubuntu, Debian, Linux Mint</li>
+              <li>RHEL, Rocky, AlmaLinux, Oracle Linux, CentOS 6/7+</li>
+              <li>Fedora, Amazon Linux, openSUSE, SLES</li>
+              <li>Alpine (OpenRC), Arch, Manjaro</li>
+              <li>amd64, arm64, arm, 386, ppc64le, s390x, riscv64</li>
+              <li>SELinux enforcing supported</li>
+            </ul>
+          </article>
+          <article class="feat feat--wide">
+            <h3>Advanced controls</h3>
+            <ul class="feat-cols">
+              <li>Session watermark</li>
+              <li>Clipboard control</li>
+              <li>Download approval</li>
+              <li>File quarantine (extension, hash, content, clamd)</li>
+              <li>Immutable audit export to S3 Object Lock</li>
+              <li>Break-glass access with mandatory review</li>
+              <li>Session anomaly detection</li>
+              <li>Scheduled access (maintenance windows)</li>
+              <li>Two-person rule</li>
+              <li>Encrypted backup, verified restore and DR drill</li>
+              <li>Secret injection from the Vault</li>
+              <li>Configuration drift detection</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="docs" aria-labelledby="docs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Documentation</p>
+          <h2 id="docs-title">Set up CloFix ConnectX</h2>
+          <p class="lead">Deploy the control plane, add servers, give users the client, and run sessions. Replace <code style="font-family:var(--font-mono);color:#bae6fd">connectx.example.com</code> with your own addresses.</p>
+        </div>
+
+        <div class="docs-layout">
+          <nav class="docs-toc" aria-label="Documentation contents">
+            <p>On this page</p>
+            <ol>
+              <li><a href="#doc-architecture">Architecture</a></li>
+              <li><a href="#doc-deploy">Deploy the admin</a></li>
+              <li><a href="#doc-server">Add a server</a></li>
+              <li><a href="#doc-client">Install the client</a></li>
+              <li><a href="#doc-connect">Connect</a></li>
+              <li><a href="#doc-files">Transfer files</a></li>
+              <li><a href="#doc-operate">Operate sessions</a></li>
+              <li><a href="#doc-policy">Zero Trust policy</a></li>
+              <li><a href="#doc-production">Production checklist</a></li>
+              <li><a href="#doc-troubleshoot">Troubleshooting</a></li>
+              <li><a href="#doc-limits">Limitations</a></li>
+            </ol>
+          </nav>
+
+          <div class="doc">
+            <article id="doc-architecture">
+              <h3>1. Architecture</h3>
+              <p>ConnectX has three server components that ship as one Docker image, plus a client for users and an agent for each managed server.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Component</th><th>Default port</th><th>What it does</th></tr></thead>
+                  <tbody>
+                    <tr><td>Admin (<code>connectx-admin</code>)</td><td>8080</td><td>Operator web UI and API, pairing, OTP, policy, audit, agent enrollment, downloads.</td></tr>
+                    <tr><td>Relay (<code>connectx-relay</code>)</td><td>8091</td><td>One port for the control API and the SSH data plane. Records sessions and enforces live policy.</td></tr>
+                    <tr><td>Discovery (<code>connectx-discovery</code>)</td><td>8092</td><td>Returns Ed25519-signed admin and relay addresses for a pairing key.</td></tr>
+                    <tr><td>PostgreSQL 16</td><td>internal</td><td>Servers, operators, policy, sessions and the audit chain.</td></tr>
+                    <tr><td><code>connectx-agent</code></td><td>none</td><td>Runs on each Linux server as root, dials out only, checks logins and starts shells as the real user.</td></tr>
+                    <tr><td><code>clofix</code></td><td>none</td><td>User client for Windows, macOS and Linux: shells, the file window and the terminal file explorer.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Several relays can run active-active from a separately signed relay list. The admin health-checks them every 10 seconds, and the client fails over to the next one.</p>
+            </article>
+
+            <article id="doc-deploy">
+              <h3>2. Deploy the admin</h3>
+              <p>You need a Linux host with Docker and Docker Compose. The addresses you set in <code>.env</code> are the ones handed to agents and clients, so they must be reachable from your servers and users. <code>127.0.0.1</code> only works on the admin host itself.</p>
+              <div class="code"><pre><code>cd admin
+cp .env.example .env
+<span class="c"># set secrets and public addresses, then start db, admin, relay and discovery</span>
+docker compose up -d --build</code></pre></div>
+              <h4>Public addresses in <code>.env</code></h4>
+              <div class="code"><pre><code>CONNECTX_PUBLIC_URL=https://connectx.example.com
+CONNECTX_DISCOVERY_URL=https://discovery.connectx.example.com
+CONNECTX_RELAY_URL=https://relay.connectx.example.com
+CONNECTX_RELAY_SSH=relay.connectx.example.com:8091
+CONNECTX_RELAY_SSH_AGENT=relay.connectx.example.com:8091</code></pre></div>
+              <p>Open <code>CONNECTX_PUBLIC_URL</code> and sign in with the bootstrap account from <code>.env</code>. Then turn on two-factor authentication for operators under <strong>Operators</strong>.</p>
+              <p class="note">After changing addresses, run <code>docker compose up -d</code> again so the containers pick them up. Optional Compose profiles: <code>ha</code> (second relay), <code>audit</code> (MinIO with Object Lock) and <code>demo</code> (a test server container).</p>
+            </article>
+
+            <article id="doc-server">
+              <h3>3. Add a server and install the agent</h3>
+              <ol>
+                <li>In the admin, open <strong>Servers → Add server</strong>. Enter only a name and description; ConnectX never asks for an IP, SSH user or password.</li>
+                <li>Copy the one-time install command (the <code>cxe_…</code> enroll token is valid for 24 hours) and run it on the server as root:</li>
+              </ol>
+              <div class="code"><pre><code>curl -fsSL https://connectx.example.com/install.sh | sudo sh -s -- --token cxe_…</code></pre></div>
+              <p>The installer picks the right build from <code>uname -m</code>, enrolls the agent, restores SELinux labels if needed, and installs a systemd unit, an OpenRC service or a SysV script, whichever the server uses. The server shows as <strong>Online</strong> within a few seconds.</p>
+              <h4>Supported servers</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Family</th><th>Versions</th><th>Init</th></tr></thead>
+                  <tbody>
+                    <tr><td>Ubuntu, Debian, Linux Mint</td><td>Ubuntu 16.04+, Debian 9+</td><td>systemd</td></tr>
+                    <tr><td>RHEL, Rocky Linux, AlmaLinux, Oracle Linux, CentOS</td><td>7, 8, 9, 10</td><td>systemd</td></tr>
+                    <tr><td>CentOS / RHEL 6</td><td>6</td><td>SysV</td></tr>
+                    <tr><td>Fedora</td><td>30+</td><td>systemd</td></tr>
+                    <tr><td>Amazon Linux</td><td>2, 2023</td><td>systemd</td></tr>
+                    <tr><td>openSUSE, SLES</td><td>15+</td><td>systemd</td></tr>
+                    <tr><td>Alpine</td><td>3.12+</td><td>OpenRC</td></tr>
+                    <tr><td>Arch, Manjaro</td><td>rolling</td><td>systemd</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>CPUs: <code>x86_64</code>, <code>aarch64</code>, 32-bit ARM, <code>i686</code>, <code>ppc64le</code>, <code>s390x</code> and <code>riscv64</code>. The agent is one static binary with no glibc dependency.</p>
+              <h4>Manual install</h4>
+              <div class="code"><pre><code>curl -fsSLo connectx-agent https://connectx.example.com/downloads/connectx-agent-linux-amd64
+sudo install -m 0755 connectx-agent /usr/local/bin/connectx-agent
+sudo connectx-agent enroll --admin https://connectx.example.com --token cxe_…
+sudo connectx-agent run</code></pre></div>
+              <h4>Prepare a login account</h4>
+              <p>Users sign in with a local account in <code>/etc/passwd</code> and <code>/etc/shadow</code>. Locked, expired and <code>nologin</code> accounts are refused.</p>
+              <div class="code"><pre><code>sudo useradd -m -s /bin/bash alice
+sudo passwd alice</code></pre></div>
+            </article>
+
+            <article id="doc-client">
+              <h3>4. Install the clofix client</h3>
+              <p>Users download <code>clofix</code> from the admin's <strong>Client setup</strong> page, which detects their computer and shows the exact commands. Every build is one static file.</p>
+              <div class="tabs" role="tablist" aria-label="Client platform">
+                <button type="button" class="tab" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true">macOS / Linux</button>
+                <button type="button" class="tab" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1">Windows</button>
+              </div>
+              <div class="tab-panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
+                <div class="code"><pre><code><span class="c"># pick the file for your computer, e.g. clofix-darwin-arm64 or clofix-linux-amd64</span>
+curl -fsSLo clofix https://connectx.example.com/downloads/clofix-darwin-arm64
+chmod +x clofix
+mkdir -p ~/bin &amp;&amp; mv clofix ~/bin/clofix
+clofix version</code></pre></div>
+                <p>Make sure <code>~/bin</code> is on your <code>PATH</code>. If macOS Gatekeeper blocks the file, run <code>xattr -d com.apple.quarantine ~/bin/clofix</code>.</p>
+              </div>
+              <div class="tab-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
+                <div class="code"><pre><code>mkdir $HOME\bin -Force
+Invoke-WebRequest https://connectx.example.com/downloads/clofix-windows-amd64.exe -OutFile $HOME\bin\clofix.exe
+[Environment]::SetEnvironmentVariable('Path', $env:Path + ";$HOME\bin", 'User')
+clofix version</code></pre></div>
+                <p>Works in PowerShell, Windows Terminal and <code>cmd.exe</code> on Windows 10/11 and Server 2016+ (amd64, arm64, 386).</p>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Computer</th><th>File</th></tr></thead>
+                  <tbody>
+                    <tr><td>Windows 64-bit / ARM / 32-bit</td><td><code>clofix-windows-amd64.exe</code>, <code>-arm64.exe</code>, <code>-386.exe</code></td></tr>
+                    <tr><td>Mac with Apple silicon / Intel (macOS 11+)</td><td><code>clofix-darwin-arm64</code>, <code>clofix-darwin-amd64</code></td></tr>
+                    <tr><td>Linux x86_64 / ARM64 / ARM 32-bit / x86</td><td><code>clofix-linux-amd64</code>, <code>-arm64</code>, <code>-arm</code>, <code>-386</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4>Trust the deployment (once per computer)</h4>
+              <p>Copy the <strong>Trust this deployment</strong> command from the Client setup page. It saves the discovery address and the deployment's signing key, so clofix only accepts addresses signed by that key.</p>
+              <div class="code"><pre><code>clofix setup https://discovery.connectx.example.com Xb3k…base64-public-key…=</code></pre></div>
+            </article>
+
+            <article id="doc-connect">
+              <h3>5. Connect</h3>
+              <ol>
+                <li>Ask your operator for a pairing key. It works once and expires after 5 minutes.</li>
+                <li>Run it, then type the 8-digit OTP the operator gives you.</li>
+                <li>Log in with <strong>your account on the server</strong>.</li>
+              </ol>
+              <div class="code"><pre><code>$ clofix CF-9QW4JDVGGGCAR4BFYZED52GXEBTYDHT0K7Q2
+[✓] Admin server discovered
+[✓] Signed endpoint verified
+[✓] Pairing key accepted for web-01
+Enter OTP: ********
+Server login (a local account on web-01):
+Username: alice
+Password:
+[✓] Login accepted
+[✓] Secure transport established
+alice@web-01:~$</code></pre></div>
+              <p>If the server uses <strong>key-based login</strong>, step 3 is skipped and clofix logs in as the account the operator chose:</p>
+              <div class="code"><pre><code>Enter OTP: ********
+[✓] OTP verified
+[✓] Logged in as deploy with the server key
+deploy@web-01:~$</code></pre></div>
+              <p>Type <code>exit</code> or press <code>Ctrl-D</code> to end the session.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>clofix CF-…</code></td><td>Discover, pair, OTP, server login, shell</td></tr>
+                    <tr><td><code>clofix files CF-…</code></td><td>Same login, then the file window (<code>--tui</code> for the terminal explorer)</td></tr>
+                    <tr><td><code>clofix setup &lt;url&gt; &lt;key&gt;</code></td><td>Trust a deployment</td></tr>
+                    <tr><td><code>clofix config</code> / <code>clofix remove &lt;url&gt;</code></td><td>List or forget trusted deployments</td></tr>
+                    <tr><td><code>clofix device</code></td><td>Show this computer's device ID for device approval</td></tr>
+                    <tr><td><code>clofix version</code></td><td>Print the version</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article id="doc-files">
+              <h3>6. Transfer files</h3>
+              <p><code>clofix files CF-…</code> opens a two-pane file window (this computer and the server) with drag and drop, a transfer queue, overwrite rules, bookmarks, directory compare, a text editor and a permissions dialog. On SSH or headless machines, <code>--tui</code> opens a terminal file explorer instead.</p>
+              <p>Operators get the same features in the browser under <strong>Server → ConnectX → Files</strong>, plus server-to-server copy. Upload, download, size limits and restricted paths are enforced inside the agent and again by the admin.</p>
+            </article>
+
+            <article id="doc-operate">
+              <h3>7. Operate sessions</h3>
+              <ul>
+                <li><strong>Issue access:</strong> create a pairing key on the server, watch the pending login (device and IP), then issue the OTP.</li>
+                <li><strong>Watch live:</strong> the <strong>Sessions</strong> view shows user, device, IPs, relay and risk score. Pause, resume or kill any session.</li>
+                <li><strong>Approve on demand:</strong> command approvals, JIT root, download approvals and two-person requests appear as banners for operators.</li>
+                <li><strong>Review:</strong> replay recordings at 1x-8x with idle skipping, filter the audit log, and export PDF, Excel or CSV.</li>
+                <li><strong>Trust devices:</strong> list, label, approve or revoke devices under <strong>ConnectX → Devices</strong>. Revoking kills live sessions.</li>
+              </ul>
+            </article>
+
+            <article id="doc-policy">
+              <h3>8. Zero Trust policy</h3>
+              <p>Each server has its own policy. Controls are labelled <strong>Live</strong> or <strong>Best-effort</strong> in the UI.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Area</th><th>Settings</th></tr></thead>
+                  <tbody>
+                    <tr><td>Session</td><td>Idle logout, maximum length, re-authentication, concurrent limit, single device, source-IP binding</td></tr>
+                    <tr><td>Access</td><td>Server login (password or key, key account), key rotation (7, 30 or 90 days, or off), root allow/deny, allowed users, IP allowlist, country rules, schedule, device restriction, maintenance windows, break-glass</td></tr>
+                    <tr><td>Commands</td><td>Shell on/off, deny list, approval rules and timeout, clipboard limits</td></tr>
+                    <tr><td>Network</td><td>Rate limits, risk threshold and suspicious-session action</td></tr>
+                    <tr><td>Authentication</td><td>OTP expiry and attempts, pairing key expiry, lockout thresholds</td></tr>
+                    <tr><td>File transfer</td><td>Upload, download, overwrite, executables, size, restricted paths, download approval, quarantine</td></tr>
+                    <tr><td>Integrity and drift</td><td>Watched paths, scan interval, action on change, configuration baselines</td></tr>
+                    <tr><td>Audit</td><td>Command and file audit, session recording, watermark</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4>Key-based login</h4>
+              <p>Set <strong>Access → Server Login</strong> to <strong>Key</strong> and choose the account sessions run as (for example <code>deploy</code>). Users then enter only the pairing key and OTP; the browser terminal and file explorer open as that account too.</p>
+              <ul>
+                <li>The agent generates an Ed25519 key on the server and sends it to the admin, which stores it encrypted. The server keeps only the public key.</li>
+                <li>The admin signs every login for that account; the agent opens a shell only for a valid, unexpired, never-used signature.</li>
+                <li>The key is never added to <code>authorized_keys</code> and cannot be downloaded or shown.</li>
+                <li>It rotates automatically every 30 days by default (7, 90 or off), without interrupting logins. <strong>Rotate key</strong> replaces it at once, for example after a suspected leak.</li>
+                <li>Root, allowed-user, schedule and device rules still apply, and each key login is audited with the key fingerprint.</li>
+              </ul>
+            </article>
+
+            <article id="doc-production">
+              <h3>9. Production checklist</h3>
+              <ul>
+                <li>Put the admin, relay and discovery behind TLS, set <code>CONNECTX_COOKIE_SECURE=true</code>, and set <code>CONNECTX_TRUST_PROXY=true</code> only behind a proxy you control.</li>
+                <li>Require 2FA for every operator and add sign-in IP rules.</li>
+                <li>Run encrypted backups (<code>scripts/backup.sh</code>) and a regular restore drill (<code>scripts/dr-drill.sh</code>). Losing the discovery key means every client must run <code>clofix setup</code> again; to change it on purpose, use a planned rotation under <strong>Client setup → Trust key</strong>.</li>
+                <li>For tamper-proof evidence, enable the immutable S3 audit export and keep the manifest public key outside ConnectX.</li>
+                <li>Forward audit events to your SIEM over syslog (UDP, TCP, TLS) or a signed webhook.</li>
+              </ul>
+            </article>
+
+            <article id="doc-troubleshoot">
+              <h3>10. Troubleshooting</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Symptom</th><th>What to check</th></tr></thead>
+                  <tbody>
+                    <tr><td>Server stays offline</td><td><code>sudo connectx-agent status</code> and the service log (<code>journalctl -u connectx-agent -f</code>). The server must reach the admin URL and relay port outbound.</td></tr>
+                    <tr><td>Key expired or already used</td><td>Keys work once and expire after 5 minutes by default. Ask the operator for a new key.</td></tr>
+                    <tr><td>Signature or discovery error</td><td>Run the current <strong>Trust this deployment</strong> command from the Client setup page again.</td></tr>
+                    <tr><td>Locked out after wrong keys</td><td>The client IP is locked for 15 minutes, then longer. Operators can allow the IP under <strong>Lockouts</strong>.</td></tr>
+                    <tr><td>Device waiting for approval</td><td>Send the operator the output of <code>clofix device</code>; they approve it under <strong>Devices</strong>.</td></tr>
+                    <tr><td>Login refused</td><td>Use a local account with a password; check it is not locked, expired or set to <code>nologin</code>, and that policy allows that user.</td></tr>
+                    <tr><td>"No login key yet" in key mode</td><td>The agent has not sent its key. Update the agent with a new install command and check it is online; the key status next to <strong>Server Login</strong> turns <strong>Ready</strong> within a minute.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article id="doc-limits">
+              <h3>11. Current limitations</h3>
+              <ul>
+                <li>Only local accounts in <code>/etc/passwd</code> and <code>/etc/shadow</code>; no LDAP, SSSD or PAM modules yet.</li>
+                <li>Terminal size is fixed at 120×40; window resizes are not forwarded yet.</li>
+                <li>Command deny and approval rules are a best-effort line filter, not a sandbox.</li>
+                <li>A live session cannot move to another relay; if its relay goes down, the user reconnects.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Common questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Does ConnectX need an open SSH port on my servers?</summary>
+            <p>No. The agent only makes outbound connections: it long-polls the admin over HTTPS and dials the relay for each session.</p>
+          </details>
+          <details>
+            <summary>Which accounts do users log in with?</summary>
+            <p>Local Linux accounts on the server. In password mode the agent checks the password against <code>/etc/shadow</code> (yescrypt, SHA-512, SHA-256, bcrypt and MD5-crypt); passwords are never stored or logged. In key mode every session logs in as one account chosen in the policy.</p>
+          </details>
+          <details>
+            <summary>Can users log in without a server password?</summary>
+            <p>Yes. With key-based login the agent generates an Ed25519 login key on the server and hands it to the admin, which signs each session for a fixed account. Users enter only the pairing key and the operator's OTP. The key never goes into <code>authorized_keys</code>, cannot be downloaded and rotates automatically every 7, 30 or 90 days.</p>
+          </details>
+          <details>
+            <summary>Is the key in <code>clofix setup</code> a secret?</summary>
+            <p>No. It is the deployment's public Ed25519 key, so it is safe to share; it only lets clofix check that addresses really come from your deployment. The private key never leaves the discovery service. Admins can rotate it from <strong>Client setup → Trust key</strong>: a planned rotation announces the new key in advance and updated clients switch by themselves, while an emergency replace stops the old key at once and users run the new setup command.</p>
+          </details>
+          <details>
+            <summary>How is this different from a bastion host or VPN?</summary>
+            <p>There is no network to join and no jump host with standing SSH keys. Each login needs a one-time key, an operator-approved OTP and the server login, and runs under per-server policy with recording.</p>
+          </details>
+          <details>
+            <summary>Are sessions recorded?</summary>
+            <p>Yes. The relay records what the terminal displayed (keystrokes are not recorded), and every event goes into a SHA-256 hash-chained audit log that can be exported to S3 Object Lock storage.</p>
+          </details>
+          <details>
+            <summary>Can I run it on-premises?</summary>
+            <p>Yes. The admin, relay and discovery run as one Docker image with PostgreSQL on your own infrastructure.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="cta-title">Close the SSH port. Keep the access.</h2>
+          <p>See pairing, OTP approval, live session control and recordings on your own servers.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/contact">Book a demo</a>
+            <a class="btn btn-ghost" href="/free-consultancy">Free consultancy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script src="js/chrome.js?v=20261015c" defer></script>
+<script src="js/i18n.js?v=20261114da1" defer></script>
+  <script>
+    (function () {
+      var nodes = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        nodes.forEach(function (n) { n.classList.add("in"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        nodes.forEach(function (n) { io.observe(n); });
+      }
+
+      document.querySelectorAll(".code").forEach(function (block) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-btn";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", function () {
+          var text = block.querySelector("code").innerText;
+          var done = function () {
+            btn.textContent = "Copied";
+            setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+          };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done);
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+            done();
+          }
+        });
+        block.appendChild(btn);
+      });
+
+      function select(tab) {
+        Array.prototype.forEach.call(tab.parentNode.querySelectorAll(".tab"), function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        });
+      }
+      document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+        var tabs = Array.prototype.slice.call(list.querySelectorAll(".tab"));
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener("click", function () { select(tab); });
+          tab.addEventListener("keydown", function (e) {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+            select(next);
+            next.focus();
+          });
+        });
+      });
+      if (/Win/i.test(navigator.platform || navigator.userAgent)) select(document.getElementById("tab-win"));
+
+      var links = document.querySelectorAll(".docs-toc a");
+      if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id); });
+          });
+        }, { rootMargin: "-20% 0px -70% 0px" });
+        document.querySelectorAll(".doc article").forEach(function (a) { spy.observe(a); });
+      }
+    })();
+  </script>
+
+<!-- CloFix shared footer. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<footer class="footer notranslate" role="contentinfo" translate="no">
+  <div class="container c-footer">
+    <div class="c-footer__column c-footer__logo-column">
+      <a href="/" class="c-footer__brand">
+        <img src="img/logo.png" alt="CloFix" class="c-footer__logo" width="150" height="45" decoding="async" />
+      </a>
+      <p class="c-footer__text" data-i18n="footer.tagline"><strong>Secure. Automate. Scale</strong></p>
+      <p class="c-footer__contact">
+        <a href="https://wa.me/8801850603126">WhatsApp +880 1850-603126</a>
+      </p>
+      <ul class="social" aria-label="Social links">
+        <li class="social-li"><a href="https://www.facebook.com/share/1CjDhd7WfX/" target="_blank" rel="noopener" aria-label="Facebook"><img src="img/facebook_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://x.com/clofix19" target="_blank" rel="noopener" aria-label="X"><img src="img/X_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://www.linkedin.com/company/clofix-infotech" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/linkedin_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://wa.me/8801850603126" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="img/whatsapp_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://youtube.com/@clofix-infotech" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/youtube_clofix.png" alt="" width="28" height="28" /></a></li>
+      </ul>
+      <div class="google-play-wrapper c-footer__store-badges" aria-label="Download CloFix apps and extensions">
+        <a href="https://play.google.com/store/apps/details?id=com.clofix.waf" target="_blank" rel="noopener">
+          <img src="img/google-play-store-logo-png.png" alt="Get it on Google Play" class="c-footer__play-badge" width="150" height="52" />
+        </a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+          <img src="img/firefox-addons-badge.svg" alt="Get Firefox extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <a href="/clofix-shield" title="Chrome extension coming soon">
+          <img src="img/chrome-webstore-badge.svg" alt="Get Chrome extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <span title="Android app coming soon" aria-disabled="true">
+          <img src="img/android-app-badge.svg" alt="Android app coming soon" class="c-footer__play-badge" width="150" height="45" style="opacity:.72" />
+        </span>
+      </div>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.product">Core Services</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/waf">CloFix WAF</a></li>
+        <li><a href="/clofix-shield">CloFix Shield</a></li>
+        <li><a href="/clofix-cloud">CloFix Cloud</a></li>
+        <li><a href="/clofix-one">CloFix One</a></li>
+        <li><a href="/clofix-connectx">CloFix ConnectX</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.resources">Resources</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/event" data-i18n="footer.event">Free Event</a></li>
+        <li><a href="/documentation" data-i18n="footer.docs">Documentation</a></li>
+        <li><a href="/services" data-i18n="footer.services">Services</a></li>
+        <li><a href="/software-development" data-i18n="footer.software_dev">Software Development</a></li>
+        <li><a href="/blogs" data-i18n="footer.blogs">Blogs</a></li>
+        <li><a href="/our-insights" data-i18n="footer.insights">Our Insights</a></li>
+        <li><a href="/faq" data-i18n="footer.faq">FAQ</a></li>
+        <li><a href="/support" data-i18n="footer.support">Support</a></li>
+        <li><a href="/case-study" data-i18n="footer.case_study">Case Study</a></li>
+        <li><a href="/sitemap">HTML Sitemap</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.company">Company</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/about" data-i18n="footer.about">About</a></li>
+        <li><a href="/contact" data-i18n="footer.contact">Contact</a></li>
+        <li><a href="/careers" data-i18n="footer.careers">Careers</a></li>
+        <li><a href="/partner" data-i18n="footer.partners">Partners</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.legal">Legal</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/terms" data-i18n="footer.terms">Terms</a></li>
+        <li><a href="/sla" data-i18n="footer.sla">SLA</a></li>
+        <li><a href="/privacy-policy" data-i18n="footer.privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container c-footer__bottom">
+    <p class="footer__text" data-i18n="footer.copyright">© 2026 CloFix InfoTech - Global AI-Powered WAF &amp; Cloud Security. All Rights Reserved.</p>
+    <ul class="c-footer__listed">
+      <li><a href="https://www.g2.com/products/clofix-infotech/reviews" target="_blank" rel="noopener">G2</a></li>
+      <li><a href="https://www.cbinsights.com/company/clofix-infotech" target="_blank" rel="noopener">CB Insights</a></li>
+      <li><a href="https://www.producthunt.com/products/clofix-waf" target="_blank" rel="noopener">Product Hunt</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
