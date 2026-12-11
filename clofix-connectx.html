@@ -521,7 +521,7 @@
                       <a role="menuitem" href="/event" class="c-dropdown__mega-link" data-i18n="nav.free_event">Free Event</a>
                       <a role="menuitem" href="/documentation" class="c-dropdown__mega-link" data-i18n="nav.docs_hub">Documentation Hub</a>
                       <a role="menuitem" href="/blogs" class="c-dropdown__mega-link" data-i18n="nav.blogs">Blogs</a>
-                      <a role="menuitem" href="/our-insights" class="c-dropdown__mega-link" data-i18n="nav.insights">Our Insights</a>
+                      <a role="menuitem" href="/blog/our-insights" class="c-dropdown__mega-link" data-i18n="nav.insights">Our Insights</a>
                       <a role="menuitem" href="/faq" class="c-dropdown__mega-link" data-i18n="nav.faq">FAQ</a>
                       <a role="menuitem" href="/support" class="c-dropdown__mega-link" data-i18n="nav.support">Support</a>
                       <a role="menuitem" href="/case-study" class="c-dropdown__mega-link" data-i18n="nav.case_study">Case Study</a>
@@ -749,6 +749,18 @@
 })();
 </script>
 
+
+
+
+
+
+
+
+
+
+
+
+
   <div class="bg-mesh" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
 
@@ -790,7 +802,7 @@
           <ul class="hero-facts" aria-label="Key facts">
             <li>No inbound ports</li>
             <li>Signed discovery</li>
-            <li>Session recording</li>
+            <li>MP4 session recording</li>
             <li>Windows · macOS · Linux client</li>
           </ul>
         </div>
@@ -829,11 +841,11 @@
               <span class="term-title">alice@laptop - clofix</span>
             </div>
             <figcaption class="sr-only">Password login: clofix connects to web-01 with a one-time pairing key, the operator's OTP and the user's Linux account password.</figcaption>
-<pre class="term-body"><span class="t-c"># once per computer: trust this ConnectX deployment</span>
-<span class="t-p">$</span> clofix setup https://discovery.example.com Xb3k…=
+<pre class="term-body"><span class="t-c"># once per computer: trust this ConnectX deployment as your ConnectX user</span>
+<span class="t-p">$</span> clofix setup https://discovery.example.com Xb3k…= CXU-YO4M…DWCI
 <span class="t-ok">[✓]</span> Trusted https://discovery.example.com (5f3a…c21e)
 
-<span class="t-c"># connect with the one-time key from your operator</span>
+<span class="t-c"># connect with the one-time key your ConnectX user generated</span>
 <span class="t-p">$</span> clofix CF-9QW4JDVGGGCAR4BFYZED52GXEBTYDHT0K7Q2
 <span class="t-ok">[✓]</span> Admin server discovered
 <span class="t-ok">[✓]</span> Signed endpoint verified
@@ -869,8 +881,8 @@ logout
               <span class="term-title">alice@laptop - clofix</span>
             </div>
             <figcaption class="sr-only">SSH key (PEM) login: clofix connects to web-01 with a one-time pairing key and the operator's OTP; the admin signs the login with the server's Ed25519 key, so no password is typed.</figcaption>
-<pre class="term-body"><span class="t-c"># once per computer: trust this ConnectX deployment</span>
-<span class="t-p">$</span> clofix setup https://discovery.example.com Xb3k…=
+<pre class="term-body"><span class="t-c"># once per computer: trust this ConnectX deployment as your ConnectX user</span>
+<span class="t-p">$</span> clofix setup https://discovery.example.com Xb3k…= CXU-YO4M…DWCI
 <span class="t-ok">[✓]</span> Trusted https://discovery.example.com (5f3a…c21e)
 
 <span class="t-c"># connect with the one-time key - no server password needed</span>
@@ -899,7 +911,7 @@ logout
           <ul class="cmd-list" aria-label="clofix commands">
             <li><code>clofix CF-…</code><span>Pair, OTP, server login (skipped in key mode), shell</span></li>
             <li><code>clofix files CF-…</code><span>Two-pane file window (<code>--tui</code> in a terminal)</span></li>
-            <li><code>clofix setup &lt;url&gt; &lt;key&gt;</code><span>Trust a deployment once</span></li>
+            <li><code>clofix setup &lt;url&gt; &lt;key&gt; &lt;CXU-…&gt;</code><span>Trust a deployment once, as your user</span></li>
             <li><code>clofix config</code><span>List trusted deployments</span></li>
             <li><code>clofix device</code><span>Show this computer's device ID</span></li>
             <li><code>clofix version</code><span>Print the version</span></li>
@@ -917,9 +929,9 @@ logout
         </div>
         <ol class="flow">
           <li><b>Install the agent</b>The operator adds a server and runs the one-line installer. The agent enrolls and polls the admin over HTTPS.</li>
-          <li><b>Issue a key</b>The operator creates a one-time pairing key (<code>CF-…</code>, 5 minutes) and sends it to the user.</li>
+          <li><b>Issue a key</b>The operator creates a one-time pairing key (<code>CF-…</code>, 5 minutes). Only they see it, and it only works on a computer set up with their own <code>CXU-…</code> setup key.</li>
           <li><b>Verify discovery</b><code>clofix CF-…</code> fetches the admin and relay addresses and checks their Ed25519 signature.</li>
-          <li><b>Approve the OTP</b>The operator sees the pending login (device, IP) and issues an 8-digit OTP.</li>
+          <li><b>Approve the OTP</b>The operator who created the key sees the pending login (device, IP) and issues an 8-digit OTP. File-explorer logins need their <strong>File explorer</strong> permission.</li>
           <li><b>Server login</b>Password mode: the user signs in with a local account, checked against <code>/etc/shadow</code>. Key mode: no password - the admin signs the login with the server's key.</li>
           <li><b>Open the shell</b>The agent dials the relay and starts a PTY shell as that user, under the server's Zero Trust policy.</li>
           <li><b>Close cleanly</b>Exit, kill, idle or max-duration timeouts close the relay tunnel. The recording and audit stay.</li>
@@ -952,7 +964,7 @@ logout
           <article class="card">
             <span class="tag">Identity</span>
             <h3>Key + OTP + server login</h3>
-            <p>Pairing keys are 160-bit, single use and stored as peppered HMACs. OTPs are shown once. Server passwords live only in memory - or are not used at all with key-based login, where an auto-rotating Ed25519 key signs each session.</p>
+            <p>Pairing keys are 160-bit, single use, stored as peppered HMACs and bound to the user who created them: they only work on a computer set up with that user's auto-rotating setup key. OTPs are shown once. Server passwords live only in memory - or are not used at all with key-based login, where an auto-rotating Ed25519 key signs each session.</p>
           </article>
           <article class="card">
             <span class="tag">Policy</span>
@@ -962,7 +974,7 @@ logout
           <article class="card">
             <span class="tag">Evidence</span>
             <h3>Recorded and hash-chained</h3>
-            <p>asciicast recordings, a SHA-256 chained audit log, SIEM forwarding (syslog or signed webhook) and PDF, Excel or CSV export.</p>
+            <p>Shell recordings as asciicast and MP4 video, file sessions as an operation timeline, a SHA-256 chained audit log that names who created the key, who issued the OTP and who connected, SIEM forwarding and PDF, Excel or CSV export.</p>
           </article>
         </div>
       </div>
@@ -1031,6 +1043,9 @@ logout
             <h3>User login</h3>
             <ul>
               <li>One-time <code>CF-</code> pairing keys (160-bit, 2-60 min) with live countdown</li>
+              <li><strong>Per-user setup key</strong> (<code>CXU-…</code>) in each user's <code>clofix setup</code> command; pairing keys only work on a computer set up by the same user</li>
+              <li>Setup keys change every 30, 60 or 90 days (90 by default); the old key works 14 more days and clofix saves the new one by itself; <strong>Revoke now</strong> for a leak</li>
+              <li><strong>Keys &amp; OTP</strong> is private: only the user who generated a key sees it, its pending login and can issue its OTP</li>
               <li>Pending login view with device and IP before the OTP</li>
               <li>8-digit operator OTP, shown once, limited attempts</li>
               <li>Server account check: yescrypt, SHA-512/256, bcrypt, MD5-crypt</li>
@@ -1093,7 +1108,9 @@ logout
               <li>PDF, Excel and CSV export of filtered events</li>
               <li>Audit retention from 1 day to 120 months</li>
               <li>Command and file operation audit</li>
-              <li>asciicast session recording with in-page player (1x-8x)</li>
+              <li>Session recording with in-page player (1x-8x) and <strong>MP4 download</strong> of every recording</li>
+              <li><code>clofix files</code> sessions recorded as a timeline of uploads, downloads, renames and deletes</li>
+              <li>Login audit names the key creator, the OTP issuer and the setup key's user</li>
               <li>File integrity monitor with baseline and acknowledge</li>
               <li>SIEM forwarding: RFC 5424 syslog and HMAC-signed webhook</li>
               <li>Fleet and per-server dashboards with drill-down</li>
@@ -1102,7 +1119,9 @@ logout
           <article class="feat">
             <h3>Operators and admin console</h3>
             <ul>
-              <li>Roles: admin, operator and viewer</li>
+              <li>Roles: admin, security, operator and viewer</li>
+              <li>Per-server <strong>Permissions</strong> grid: access, settings (rename, ConnectX on/off, install command) and each ConnectX section</li>
+              <li><strong>File explorer</strong> permission per server for approving <code>clofix files</code> logins</li>
               <li>Operator management (add, edit, disable, remove)</li>
               <li>TOTP two-factor, optional for everyone</li>
               <li>Global and per-operator sign-in IP rules</li>
@@ -1110,7 +1129,7 @@ logout
               <li>Hashed session cookie, CSRF header, CSP</li>
               <li>Encrypted Vault with sharing and auto-lock</li>
               <li>Browser terminal and files from a Vault login</li>
-              <li>Client setup page with downloads and the setup command</li>
+              <li>Client setup page with downloads, your personal setup command and setup key schedule</li>
             </ul>
           </article>
           <article class="feat">
@@ -1122,6 +1141,7 @@ logout
               <li>Any Linux distribution (amd64, arm64, arm, 386)</li>
               <li>Single static binary, no dependencies</li>
               <li>Relay failover from the signed list</li>
+              <li>Saves a renewed setup key automatically after a verified login</li>
               <li>Plain error messages for keys, lockouts, devices and policy</li>
             </ul>
           </article>
@@ -1289,14 +1309,15 @@ clofix version</code></pre></div>
                 </table>
               </div>
               <h4>Trust the deployment (once per computer)</h4>
-              <p>Copy the <strong>Trust this deployment</strong> command from the Client setup page. It saves the discovery address and the deployment's signing key, so clofix only accepts addresses signed by that key.</p>
-              <div class="code"><pre><code>clofix setup https://discovery.connectx.example.com Xb3k…base64-public-key…=</code></pre></div>
+              <p>Sign in to the admin as yourself and copy the <strong>Trust this deployment</strong> command from the Client setup page. It saves the discovery address, the deployment's signing key and <strong>your</strong> setup key. clofix only accepts addresses signed by that key, and the admin only accepts pairing keys you generated on this computer.</p>
+              <div class="code"><pre><code>clofix setup https://discovery.connectx.example.com Xb3k…base64-public-key…= CXU-…your-setup-key…</code></pre></div>
+              <p>Your setup key changes every 90 days by default (30, 60, 90 or never under <strong>Client setup → Your setup key</strong>). After a change the old key keeps working for 14 days, and clofix saves the new one at its next login, so you do not run setup again. <strong>Revoke now</strong> stops old keys at once if one may have leaked.</p>
             </article>
 
             <article id="doc-connect">
               <h3>5. Connect</h3>
               <ol>
-                <li>Ask your operator for a pairing key. It works once and expires after 5 minutes.</li>
+                <li>Get a pairing key from the ConnectX user whose setup command this computer ran. It works once and expires after 5 minutes.</li>
                 <li>Run it, then type the 8-digit OTP the operator gives you.</li>
                 <li>Log in with <strong>your account on the server</strong>.</li>
               </ol>
@@ -1323,7 +1344,7 @@ deploy@web-01:~$</code></pre></div>
                   <tbody>
                     <tr><td><code>clofix CF-…</code></td><td>Discover, pair, OTP, server login, shell</td></tr>
                     <tr><td><code>clofix files CF-…</code></td><td>Same login, then the file window (<code>--tui</code> for the terminal explorer)</td></tr>
-                    <tr><td><code>clofix setup &lt;url&gt; &lt;key&gt;</code></td><td>Trust a deployment</td></tr>
+                    <tr><td><code>clofix setup &lt;url&gt; &lt;key&gt; &lt;CXU-…&gt;</code></td><td>Trust a deployment as your ConnectX user</td></tr>
                     <tr><td><code>clofix config</code> / <code>clofix remove &lt;url&gt;</code></td><td>List or forget trusted deployments</td></tr>
                     <tr><td><code>clofix device</code></td><td>Show this computer's device ID for device approval</td></tr>
                     <tr><td><code>clofix version</code></td><td>Print the version</td></tr>
@@ -1336,15 +1357,17 @@ deploy@web-01:~$</code></pre></div>
               <h3>6. Transfer files</h3>
               <p><code>clofix files CF-…</code> opens a two-pane file window (this computer and the server) with drag and drop, a transfer queue, overwrite rules, bookmarks, directory compare, a text editor and a permissions dialog. On SSH or headless machines, <code>--tui</code> opens a terminal file explorer instead.</p>
               <p>Operators get the same features in the browser under <strong>Server → ConnectX → Files</strong>, plus server-to-server copy. Upload, download, size limits and restricted paths are enforced inside the agent and again by the admin.</p>
+              <p>Only an operator with the <strong>File explorer</strong> permission on the server (admins and security always) can approve a <code>clofix files</code> login. Every file session is recorded as a timeline of operations and can be downloaded as MP4.</p>
             </article>
 
             <article id="doc-operate">
               <h3>7. Operate sessions</h3>
               <ul>
-                <li><strong>Issue access:</strong> create a pairing key on the server, watch the pending login (device and IP), then issue the OTP.</li>
+                <li><strong>Give permissions:</strong> under <strong>Operators → Permissions</strong>, tick per server what each user may change and which ConnectX sections they may open (Keys &amp; OTP, Sessions, Recordings, Files, Devices and more), plus <strong>File explorer</strong>.</li>
+                <li><strong>Issue access:</strong> create a pairing key on the server, watch the pending login (device and IP), then issue the OTP. Your keys and their pending logins are visible only to you.</li>
                 <li><strong>Watch live:</strong> the <strong>Sessions</strong> view shows user, device, IPs, relay and risk score. Pause, resume or kill any session.</li>
                 <li><strong>Approve on demand:</strong> command approvals, JIT root, download approvals and two-person requests appear as banners for operators.</li>
-                <li><strong>Review:</strong> replay recordings at 1x-8x with idle skipping, filter the audit log, and export PDF, Excel or CSV.</li>
+                <li><strong>Review:</strong> replay recordings at 1x-8x with idle skipping or download them as MP4, filter the audit log, and export PDF, Excel or CSV.</li>
                 <li><strong>Trust devices:</strong> list, label, approve or revoke devices under <strong>ConnectX → Devices</strong>. Revoking kills live sessions.</li>
               </ul>
             </article>
@@ -1398,6 +1421,7 @@ deploy@web-01:~$</code></pre></div>
                     <tr><td>Server stays offline</td><td><code>sudo connectx-agent status</code> and the service log (<code>journalctl -u connectx-agent -f</code>). The server must reach the admin URL and relay port outbound.</td></tr>
                     <tr><td>Key expired or already used</td><td>Keys work once and expire after 5 minutes by default. Ask the operator for a new key.</td></tr>
                     <tr><td>Signature or discovery error</td><td>Run the current <strong>Trust this deployment</strong> command from the Client setup page again.</td></tr>
+                    <tr><td>"Pairing key was created by a different ConnectX user" or "no setup key"</td><td>Pairing keys only work on a computer set up with the creator's setup key. Run the setup command of the user who generated the key (signed in as them), or ask them for a key.</td></tr>
                     <tr><td>Locked out after wrong keys</td><td>The client IP is locked for 15 minutes, then longer. Operators can allow the IP under <strong>Lockouts</strong>.</td></tr>
                     <tr><td>Device waiting for approval</td><td>Send the operator the output of <code>clofix device</code>; they approve it under <strong>Devices</strong>.</td></tr>
                     <tr><td>Login refused</td><td>Use a local account with a password; check it is not locked, expired or set to <code>nologin</code>, and that policy allows that user.</td></tr>
@@ -1445,12 +1469,16 @@ deploy@web-01:~$</code></pre></div>
             <p>No. It is the deployment's public Ed25519 key, so it is safe to share; it only lets clofix check that addresses really come from your deployment. The private key never leaves the discovery service. Admins can rotate it from <strong>Client setup → Trust key</strong>: a planned rotation announces the new key in advance and updated clients switch by themselves, while an emergency replace stops the old key at once and users run the new setup command.</p>
           </details>
           <details>
+            <summary>What is the <code>CXU-…</code> part of the setup command?</summary>
+            <p>Your personal setup key. It ties a computer to your ConnectX user, so a pairing key you generate only works on computers set up with your command - a key forwarded to someone else's computer is refused. It changes every 90 days by default; computers in use pick up the new key by themselves within a 14-day grace period, and <strong>Revoke now</strong> cuts off old keys at once.</p>
+          </details>
+          <details>
             <summary>How is this different from a bastion host or VPN?</summary>
             <p>There is no network to join and no jump host with standing SSH keys. Each login needs a one-time key, an operator-approved OTP and the server login, and runs under per-server policy with recording.</p>
           </details>
           <details>
             <summary>Are sessions recorded?</summary>
-            <p>Yes. The relay records what the terminal displayed (keystrokes are not recorded), and every event goes into a SHA-256 hash-chained audit log that can be exported to S3 Object Lock storage.</p>
+            <p>Yes. The relay records what the terminal displayed (keystrokes are not recorded) and every <code>clofix files</code> operation; each recording can be replayed in the browser or downloaded as MP4. Every event goes into a SHA-256 hash-chained audit log that can be exported to S3 Object Lock storage.</p>
           </details>
           <details>
             <summary>Can I run it on-premises?</summary>
@@ -1553,6 +1581,18 @@ deploy@web-01:~$</code></pre></div>
     })();
   </script>
 
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- CloFix shared footer. Edit this file, then run: python3 _partials/sync_chrome.py -->
 <footer class="footer notranslate" role="contentinfo" translate="no">
   <div class="container c-footer">
@@ -1606,7 +1646,7 @@ deploy@web-01:~$</code></pre></div>
         <li><a href="/services" data-i18n="footer.services">Services</a></li>
         <li><a href="/software-development" data-i18n="footer.software_dev">Software Development</a></li>
         <li><a href="/blogs" data-i18n="footer.blogs">Blogs</a></li>
-        <li><a href="/our-insights" data-i18n="footer.insights">Our Insights</a></li>
+        <li><a href="/blog/our-insights" data-i18n="footer.insights">Our Insights</a></li>
         <li><a href="/faq" data-i18n="footer.faq">FAQ</a></li>
         <li><a href="/support" data-i18n="footer.support">Support</a></li>
         <li><a href="/case-study" data-i18n="footer.case_study">Case Study</a></li>

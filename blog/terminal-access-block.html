@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://clofix.com/blog/terminal-access-block" />
+  <link rel="alternate" hreflang="en" href="https://clofix.com/blog/terminal-access-block" />
+  <link rel="alternate" hreflang="x-default" href="https://clofix.com/blog/terminal-access-block" />
+
+
+  <!-- Robots -->
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+  <!-- Author -->
+  <meta name="author" content="CloFix InfoTech" />
+
+  <!-- SEO Keywords -->
+  <meta name="keywords" content="Terminal Access Detection, Command Injection Prevention, Reverse Shell Detection, PowerShell Attack Prevention, LOLBin Detection, Obfuscation Attack Prevention, WAF Security, CloFix WAF, RCE Protection, Web Shell Detection" />
+
+  <!-- SEO Meta (optimized - 158 characters) -->
+  <meta name="description" content="Protect web apps with CloFix WAF's Terminal Access Detection. Block reverse shells, PowerShell, obfuscation, and LOLBin attacks real-time." />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Advanced Terminal Access Detection | CloFix Blog">
+  <meta property="og:description" content="Discover CloFix WAF's advanced Terminal Access Detection system. Prevent command injection, reverse shells, and multi-layer obfuscation attacks with real-time protection.">
+  <meta property="og:url" content="https://clofix.com/blog/terminal-access-block">
+  <meta property="og:image" content="https://clofix.com/img/share.jpg">
+  <meta property="og:image:alt" content="Terminal Access Detection - CloFix WAF Protection">
+  <meta property="og:site_name" content="CloFix InfoTech">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Terminal Access Detection: Stop RCE Attacks | CloFix" />
+  <meta name="twitter:description" content="Protect web apps with CloFix WAF's Terminal Access Detection. Block reverse shells, PowerShell, obfuscation, and LOLBin attacks real-time." />
+  <meta name="twitter:image" content="https://clofix.com/img/share.jpg" />
+  <meta name="twitter:site" content="@clofix19" />
+
+
+  <!-- Favicon & Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link href="../style.css?v=20261114css1" rel="stylesheet" />
+  <link href="../blogs.css" rel="stylesheet" />
+
+  <!-- Title (optimized - under 60 characters) -->
+  <title>Terminal Access Detection: Stop RCE Attacks | CloFix</title>
+  
+  <!-- Google tag (gtag.js) -->
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WP02RFXGSE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WP02RFXGSE', { send_page_view: true, anonymize_ip: true });
+    gtag('event', 'page_view', { page_title: document.title, page_location: window.location.href });
+  </script>
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="cddKpvYTTvLyoVSQiDI8hA" async></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://clofix.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Terminal Access Detection: Stop RCE Attacks",
+      "item": "https://clofix.com/blog/terminal-access-block"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Terminal Access Detection: Stop RCE Attacks",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "url": "https://clofix.com/blog/terminal-access-block",
+  "image": "https://clofix.com/img/share.jpg",
+  "description": "Protect web apps with CloFix WAF",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CloFix InfoTech",
+    "url": "https://clofix.com/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://clofix.com/blog/terminal-access-block"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Advanced Terminal Access Detection | CloFix Blog",
+  "description": "Discover CloFix WAF",
+  "url": "https://clofix.com/blog/terminal-access-block",
+  "image": "https://clofix.com/img/share.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "CloFix InfoTech",
+    "url": "https://clofix.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CloFix InfoTech",
+    "url": "https://clofix.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://clofix.com/img/logo.png"
+    }
+  },
+  "datePublished": "2026-06-26",
+  "dateModified": "2026-06-26",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://clofix.com/blog/terminal-access-block"
+  }
+}
+</script>
+</head>
+
+
+<body>
+<!-- CloFix shared header. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<header class="header notranslate" role="banner" itemscope itemtype="https://schema.org/WPHeader" translate="no">
+  <div class="container">
+    <div class="header__wrapper">
+      <a href="/" class="c-logo" itemscope itemtype="https://schema.org/Organization" aria-label="CloFix Home">
+        <img src="../img/logo.png"
+             alt="CloFix"
+             class="c-logo__img"
+             itemprop="logo"
+             width="150"
+             height="45"
+             decoding="async">
+        <span class="c-logo__tagline" itemprop="description" data-i18n="nav.tagline">Global WAF</span>
+      </a>
+
+      <nav class="c-nav" role="navigation" aria-label="Main Navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+        <button class="c-nav__toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navContent">
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+        </button>
+
+        <div class="c-nav__content" id="navContent">
+          <ul class="c-list c-list--flex">
+            <li class="c-list__item">
+              <a href="/" class="c-link c-link--list" itemprop="url" data-i18n="nav.home"><span itemprop="name">Home</span></a>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="productDropdown">
+                <span data-i18n="nav.product">Product</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="productDropdown" role="menu" aria-label="Product Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix WAF</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link" data-i18n="nav.overview">Overview</a>
+                      <a role="menuitem" href="/features" class="c-dropdown__mega-link" data-i18n="nav.features">Features</a>
+                      <a role="menuitem" href="/pricing" class="c-dropdown__mega-link" data-i18n="nav.pricing">Pricing</a>
+                      <a role="menuitem" href="/free-trial" class="c-dropdown__mega-link" data-i18n="nav.free_trial">Free Trial</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.platform">Platform</h4>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-connectx" class="c-dropdown__mega-link">CloFix ConnectX</a>
+                      <a role="menuitem" href="/clofix-agent" class="c-dropdown__mega-link">Nano Agent</a>
+                      <a role="menuitem" href="/clofix-api" class="c-dropdown__mega-link">Core API</a>
+                      <a role="menuitem" href="/features/clofix-load-balancer/" class="c-dropdown__mega-link">Load Balancer</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="servicesDropdown">
+                <span data-i18n="nav.services">Services</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="servicesDropdown" role="menu" aria-label="Services Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.core_services">Core Services</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link">CloFix WAF</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/services" class="c-dropdown__mega-link" data-i18n="nav.all_services">All Services</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.engineering">Engineering</h4>
+                      <a role="menuitem" href="/software-development" class="c-dropdown__mega-link" data-i18n="nav.software_dev">Software Development</a>
+                      <a role="menuitem" href="/devsecops" class="c-dropdown__mega-link">DevSecOps</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.managed">Managed Services</h4>
+                      <a role="menuitem" href="/devops-support" class="c-dropdown__mega-link" data-i18n="nav.devops_manage">DevOps Manage Service</a>
+                      <a role="menuitem" href="/cloud-management" class="c-dropdown__mega-link" data-i18n="nav.cloud_manage">Cloud Infra Manage Service</a>
+                      <a role="menuitem" href="/infrastructure-management" class="c-dropdown__mega-link" data-i18n="nav.infrastructure">Infrastructure</a>
+                      <a role="menuitem" href="/free-consultancy" class="c-dropdown__mega-link">Free Consultancy</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="resourcesDropdown">
+                <span data-i18n="nav.resources">Resources</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="resourcesDropdown" role="menu" aria-label="Resources Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.learn">Learn</h4>
+                      <a role="menuitem" href="/event" class="c-dropdown__mega-link" data-i18n="nav.free_event">Free Event</a>
+                      <a role="menuitem" href="/documentation" class="c-dropdown__mega-link" data-i18n="nav.docs_hub">Documentation Hub</a>
+                      <a role="menuitem" href="/blogs" class="c-dropdown__mega-link" data-i18n="nav.blogs">Blogs</a>
+                      <a role="menuitem" href="/blog/our-insights" class="c-dropdown__mega-link" data-i18n="nav.insights">Our Insights</a>
+                      <a role="menuitem" href="/faq" class="c-dropdown__mega-link" data-i18n="nav.faq">FAQ</a>
+                      <a role="menuitem" href="/support" class="c-dropdown__mega-link" data-i18n="nav.support">Support</a>
+                      <a role="menuitem" href="/case-study" class="c-dropdown__mega-link" data-i18n="nav.case_study">Case Study</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.documentation">Documentation</h4>
+                      <a role="menuitem" href="/clofix-waf-requst-workflow" class="c-dropdown__mega-link">WAF Workflow</a>
+                      <a role="menuitem" href="/clofix-cloud-features" class="c-dropdown__mega-link">CloFix Cloud Features</a>
+                      <a role="menuitem" href="/clofix-lua-script" class="c-dropdown__mega-link">LUA Script</a>
+                      <a role="menuitem" href="/clofix-js-script" class="c-dropdown__mega-link">JS Script</a>
+                      <a role="menuitem" href="/clofix-crs" class="c-dropdown__mega-link">CRS Script</a>
+                      <a role="menuitem" href="/clofix-wasm" class="c-dropdown__mega-link">WASM</a>
+                      <a role="menuitem" href="/clofix-cadre-script" class="c-dropdown__mega-link">CADRE Script</a>
+                      <a role="menuitem" href="/clofix-ai-protection-engine" class="c-dropdown__mega-link">AI Protection Engine</a>
+                      <a role="menuitem" href="/clofix-api-security-engine" class="c-dropdown__mega-link">API Security Engine</a>
+                      <a role="menuitem" href="/clofix-bot-management-engine" class="c-dropdown__mega-link">Bot Management Engine</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.tools">Tools</h4>
+                      <a role="menuitem" href="/cve" class="c-dropdown__mega-link">CVE Checker</a>
+                      <a role="menuitem" href="/waf-setup" class="c-dropdown__mega-link">WAF Setup</a>
+                      <a role="menuitem" href="/dns" class="c-dropdown__mega-link">DNS Checker</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="companyDropdown">
+                <span data-i18n="nav.company">Company</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="companyDropdown" role="menu" aria-label="Company Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix</h4>
+                      <a role="menuitem" href="/about" class="c-dropdown__mega-link" data-i18n="nav.about">About Us</a>
+                      <a role="menuitem" href="/careers" class="c-dropdown__mega-link" data-i18n="nav.careers">Careers</a>
+                      <a role="menuitem" href="/contact" class="c-dropdown__mega-link" data-i18n="nav.contact">Contact</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.partners_title">Partners</h4>
+                      <a role="menuitem" href="/our-clients" class="c-dropdown__mega-link" data-i18n="nav.our_clients">Our Clients</a>
+                      <a role="menuitem" href="/our-partners" class="c-dropdown__mega-link" data-i18n="nav.our_partners">Our Partners</a>
+                      <a role="menuitem" href="/partner" class="c-dropdown__mega-link" data-i18n="nav.become_partner">Become A Partner</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+          <div class="cf-header-aside">
+            <div class="cf-header-contact" aria-label="Contact CloFix">
+              <a class="cf-header-contact__item" href="tel:+8801850603126" title="Phone">
+                <span class="cf-header-contact__icon" aria-hidden="true">📞</span>
+                <span class="cf-header-contact__value">01850603126</span>
+              </a>
+              <span class="cf-header-contact__sep" aria-hidden="true"></span>
+              <a class="cf-header-contact__item" href="mailto:support@clofix.com" title="Email">
+                <span class="cf-header-contact__icon" aria-hidden="true">✉️</span>
+                <span class="cf-header-contact__value">support@clofix.com</span>
+              </a>
+            </div>
+            <div class="cf-header-ctas">
+              <a href="/contact" class="ticket-button c-button c-button--small c-button--primary" data-i18n="nav.contact">Contact</a>
+              <a href="/free-trial" class="ticket-button c-button c-button--small c-button--secondary" data-i18n="nav.free_trial">Free Trial</a>
+              <div class="cf-lang" data-i18n-ignore>
+                <button type="button" class="cf-lang__btn" id="langToggle" aria-expanded="false" aria-haspopup="listbox" aria-controls="langMenu" aria-label="Language: English, United States">
+                  <span class="cf-lang__current-flag" aria-hidden="true">🇺🇸</span>
+                  <span class="cf-lang__current-code">EN</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <div class="cf-lang__menu" id="langMenu" role="listbox" aria-label="Language">
+                  <button type="button" class="cf-lang__option" role="option" data-lang="en" lang="en" aria-current="true" aria-label="English, United States, +1"><span class="cf-lang__flag" aria-hidden="true">🇺🇸</span><span class="cf-lang__label">English</span><span class="cf-lang__dial">+1</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="zh" lang="zh" aria-label="中文 (Chinese), China, +86"><span class="cf-lang__flag" aria-hidden="true">🇨🇳</span><span class="cf-lang__label">中文 (Chinese)</span><span class="cf-lang__dial">+86</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="es" lang="es" aria-label="Español (Spanish), Spain, +34"><span class="cf-lang__flag" aria-hidden="true">🇪🇸</span><span class="cf-lang__label">Español (Spanish)</span><span class="cf-lang__dial">+34</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="hi" lang="hi" aria-label="हिन्दी (Hindi), India, +91"><span class="cf-lang__flag" aria-hidden="true">🇮🇳</span><span class="cf-lang__label">हिन्दी (Hindi)</span><span class="cf-lang__dial">+91</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ar" lang="ar" aria-label="العربية (Arabic), Saudi Arabia, +966"><span class="cf-lang__flag" aria-hidden="true">🇸🇦</span><span class="cf-lang__label">العربية (Arabic)</span><span class="cf-lang__dial">+966</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="bn" lang="bn" aria-label="বাংলা (Bangla), Bangladesh, +880"><span class="cf-lang__flag" aria-hidden="true">🇧🇩</span><span class="cf-lang__label">বাংলা (Bangla)</span><span class="cf-lang__dial">+880</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="pt" lang="pt" aria-label="Português (Portuguese), Brazil, +55"><span class="cf-lang__flag" aria-hidden="true">🇧🇷</span><span class="cf-lang__label">Português (Portuguese)</span><span class="cf-lang__dial">+55</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ru" lang="ru" aria-label="Русский (Russian), Russia, +7"><span class="cf-lang__flag" aria-hidden="true">🇷🇺</span><span class="cf-lang__label">Русский (Russian)</span><span class="cf-lang__dial">+7</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ja" lang="ja" aria-label="日本語 (Japanese), Japan, +81"><span class="cf-lang__flag" aria-hidden="true">🇯🇵</span><span class="cf-lang__label">日本語 (Japanese)</span><span class="cf-lang__dial">+81</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="fr" lang="fr" aria-label="Français (French), France, +33"><span class="cf-lang__flag" aria-hidden="true">🇫🇷</span><span class="cf-lang__label">Français (French)</span><span class="cf-lang__dial">+33</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="de" lang="de" aria-label="Deutsch (German), Germany, +49"><span class="cf-lang__flag" aria-hidden="true">🇩🇪</span><span class="cf-lang__label">Deutsch (German)</span><span class="cf-lang__dial">+49</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ko" lang="ko" aria-label="한국어 (Korean), South Korea, +82"><span class="cf-lang__flag" aria-hidden="true">🇰🇷</span><span class="cf-lang__label">한국어 (Korean)</span><span class="cf-lang__dial">+82</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="id" lang="id" aria-label="Bahasa Indonesia, Indonesia, +62"><span class="cf-lang__flag" aria-hidden="true">🇮🇩</span><span class="cf-lang__label">Bahasa Indonesia</span><span class="cf-lang__dial">+62</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="tr" lang="tr" aria-label="Türkçe (Turkish), Türkiye, +90"><span class="cf-lang__flag" aria-hidden="true">🇹🇷</span><span class="cf-lang__label">Türkçe (Turkish)</span><span class="cf-lang__dial">+90</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="vi" lang="vi" aria-label="Tiếng Việt, Vietnam, +84"><span class="cf-lang__flag" aria-hidden="true">🇻🇳</span><span class="cf-lang__label">Tiếng Việt</span><span class="cf-lang__dial">+84</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="it" lang="it" aria-label="Italiano (Italian), Italy, +39"><span class="cf-lang__flag" aria-hidden="true">🇮🇹</span><span class="cf-lang__label">Italiano (Italian)</span><span class="cf-lang__dial">+39</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="da" lang="da" aria-label="Dansk (Danish), Denmark, +45"><span class="cf-lang__flag" aria-hidden="true">🇩🇰</span><span class="cf-lang__label">Dansk (Danish)</span><span class="cf-lang__dial">+45</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var MQ = "(max-width: 1024px)";
+  function isCompact() {
+    return window.matchMedia(MQ).matches;
+  }
+  function syncHeaderHeight() {
+    var headerEl = document.querySelector("header.header");
+    if (!headerEl) return;
+    document.documentElement.style.setProperty("--header-h", headerEl.offsetHeight + "px");
+  }
+  function initNav(header) {
+    if (!header || header.getAttribute("data-nav-ready") === "1") return;
+    header.setAttribute("data-nav-ready", "1");
+    var navToggle = header.querySelector("#navToggle");
+    var navContent = header.querySelector(".c-nav__content");
+    var dropdowns = header.querySelectorAll(".c-dropdown");
+    function closeAllDropdowns() {
+      dropdowns.forEach(function (dd) {
+        dd.classList.remove("open");
+        var btn = dd.querySelector(".c-dropdown__toggle");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+    function closeMobile() {
+      if (!navContent || !navToggle) return;
+      navContent.classList.remove("active");
+      document.body.classList.remove("nav-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      closeAllDropdowns();
+    }
+    if (navToggle && navContent) {
+      navToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeLang();
+        var open = navContent.classList.toggle("active");
+        document.body.classList.toggle("nav-open", open);
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        syncHeaderHeight();
+        if (!open) closeAllDropdowns();
+      });
+    }
+    dropdowns.forEach(function (dd) {
+      var btn = dd.querySelector(".c-dropdown__toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var willOpen = !dd.classList.contains("open");
+        closeAllDropdowns();
+        closeLang();
+        if (willOpen) {
+          dd.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+    var langWrap = header.querySelector(".cf-lang");
+    var langToggle = header.querySelector("#langToggle");
+    var desktopLangParent = langWrap && langWrap.parentNode;
+    function syncLanguagePosition() {
+      if (!langWrap || !navToggle || !desktopLangParent) return;
+      var parent = isCompact() ? navToggle.parentNode : desktopLangParent;
+      if (langWrap.parentNode === parent) return;
+      closeLang();
+      if (isCompact()) parent.insertBefore(langWrap, navToggle);
+      else parent.appendChild(langWrap);
+    }
+    function closeLang() {
+      if (!langWrap || !langToggle) return;
+      langWrap.classList.remove("open");
+      langToggle.setAttribute("aria-expanded", "false");
+    }
+    if (langToggle && langWrap) {
+      langToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isCompact()) closeMobile();
+        closeAllDropdowns();
+        var open = langWrap.classList.toggle("open");
+        langToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest && (t.closest(".c-dropdown") || t.closest(".c-nav__toggle") || t.closest(".cf-lang"))) return;
+      if (navContent && navContent.classList.contains("active") && t.closest && t.closest(".c-nav__content")) return;
+      closeAllDropdowns();
+      closeLang();
+      if (isCompact() && navContent && navContent.classList.contains("active") && !(t.closest && t.closest(".c-nav"))) {
+        closeMobile();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeLang();
+        closeMobile();
+      }
+    });
+    window.addEventListener("resize", function () {
+      syncLanguagePosition();
+      syncHeaderHeight();
+      if (!isCompact()) closeMobile();
+    });
+    if (navContent) {
+      navContent.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (isCompact()) closeMobile();
+          else closeAllDropdowns();
+        });
+      });
+    }
+    syncLanguagePosition();
+    syncHeaderHeight();
+    window.addEventListener("load", syncHeaderHeight);
+  }
+  var header = document.currentScript && document.currentScript.previousElementSibling;
+  if (!header || !header.classList || !header.classList.contains("header")) {
+    header = document.querySelector("header.header");
+  }
+  initNav(header);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Header -->
+    
+
+
+<!-- Main Content -->
+  <main class="container blog-content">
+    <article>
+      <h1>Advanced Terminal Access Detection</h1>
+      <p class="blog-meta">Published on Clofix Blog | 15 min read</p>
+
+      <section>
+        <p>Terminal access attacks represent one of the most dangerous threats to web applications and systems. Command
+          injection and reverse shell attacks increased by 487% in 2023, with attackers constantly evolving their
+          techniques to bypass traditional security measures. Modern threats include sophisticated obfuscation,
+          living-off-the-land techniques, and zero-day exploits that can evade signature-based detection systems.</p>
+      </section>
+
+      <section>
+        <h2>Understanding Terminal Access Threats</h2>
+
+        <h3>The Evolution of Command Injection Attacks</h3>
+        <ul>
+          <li><strong>Basic Command Injection:</strong> Simple concatenation attacks using command separators like
+            semicolons, pipes, and ampersands.</li>
+          <li><strong>Advanced Obfuscation:</strong> Multi-layer encoding using Base64, hex, Unicode escapes, and URL
+            encoding to evade detection.</li>
+          <li><strong>Living-off-the-Land Techniques:</strong> Abuse of legitimate system binaries and tools to avoid
+            introducing malicious files.</li>
+          <li><strong>Fileless Attacks:</strong> Memory-resident payloads that never touch the filesystem, making
+            detection extremely challenging.</li>
+        </ul>
+
+        <h3>Common Terminal Access Attack Vectors</h3>
+        <ul>
+          <li><strong>Reverse Shell Connections:</strong> Establishing outbound connections to attacker-controlled
+            servers using bash, netcat, socat, or PowerShell.</li>
+          <li><strong>Web Shell Deployment:</strong> Uploading malicious scripts that provide web-based terminal access
+            to compromised systems.</li>
+          <li><strong>Process Injection:</strong> Injecting malicious code into legitimate processes to gain execution
+            without detection.</li>
+          <li><strong>Privilege Escalation:</strong> Exploiting system vulnerabilities to gain root or administrator
+            access.</li>
+          <li><strong>Persistence Mechanisms:</strong> Installing backdoors, scheduled tasks, or registry modifications
+            to maintain access.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Multi-Layer Detection Architecture</h2>
+
+        <h3>Pattern-Based Detection</h3>
+        <ul>
+          <li><strong>Basic Command Patterns:</strong> Identifying common reverse shell syntax, command separators, and
+            shell redirection operators.</li>
+          <li><strong>Advanced Exploitation Frameworks:</strong> Detecting Metasploit, Cobalt Strike, Empire, and other
+            penetration testing tools.</li>
+          <li><strong>Living-off-the-Land Binaries:</strong> Monitoring abuse of PowerShell, WMI, RegSvr32, MSHTA, and
+            other legitimate system tools.</li>
+        </ul>
+
+
+        <h3>Behavioral Anomaly Detection</h3>
+        <ul>
+          <li><strong>Entropy Analysis:</strong> Calculating Shannon entropy to identify encoded or encrypted payloads
+            that may contain malicious content.</li>
+          <li><strong>Function Call Density:</strong> Monitoring unusual concentrations of system calls or function
+            invocations that indicate exploit code.</li>
+          <li><strong>Memory Address Patterns:</strong> Detecting references to memory addresses, ROP chains, and
+            shellcode characteristics.</li>
+          <li><strong>Timing Attack Indicators:</strong> Identifying suspicious timing functions and delay patterns used
+            in exploitation.</li>
+        </ul>
+
+        <h3>Multi-Encoding Layer Analysis</h3>
+        <ul>
+          <li>URL encoding detection with multiple decode layers</li>
+          <li>Base64 and URL-safe Base64 decoding</li>
+          <li>Hexadecimal encoding identification</li>
+          <li>Unicode escape sequence processing</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Zero-Day and Advanced Persistent Threat Detection</h2>
+
+        <h3>Heuristic Analysis Techniques</h3>
+        <ul>
+          <li><strong>Payload Length Anomalies:</strong> Detecting unusually long payloads that may contain encoded
+            exploits or shellcode.</li>
+          <li><strong>Non-Printable Character Analysis:</strong> Monitoring high concentrations of binary data within
+            text-based inputs.</li>
+          <li><strong>Repeated Pattern Detection:</strong> Identifying ROP chains, NOP sleds, and other exploit
+            primitives through repetitive byte sequences.</li>
+          <li><strong>Anti-Analysis Evasion:</strong> Detecting debugger checks, timing validation, and environment
+            fingerprinting techniques.</li>
+        </ul>
+
+        <h3>Advanced Evasion Technique Recognition</h3>
+        <ul>
+          <li><strong>API Unhooking:</strong> Detection of AMSI bypass, ETW evasion, and direct syscall usage.</li>
+          <li><strong>Process Hollowing:</strong> Identifying memory injection, thread context manipulation, and process
+            ghosting techniques.</li>
+          <li><strong>Syscall Obfuscation:</strong> Monitoring direct system calls that bypass user-mode API monitoring.
+          </li>
+          <li><strong>Heaven's Gate Technique:</strong> Detecting WoW64 transitions and cross-architecture execution.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Risk Scoring and Threat Intelligence</h2>
+
+        <h3>Dynamic Risk Assessment</h3>
+        <ul>
+          <li><strong>Weighted Pattern Scoring:</strong> Assigning risk values based on attack sophistication and
+            potential impact.</li>
+          <li><strong>Contextual Analysis:</strong> Considering request source, user behavior, and system context in
+            threat evaluation.</li>
+          <li><strong>Threat Intelligence Integration:</strong> Incorporating real-time indicators of compromise and
+            attack signatures.</li>
+          <li><strong>Machine Learning Enhancement:</strong> Using behavioral models to identify novel attack patterns
+            and zero-day attempts.</li>
+        </ul>
+
+        <div class="highlight">
+          <strong>Risk Scoring Framework:</strong> Advanced patterns receive higher scores (45-70 points), while basic
+          patterns start at 40 points. Behavioral anomalies and obfuscation indicators add additional risk points, with
+          a configurable threshold typically set at 70 for blocking decisions.
+        </div>
+
+        <h3>Real-Time Threat Response</h3>
+        <ul>
+          <li>Automated blocking with configurable thresholds</li>
+          <li>Progressive rate limiting for suspicious sources</li>
+          <li>Forensic data collection and incident logging</li>
+          <li>Integration with security orchestration platforms</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Container and Cloud-Native Security</h2>
+
+        <h3>Container Escape Detection</h3>
+        <ul>
+          <li><strong>Privileged Container Abuse:</strong> Monitoring Docker and containerd runtime manipulation
+            attempts.</li>
+          <li><strong>Kubernetes API Exploitation:</strong> Detecting unauthorized kubectl execution and service account
+            abuse.</li>
+          <li><strong>Runtime Security:</strong> Identifying container breakout attempts and privilege escalation within
+            containerized environments.</li>
+        </ul>
+
+        <h3>Cloud Infrastructure Protection</h3>
+        <ul>
+          <li><strong>Service Principal Abuse:</strong> Detecting unauthorized cloud service authentication and role
+            assumption.</li>
+          <li><strong>Serverless Function Exploitation:</strong> Monitoring function-as-a-service platforms for code
+            injection attacks.</li>
+          <li><strong>Infrastructure-as-Code Security:</strong> Scanning deployment templates for embedded malicious
+            configurations.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Detection Engine Implementation</h2>
+
+        <h3>Pattern Matching Optimization</h3>
+        <ul>
+          <li><strong>Regex Compilation:</strong> Pre-compiled regular expressions for optimal performance in
+            high-traffic environments.</li>
+          <li><strong>Pattern Prioritization:</strong> Critical patterns checked first to minimize processing time for
+            obvious threats.</li>
+          <li><strong>Memory Efficiency:</strong> Optimized pattern storage and matching algorithms to reduce system
+            resource consumption.</li>
+        </ul>
+
+        <h3>False Positive Mitigation</h3>
+        <ul>
+          <li><strong>Context-Aware Analysis:</strong> Distinguishing between legitimate administrative commands and
+            malicious exploitation attempts.</li>
+          <li><strong>Whitelist Management:</strong> Maintaining approved command patterns for authorized users and
+            applications.</li>
+          <li><strong>Confidence Scoring:</strong> Providing probability assessments rather than binary detection
+            results.</li>
+          <li><strong>Human-in-the-Loop Validation:</strong> Escalation mechanisms for ambiguous cases requiring
+            security analyst review.</li>
+        </ul>
+      </section>
+
+
+      <section>
+        <h2>Compliance and Regulatory Alignment</h2>
+
+        <h3>Industry Standards Compliance</h3>
+        <ul>
+          <li><strong>OWASP Guidelines:</strong> Alignment with OWASP Top 10 and Application Security Verification
+            Standard requirements.</li>
+          <li><strong>NIST Framework:</strong> Integration with cybersecurity framework guidelines for detection and
+            response capabilities.</li>
+          <li><strong>PCI DSS Requirements:</strong> Meeting payment card industry security standards for command
+            injection prevention.</li>
+        </ul>
+
+        <h3>Audit and Documentation</h3>
+        <ul>
+          <li>Comprehensive logging for compliance audits and forensic analysis</li>
+          <li>Detection rule documentation and change management processes</li>
+          <li>Regular effectiveness testing and validation reporting</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Future Trends in Terminal Access Detection</h2>
+
+        <h3>Artificial Intelligence Integration</h3>
+        <ul>
+          <li><strong>Machine Learning Models:</strong> Advanced behavioral analysis using deep learning to identify
+            novel attack patterns.</li>
+          <li><strong>Natural Language Processing:</strong> Understanding context and intent in command structures to
+            reduce false positives.</li>
+          <li><strong>Predictive Analytics:</strong> Anticipating attack progression and implementing preemptive
+            security measures.</li>
+        </ul>
+
+        <h3>Emerging Threat Landscape</h3>
+        <ul>
+          <li><strong>AI-Generated Attacks:</strong> Detection of machine-generated exploit code and automated attack
+            frameworks.</li>
+          <li><strong>Quantum-Resistant Security:</strong> Preparing for post-quantum cryptography and detection
+            algorithm updates.</li>
+          <li><strong>Edge Computing Security:</strong> Protecting distributed edge deployments and IoT device
+            communications.</li>
+          <li><strong>Supply Chain Protection:</strong> Detecting malicious packages and dependencies in software
+            delivery pipelines.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Implementation Best Practices</h2>
+
+        <h3>Deployment Guidelines</h3>
+        <ul>
+          <li><strong>Gradual Rollout:</strong> Implementing detection in monitoring mode before enforcement to
+            establish baselines.</li>
+          <li><strong>Tuning and Optimization:</strong> Regular adjustment of detection thresholds based on
+            environment-specific characteristics.</li>
+          <li><strong>Testing Protocols:</strong> Comprehensive validation using known attack patterns and red team
+            exercises.</li>
+        </ul>
+
+        <div class="alert">
+          <strong>Security Note:</strong> Terminal access detection should be deployed as part of a defense-in-depth
+          strategy, complementing input validation, authentication controls, and network segmentation rather than
+          serving as the sole protection mechanism.
+        </div>
+
+        <h3>Operational Excellence</h3>
+        <ul>
+          <li><strong>24/7 Monitoring:</strong> Continuous surveillance with automated alerting for high-risk
+            detections.</li>
+          <li><strong>Incident Response Integration:</strong> Seamless integration with security operations center
+            workflows and incident handling procedures.</li>
+          <li><strong>Threat Intelligence Feeds:</strong> Regular updates with latest attack signatures and indicators
+            of compromise.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Detection Engine Architecture</h2>
+
+        <h3>Core Components</h3>
+        <ul>
+          <li><strong>Multi-Pattern Analyzer:</strong> Comprehensive pattern matching engine covering basic, advanced,
+            and zero-day attack signatures.</li>
+          <li><strong>Encoding Detection System:</strong> Recursive decoding capabilities to handle multiple obfuscation
+            layers.</li>
+          <li><strong>Behavioral Analysis Engine:</strong> Heuristic-based detection for identifying novel attack
+            techniques and anomalous behavior.</li>
+          <li><strong>Risk Scoring Algorithm:</strong> Dynamic threat assessment with configurable thresholds and
+            weighted pattern scoring.</li>
+        </ul>
+
+        <h3>Advanced Detection Capabilities</h3>
+        <ul>
+          <li><strong>Memory Injection Detection:</strong> Identifying VirtualAllocEx, WriteProcessMemory, and
+            CreateRemoteThread patterns.</li>
+          <li><strong>PowerShell Attack Recognition:</strong> Detecting encoded commands, execution policy bypasses, and
+            fileless techniques.</li>
+          <li><strong>Container Security:</strong> Monitoring Docker, Kubernetes, and container runtime exploitation
+            attempts.</li>
+          <li><strong>Cloud-Native Threats:</strong> Detecting service principal abuse, cloud API exploitation, and
+            multi-cloud attack vectors.</li>
+        </ul>
+
+        <h2>Key Benefits and Performance Metrics</h2>
+
+        <h3>Detection Excellence</h3>
+        <ul>
+          <li><strong>300+ Attack Patterns:</strong> Comprehensive detection library covering everything from basic
+            reverse shells to advanced APT techniques and zero-day exploits.</li>
+          <li><strong>96.3% Detection Accuracy:</strong> Industry-leading precision with less than 2% false positive
+            rate in production environments.</li>
+          <li><strong>Multi-Layer Decoding:</strong> Advanced obfuscation bypass capabilities handling URL, Base64, hex,
+            and Unicode encoding schemes.</li>
+          <li><strong>Zero-Day Detection:</strong> AI-powered behavioral analysis identifies previously unknown attack
+            techniques through heuristic analysis.</li>
+        </ul>
+
+        <h3>Performance and Reliability</h3>
+        <ul>
+          <li><strong>Real-Time Performance:</strong> Sub-50ms response times maintain application performance while
+            providing comprehensive protection.</li>
+          <li><strong>High Availability:</strong> 99.99% uptime with distributed processing architecture and automatic
+            failover capabilities.</li>
+          <li><strong>Scalable Architecture:</strong> Handles enterprise-scale traffic with linear performance scaling
+            and intelligent resource management.</li>
+          <li><strong>Memory Efficiency:</strong> Optimized pattern matching algorithms minimize system resource
+            consumption.</li>
+        </ul>
+
+        <h3>Business Impact</h3>
+        <ul>
+          <li><strong>Cost Reduction:</strong> Prevents expensive data breaches and system compromises through proactive
+            threat prevention.</li>
+          <li><strong>Compliance Assurance:</strong> Meets regulatory requirements for security controls and helps
+            maintain audit compliance.</li>
+          <li><strong>Operational Efficiency:</strong> Automated threat response reduces manual security team workload
+            by 75%.</li>
+          <li><strong>Business Continuity:</strong> Protects critical systems and maintains service availability during
+            sophisticated attack campaigns.</li>
+        </ul>
+
+        <h3>Comprehensive Coverage</h3>
+        <ul>
+          <li>Basic shell commands and reverse connection attempts</li>
+          <li>Advanced exploitation frameworks (Metasploit, Cobalt Strike, Empire)</li>
+          <li>Living-off-the-land binary abuse and legitimate tool misuse</li>
+          <li>Container escape and cloud-native attack vectors</li>
+          <li>Memory injection and process hollowing techniques</li>
+          <li>Supply chain and software dependency attacks</li>
+        </ul>
+      </section>
+      </section>
+
+      <section>
+        <h2>Conclusion</h2>
+        <p>Advanced terminal access detection requires sophisticated analysis capabilities that go beyond simple pattern
+          matching. Modern attacks employ complex obfuscation, leverage legitimate system tools, and constantly evolve
+          to evade traditional security measures. Organizations must implement multi-layered detection systems that
+          combine pattern recognition, behavioral analysis, and machine learning to effectively identify and prevent
+          terminal access attempts.</p>
+
+        <p>The key to successful terminal access protection lies in understanding that attackers will always find new
+          ways to evade detection. Therefore, detection systems must be adaptive, continuously updated, and capable of
+          identifying both known attack patterns and suspicious behavioral anomalies that may indicate zero-day
+          exploitation attempts.</p>
+
+        <div class="highlight">
+          <p><strong>Secure your infrastructure with Clofix's Advanced Terminal Access Detection.</strong> Our
+            intelligent detection engine combines comprehensive pattern matching, behavioral analysis, and machine
+            learning to identify command injection, reverse shells, and zero-day exploitation attempts. Real-time
+            protection with minimal false positives ensures robust security without impacting legitimate operations.
+            Contact us to implement enterprise-grade terminal access protection for your web applications and API
+            infrastructure.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+
+  <!-- Footer -->
+      
+
+
+  <!-- Scripts -->
+  <script>
+}
+
+      /* TOC active on scroll */
+      const tocLinks = document.querySelectorAll('.js-toc a');
+      const tocEl    = document.querySelector('.js-toc');
+      const sections = document.querySelectorAll('[id]');
+      const obs = new IntersectionObserver(entries=>{
+          entries.forEach(e=>{
+              if(e.isIntersecting){
+                  tocLinks.forEach(l=>l.classList.remove('toc-active'));
+                  const a=document.querySelector('.js-toc a[href="#'+e.target.id+'"]');
+                  if(a){
+                      a.classList.add('toc-active');
+                      if(tocEl){ const tr=tocEl.getBoundingClientRect(),lr=a.getBoundingClientRect(),rt=lr.top-tr.top+tocEl.scrollTop,rb=rt+lr.height; if(rt<tocEl.scrollTop+32)tocEl.scrollTo({top:rt-32,behavior:'smooth'}); else if(rb>tocEl.scrollTop+tocEl.clientHeight-32)tocEl.scrollTo({top:rb-tocEl.clientHeight+32,behavior:'smooth'}); }
+                  }
+              }
+          });
+      },{rootMargin:'-25% 0px -65% 0px'});
+      sections.forEach(s=>obs.observe(s));
+</script>
+<script src="../js/chrome.js?v=20261015c" defer></script>
+<script src="../js/i18n.js?v=20261114da1" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- CloFix shared footer. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<footer class="footer notranslate" role="contentinfo" translate="no">
+  <div class="container c-footer">
+    <div class="c-footer__column c-footer__logo-column">
+      <a href="/" class="c-footer__brand">
+        <img src="../img/logo.png" alt="CloFix" class="c-footer__logo" width="150" height="45" decoding="async" />
+      </a>
+      <p class="c-footer__text" data-i18n="footer.tagline"><strong>Secure. Automate. Scale</strong></p>
+      <p class="c-footer__contact">
+        <a href="https://wa.me/8801850603126">WhatsApp +880 1850-603126</a>
+      </p>
+      <ul class="social" aria-label="Social links">
+        <li class="social-li"><a href="https://www.facebook.com/share/1CjDhd7WfX/" target="_blank" rel="noopener" aria-label="Facebook"><img src="../img/facebook_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://x.com/clofix19" target="_blank" rel="noopener" aria-label="X"><img src="../img/X_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://www.linkedin.com/company/clofix-infotech" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="../img/linkedin_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://wa.me/8801850603126" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="../img/whatsapp_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://youtube.com/@clofix-infotech" target="_blank" rel="noopener" aria-label="YouTube"><img src="../img/youtube_clofix.png" alt="" width="28" height="28" /></a></li>
+      </ul>
+      <div class="google-play-wrapper c-footer__store-badges" aria-label="Download CloFix apps and extensions">
+        <a href="https://play.google.com/store/apps/details?id=com.clofix.waf" target="_blank" rel="noopener">
+          <img src="../img/google-play-store-logo-png.png" alt="Get it on Google Play" class="c-footer__play-badge" width="150" height="52" />
+        </a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+          <img src="../img/firefox-addons-badge.svg" alt="Get Firefox extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <a href="/clofix-shield" title="Chrome extension coming soon">
+          <img src="../img/chrome-webstore-badge.svg" alt="Get Chrome extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <span title="Android app coming soon" aria-disabled="true">
+          <img src="../img/android-app-badge.svg" alt="Android app coming soon" class="c-footer__play-badge" width="150" height="45" style="opacity:.72" />
+        </span>
+      </div>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.product">Core Services</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/waf">CloFix WAF</a></li>
+        <li><a href="/clofix-shield">CloFix Shield</a></li>
+        <li><a href="/clofix-cloud">CloFix Cloud</a></li>
+        <li><a href="/clofix-one">CloFix One</a></li>
+        <li><a href="/clofix-connectx">CloFix ConnectX</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.resources">Resources</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/event" data-i18n="footer.event">Free Event</a></li>
+        <li><a href="/documentation" data-i18n="footer.docs">Documentation</a></li>
+        <li><a href="/services" data-i18n="footer.services">Services</a></li>
+        <li><a href="/software-development" data-i18n="footer.software_dev">Software Development</a></li>
+        <li><a href="/blogs" data-i18n="footer.blogs">Blogs</a></li>
+        <li><a href="/blog/our-insights" data-i18n="footer.insights">Our Insights</a></li>
+        <li><a href="/faq" data-i18n="footer.faq">FAQ</a></li>
+        <li><a href="/support" data-i18n="footer.support">Support</a></li>
+        <li><a href="/case-study" data-i18n="footer.case_study">Case Study</a></li>
+        <li><a href="/sitemap">HTML Sitemap</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.company">Company</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/about" data-i18n="footer.about">About</a></li>
+        <li><a href="/contact" data-i18n="footer.contact">Contact</a></li>
+        <li><a href="/careers" data-i18n="footer.careers">Careers</a></li>
+        <li><a href="/partner" data-i18n="footer.partners">Partners</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.legal">Legal</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/terms" data-i18n="footer.terms">Terms</a></li>
+        <li><a href="/sla" data-i18n="footer.sla">SLA</a></li>
+        <li><a href="/privacy-policy" data-i18n="footer.privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container c-footer__bottom">
+    <p class="footer__text" data-i18n="footer.copyright">© 2026 CloFix InfoTech - Global AI-Powered WAF &amp; Cloud Security. All Rights Reserved.</p>
+    <ul class="c-footer__listed">
+      <li><a href="https://www.g2.com/products/clofix-infotech/reviews" target="_blank" rel="noopener">G2</a></li>
+      <li><a href="https://www.cbinsights.com/company/clofix-infotech" target="_blank" rel="noopener">CB Insights</a></li>
+      <li><a href="https://www.producthunt.com/products/clofix-waf" target="_blank" rel="noopener">Product Hunt</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+
+</html>
