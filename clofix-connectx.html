@@ -235,6 +235,36 @@
     .control h3 { font-size: 1rem; color: var(--ink); margin-bottom: 0.15rem; }
     .control p { font-size: 0.92rem; line-height: 1.5; }
 
+    /* Secure Git Gateway */
+    .gw-block { margin-top: 2.5rem; }
+    .gw-block > h3 { font-size: 1.25rem; color: #f8fafc; margin-bottom: 0.9rem; }
+    .gw-block > h3 span { font: 700 0.8rem var(--font-mono); color: var(--brand); margin-right: 0.5rem; }
+    .gw-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+    .gw-table th, .gw-table td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .gw-table th { color: var(--ink-soft); font-weight: 600; background: rgba(30, 41, 59, 0.6); white-space: nowrap; }
+    .gw-table td { color: var(--muted); line-height: 1.5; }
+    .gw-table td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .gw-table tr:last-child td { border-bottom: 0; }
+    @media (max-width: 640px) { .gw-table td:first-child { white-space: normal; } }
+    .gw-flow { display: grid; gap: 0.75rem; grid-template-columns: 1fr auto 1.25fr auto 1fr; align-items: stretch; }
+    .gw-node { padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(15, 23, 42, 0.55); }
+    .gw-node b { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 0.3rem; }
+    .gw-node p { font-size: 0.88rem; line-height: 1.5; }
+    .gw-node--cx { border-color: var(--brand); background: linear-gradient(180deg, rgba(56, 189, 248, 0.1), rgba(15, 23, 42, 0.6)); }
+    .gw-node--cx small { display: block; margin-top: 0.5rem; font: 600 0.74rem var(--font-mono); color: var(--ok); text-transform: uppercase; letter-spacing: 0.06em; }
+    .gw-arrow { display: grid; place-items: center; color: var(--brand); font-size: 0.78rem; text-align: center; font-family: var(--font-mono); }
+    .gw-arrow::before { content: "⇄"; display: block; font-size: 1.4rem; line-height: 1; }
+    @media (max-width: 860px) { .gw-flow { grid-template-columns: 1fr; } .gw-arrow::before { content: "⇅"; } }
+    .gw-facts { list-style: none; display: grid; gap: 0.5rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 1rem; }
+    .gw-facts li { position: relative; padding-left: 1.2rem; font-size: 0.94rem; }
+    .gw-facts li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+    .gw-diff { list-style: none; counter-reset: diff; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .gw-diff li { counter-increment: diff; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(15, 23, 42, 0.55); font-size: 0.92rem; line-height: 1.5; }
+    .gw-diff li::before { content: counter(diff); display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: 0.5rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font: 700 0.78rem var(--font-mono); }
+    .gw-diff b { color: var(--ink); }
+    .gw-note { margin-top: 2rem; padding: 1rem 1.1rem; border: 1px solid rgba(245, 158, 11, 0.35); border-left-width: 3px; border-radius: 10px; background: rgba(245, 158, 11, 0.06); font-size: 0.95rem; line-height: 1.6; }
+    .gw-note strong { color: var(--ink); }
+
     /* Documentation */
     .docs-layout { display: grid; gap: 2rem; }
     @media (min-width: 1000px) { .docs-layout { grid-template-columns: 230px minmax(0, 1fr); } }
@@ -796,6 +826,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="/contact">Book a demo</a>
+            <a class="btn btn-ghost" href="#git-gateway">Secure Git Gateway</a>
             <a class="btn btn-ghost" href="#features">All features</a>
             <a class="btn btn-ghost" href="#docs">Read the documentation</a>
           </div>
@@ -1000,7 +1031,121 @@ logout
           <div class="control"><span class="control-n">10</span><div><h3>Download approval and quarantine</h3><p>Sensitive downloads wait for approval; suspicious uploads are held for review.</p></div></div>
           <div class="control"><span class="control-n">11</span><div><h3>Integrity and drift</h3><p>Watched files are hashed, and config changes show as diffs tied to the session.</p></div></div>
           <div class="control"><span class="control-n">12</span><div><h3>Immutable audit and DR</h3><p>Signed exports to S3 Object Lock, encrypted backups and a restore drill.</p></div></div>
+          <div class="control"><span class="control-n">13</span><div><h3>Secure Git Gateway</h3><p>Normal Git with no GitHub token on laptops; per-repo access, push approval, temporary access, lockdown and full Git audit.</p></div></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="git-gateway" aria-labelledby="git-gateway-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">ConnectX Secure Git Gateway</p>
+          <h2 id="git-gateway-title">Normal Git on every developer PC. GitHub access and policy controlled by ConnectX.</h2>
+          <p class="lead">Developers keep using <code>git</code> from their own computers. ConnectX decides who may clone or push which repository, holds the GitHub credentials, and records every operation, without storing any source code on the ConnectX admin.</p>
+        </div>
+
+        <div class="gw-block">
+          <h3><span>01</span>Developer benefits</h3>
+          <div class="cards">
+            <article class="card">
+              <span class="tag">Workflow</span>
+              <h3>Normal Git workflow</h3>
+              <p><code>git clone</code>, <code>pull</code>, <code>fetch</code>, <code>push</code>, branch and commit work exactly as before. One <code>clofix git login</code> per computer; no new Git tool to learn.</p>
+            </article>
+            <article class="card">
+              <span class="tag">Anywhere</span>
+              <h3>Work from anywhere</h3>
+              <p>Reach GitHub repositories from your own PC through the ConnectX relay, with no GitHub token, personal access token or SSH key on the laptop.</p>
+            </article>
+            <article class="card">
+              <span class="tag">Tools</span>
+              <h3>No workflow disruption</h3>
+              <p>VS Code, IntelliJ, the terminal and any other Git-compatible tool keep working; clofix is simply Git's credential helper for the ConnectX remote.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="gw-block">
+          <h3><span>02</span>Security benefits</h3>
+          <div class="table-wrap">
+            <table class="gw-table">
+              <thead><tr><th>Benefit</th><th>How it works</th></tr></thead>
+              <tbody>
+                <tr><td>Private key protection</td><td>The GitHub App private key is sealed inside ConnectX with AES-256-GCM, like Vault secrets. The admin console only ever shows its fingerprint.</td></tr>
+                <tr><td>No token exposure</td><td>GitHub tokens are minted per operation for one repository and stay on the ConnectX side. Developers hold only a short-lived, revocable ConnectX Git session.</td></tr>
+                <tr><td>Centralized access</td><td>Admins allow repositories and set read or write per account from one access grid.</td></tr>
+                <tr><td>Read-only mode</td><td>Chosen users can only clone, fetch and pull; their pushes are refused before GitHub is contacted.</td></tr>
+                <tr><td>Push restriction</td><td>Pushes can be turned off per repository, or held for approval on protected branches or for every push.</td></tr>
+                <tr><td>Session revocation</td><td>Revoking a Git session, disabling the account or removing access stops Git at once, including transfers in progress.</td></tr>
+                <tr><td>Audit trail</td><td>Who did which operation on which repository: user, refs, bytes, duration, IP and computer, in the hash-chained audit log and your SIEM.</td></tr>
+                <tr><td>Rate limiting</td><td>Per-user rate limits and per-user, global and per-relay concurrency limits stop excessive Git requests.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="gw-block">
+          <h3><span>03</span>Infrastructure benefits: a stateless Git proxy</h3>
+          <div class="gw-flow" role="img" aria-label="Developer PC to CloFix ConnectX proxy to GitHub">
+            <div class="gw-node"><b>Developer PC</b><p>Local source code and Git working directory.</p></div>
+            <div class="gw-arrow">Git traffic<br>streamed</div>
+            <div class="gw-node gw-node--cx"><b>CloFix ConnectX proxy</b><p>Authentication · Authorization · Policy · Audit</p><small>No repository storage</small></div>
+            <div class="gw-arrow">one-repo<br>token</div>
+            <div class="gw-node"><b>GitHub</b><p>Original repository and Git hosting.</p></div>
+          </div>
+          <ul class="gw-facts">
+            <li>No Git repository storage on the admin</li>
+            <li>No Git mirror or persistent packfile cache</li>
+            <li>No repository backup requirement on ConnectX</li>
+            <li>Lower storage requirements</li>
+            <li>Bounded-memory streaming with fixed buffers</li>
+            <li>Reuses the existing <code>:8091</code> relay</li>
+          </ul>
+        </div>
+
+        <div class="gw-block">
+          <h3><span>04</span>Business and enterprise benefits</h3>
+          <div class="table-wrap">
+            <table class="gw-table">
+              <thead><tr><th>Enterprise problem</th><th>ConnectX solution</th></tr></thead>
+              <tbody>
+                <tr><td>Employee leaves the company</td><td>Disable the account: every Git session ends and live transfers stop, centrally.</td></tr>
+                <tr><td>Developer laptop compromised</td><td>Sign out that computer's Git session and revoke its setup key; its Git access ends.</td></tr>
+                <tr><td>Contractor needs temporary access</td><td>Time-limited grants: 30 minutes, 1 hour, 8 hours, 1 day, 7 days or a custom end time.</td></tr>
+                <tr><td>Sensitive repository</td><td>Repository-level allowlist with per-account read or write.</td></tr>
+                <tr><td>Unauthorized code push</td><td>Push restriction, read-only accounts and approval before protected-branch pushes.</td></tr>
+                <tr><td>Compliance audit</td><td>Metadata of every Git operation, exportable as PDF, Excel or CSV and forwarded to SIEM.</td></tr>
+                <tr><td>Multiple development teams</td><td>Centralized Git access policies per repository and per account.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="gw-block">
+          <h3><span>05</span>Gateway controls</h3>
+          <div class="controls">
+            <div class="control"><span class="control-n">G1</span><div><h3>Git push approval</h3><p>Pushes to production repositories wait for a security reviewer's approval before they reach GitHub.</p></div></div>
+            <div class="control"><span class="control-n">G2</span><div><h3>Protected branch policy</h3><p><code>main</code>, <code>production</code>, <code>release/*</code> or tags get stricter rules; branch and tag deletes can be blocked.</p></div></div>
+            <div class="control"><span class="control-n">G3</span><div><h3>Temporary repository access</h3><p>30 minutes, 1 hour or a custom expiry; access ends by itself.</p></div></div>
+            <div class="control"><span class="control-n">G4</span><div><h3>Git activity risk detection</h3><p>Unusual volume, many repositories in a short time and repeated denied access raise alerts, with optional automatic session revoke.</p></div></div>
+            <div class="control"><span class="control-n">G5</span><div><h3>Emergency Git lockdown</h3><p>One click stops every push, or all Git access; optionally signs out every Git session. Only an admin can lift it.</p></div></div>
+          </div>
+        </div>
+
+        <div class="gw-block">
+          <h3><span>06</span>Why ConnectX Secure Git Gateway</h3>
+          <ol class="gw-diff">
+            <li><b>No code storage.</b> The ConnectX admin never stores source code.</li>
+            <li><b>No GitHub token on the client.</b> GitHub credentials stay on the ConnectX side.</li>
+            <li><b>Zero Trust Git access.</b> Every Git request is authorized.</li>
+            <li><b>Centralized Git governance.</b> Control users, repositories and push permissions.</li>
+            <li><b>Secure remote Git.</b> Git operations run through ConnectX infrastructure.</li>
+            <li><b>Stateless architecture.</b> No repository mirror and no persistent Git payload storage.</li>
+            <li><b>Instant revocation.</b> End access centrally, including transfers in progress.</li>
+          </ol>
+        </div>
+
+        <p class="gw-note"><strong>What a Git proxy does not do:</strong> it cannot fully prevent source-code exfiltration. A developer who may clone a repository has the code on their PC. ConnectX governs the GitHub credentials, who gets remote access to which repository, and every Git operation, and records it all. Keep GitHub branch protection on as well: ConnectX checks branch names, not force pushes, and Git LFS and SSH remotes are not proxied.</p>
       </div>
     </section>
 
@@ -1101,6 +1246,20 @@ logout
             </ul>
           </article>
           <article class="feat">
+            <h3>Secure Git Gateway (GitHub)</h3>
+            <ul>
+              <li><code>clofix git login</code> approved in the admin by the setup key's owner; plain <code>git clone</code>, <code>pull</code>, <code>push</code> afterwards</li>
+              <li>No GitHub token, PAT or SSH key on developer computers</li>
+              <li>GitHub App installation tokens minted per operation, one repository, read or write</li>
+              <li>Repository allowlist and per-account read / write grid, permanent or time-limited</li>
+              <li><strong>Emergency lockdown:</strong> stop all pushes or all Git access in one click</li>
+              <li>Protected branches and tags wait for approval; branch and tag deletes blocked</li>
+              <li>Rate, concurrency, idle, duration and size limits; streaming relay, nothing on disk</li>
+              <li>Audit of every clone, fetch and push with refs and bytes; alerts for many repos, volume and repeated denials</li>
+              <li>Live transfers with Stop, revocable sessions, GitHub Enterprise Server support</li>
+            </ul>
+          </article>
+          <article class="feat">
             <h3>Audit, recording and monitoring</h3>
             <ul>
               <li>SHA-256 hash-chained audit log with secret redaction</li>
@@ -1135,7 +1294,7 @@ logout
           <article class="feat">
             <h3>clofix client</h3>
             <ul>
-              <li><code>clofix CF-…</code>, <code>files</code>, <code>setup</code>, <code>remove</code>, <code>config</code>, <code>device</code>, <code>version</code></li>
+              <li><code>clofix CF-…</code>, <code>files</code>, <code>git</code>, <code>setup</code>, <code>remove</code>, <code>config</code>, <code>device</code>, <code>version</code></li>
               <li>Windows 10/11 and Server 2016+ (amd64, arm64, 386)</li>
               <li>macOS 11+ (Intel and Apple silicon)</li>
               <li>Any Linux distribution (amd64, arm64, arm, 386)</li>
@@ -1189,12 +1348,12 @@ logout
           <nav class="docs-toc" aria-label="Documentation contents">
             <p>On this page</p>
             <ol>
-              <li><a href="#doc-architecture">Architecture</a></li>
               <li><a href="#doc-deploy">Deploy the admin</a></li>
               <li><a href="#doc-server">Add a server</a></li>
               <li><a href="#doc-client">Install the client</a></li>
               <li><a href="#doc-connect">Connect</a></li>
               <li><a href="#doc-files">Transfer files</a></li>
+              <li><a href="#doc-git">Secure Git Gateway</a></li>
               <li><a href="#doc-operate">Operate sessions</a></li>
               <li><a href="#doc-policy">Zero Trust policy</a></li>
               <li><a href="#doc-production">Production checklist</a></li>
@@ -1204,27 +1363,9 @@ logout
           </nav>
 
           <div class="doc">
-            <article id="doc-architecture">
-              <h3>1. Architecture</h3>
-              <p>ConnectX has three server components that ship as one Docker image, plus a client for users and an agent for each managed server.</p>
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>Component</th><th>Default port</th><th>What it does</th></tr></thead>
-                  <tbody>
-                    <tr><td>Admin (<code>connectx-admin</code>)</td><td>8080</td><td>Operator web UI and API, pairing, OTP, policy, audit, agent enrollment, downloads.</td></tr>
-                    <tr><td>Relay (<code>connectx-relay</code>)</td><td>8091</td><td>One port for the control API and the SSH data plane. Records sessions and enforces live policy.</td></tr>
-                    <tr><td>Discovery (<code>connectx-discovery</code>)</td><td>8092</td><td>Returns Ed25519-signed admin and relay addresses for a pairing key.</td></tr>
-                    <tr><td>PostgreSQL 16</td><td>internal</td><td>Servers, operators, policy, sessions and the audit chain.</td></tr>
-                    <tr><td><code>connectx-agent</code></td><td>none</td><td>Runs on each Linux server as root, dials out only, checks logins and starts shells as the real user.</td></tr>
-                    <tr><td><code>clofix</code></td><td>none</td><td>User client for Windows, macOS and Linux: shells, the file window and the terminal file explorer.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p>Several relays can run active-active from a separately signed relay list. The admin health-checks them every 10 seconds, and the client fails over to the next one.</p>
-            </article>
 
             <article id="doc-deploy">
-              <h3>2. Deploy the admin</h3>
+              <h3>1. Deploy the admin</h3>
               <p>You need a Linux host with Docker and Docker Compose. The addresses you set in <code>.env</code> are the ones handed to agents and clients, so they must be reachable from your servers and users. <code>127.0.0.1</code> only works on the admin host itself.</p>
               <div class="code"><pre><code>cd admin
 cp .env.example .env
@@ -1241,7 +1382,7 @@ CONNECTX_RELAY_SSH_AGENT=relay.connectx.example.com:8091</code></pre></div>
             </article>
 
             <article id="doc-server">
-              <h3>3. Add a server and install the agent</h3>
+              <h3>2. Add a server and install the agent</h3>
               <ol>
                 <li>In the admin, open <strong>Servers → Add server</strong>. Enter only a name and description; ConnectX never asks for an IP, SSH user or password.</li>
                 <li>Copy the one-time install command (the <code>cxe_…</code> enroll token is valid for 24 hours) and run it on the server as root:</li>
@@ -1277,7 +1418,7 @@ sudo passwd alice</code></pre></div>
             </article>
 
             <article id="doc-client">
-              <h3>4. Install the clofix client</h3>
+              <h3>3. Install the clofix client</h3>
               <p>Users download <code>clofix</code> from the admin's <strong>Client setup</strong> page, which detects their computer and shows the exact commands. Every build is one static file.</p>
               <div class="tabs" role="tablist" aria-label="Client platform">
                 <button type="button" class="tab" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true">macOS / Linux</button>
@@ -1315,7 +1456,7 @@ clofix version</code></pre></div>
             </article>
 
             <article id="doc-connect">
-              <h3>5. Connect</h3>
+              <h3>4. Connect</h3>
               <ol>
                 <li>Get a pairing key from the ConnectX user whose setup command this computer ran. It works once and expires after 5 minutes.</li>
                 <li>Run it, then type the 8-digit OTP the operator gives you.</li>
@@ -1354,10 +1495,23 @@ deploy@web-01:~$</code></pre></div>
             </article>
 
             <article id="doc-files">
-              <h3>6. Transfer files</h3>
+              <h3>5. Transfer files</h3>
               <p><code>clofix files CF-…</code> opens a two-pane file window (this computer and the server) with drag and drop, a transfer queue, overwrite rules, bookmarks, directory compare, a text editor and a permissions dialog. On SSH or headless machines, <code>--tui</code> opens a terminal file explorer instead.</p>
               <p>Operators get the same features in the browser under <strong>Server → ConnectX → Files</strong>, plus server-to-server copy. Upload, download, size limits and restricted paths are enforced inside the agent and again by the admin.</p>
               <p>Only an operator with the <strong>File explorer</strong> permission on the server (admins and security always) can approve a <code>clofix files</code> login. Every file session is recorded as a timeline of operations and can be downloaded as MP4.</p>
+            </article>
+
+            <article id="doc-git">
+              <h3>6. Secure Git Gateway (GitHub)</h3>
+              <p>Developers clone and push GitHub repositories through the relay. ConnectX holds a GitHub App and mints a short-lived token for one repository per operation, so no GitHub token, personal access token or SSH key ever reaches a laptop.</p>
+              <ol>
+                <li><strong>Admin:</strong> create a GitHub App (Contents read and write, Metadata read), install it on your repositories, then enter the App ID, installation id and private key on the <strong>GitHub</strong> page. Allow repositories and give each account <strong>read</strong> or <strong>write</strong>.</li>
+                <li><strong>Developer:</strong> run the command shown under <strong>Client setup → Your Git access</strong> and approve the printed link while signed in as yourself:</li>
+              </ol>
+              <div class="code"><pre><code>clofix git login K7Q2
+clofix git clone acme/app
+cd app &amp;&amp; git pull &amp;&amp; git push</code></pre></div>
+              <p>Pushes to protected branches such as <code>main</code> wait for a security reviewer; deletes can be blocked; read-only accounts cannot push. Access can be given for a limited time (30 minutes, 1 hour, … or until a set date), and <strong>Emergency lockdown</strong> on the GitHub page stops every push, or all Git access, in one click. Every clone, fetch and push is audited with the user, repository, refs and bytes, and live transfers can be stopped from the GitHub page. Serve the relay over HTTPS in production.</p>
             </article>
 
             <article id="doc-operate">
@@ -1409,6 +1563,7 @@ deploy@web-01:~$</code></pre></div>
                 <li>Run encrypted backups (<code>scripts/backup.sh</code>) and a regular restore drill (<code>scripts/dr-drill.sh</code>). Losing the discovery key means every client must run <code>clofix setup</code> again; to change it on purpose, use a planned rotation under <strong>Client setup → Trust key</strong>.</li>
                 <li>For tamper-proof evidence, enable the immutable S3 audit export and keep the manifest public key outside ConnectX.</li>
                 <li>Forward audit events to your SIEM over syslog (UDP, TCP, TLS) or a signed webhook.</li>
+                <li>Using ConnectX Git: serve the relay's <code>/git</code> over HTTPS (<code>CONNECTX_GIT_PROXY_URL</code>) and keep GitHub branch protection on.</li>
               </ul>
             </article>
 
@@ -1425,6 +1580,7 @@ deploy@web-01:~$</code></pre></div>
                     <tr><td>Locked out after wrong keys</td><td>The client IP is locked for 15 minutes, then longer. Operators can allow the IP under <strong>Lockouts</strong>.</td></tr>
                     <tr><td>Device waiting for approval</td><td>Send the operator the output of <code>clofix device</code>; they approve it under <strong>Devices</strong>.</td></tr>
                     <tr><td>Login refused</td><td>Use a local account with a password; check it is not locked, expired or set to <code>nologin</code>, and that policy allows that user.</td></tr>
+                    <tr><td><code>git</code> says authentication failed</td><td>The Git sign-in expired, was revoked or the setup key changed. Run <code>clofix git login</code> again and approve it as the user whose setup command the computer ran.</td></tr>
                     <tr><td>"No login key yet" in key mode</td><td>The agent has not sent its key. Update the agent with a new install command and check it is online; the key status next to <strong>Server Login</strong> turns <strong>Ready</strong> within a minute.</td></tr>
                   </tbody>
                 </table>
@@ -1438,6 +1594,7 @@ deploy@web-01:~$</code></pre></div>
                 <li>Terminal size is fixed at 120×40; window resizes are not forwarded yet.</li>
                 <li>Command deny and approval rules are a best-effort line filter, not a sandbox.</li>
                 <li>A live session cannot move to another relay; if its relay goes down, the user reconnects.</li>
+                <li>ConnectX Git supports GitHub and GitHub Enterprise Server over HTTPS; Git LFS, SSH remotes and force-push detection are not included.</li>
               </ul>
             </article>
           </div>
@@ -1467,6 +1624,10 @@ deploy@web-01:~$</code></pre></div>
           <details>
             <summary>Is the key in <code>clofix setup</code> a secret?</summary>
             <p>No. It is the deployment's public Ed25519 key, so it is safe to share; it only lets clofix check that addresses really come from your deployment. The private key never leaves the discovery service. Admins can rotate it from <strong>Client setup → Trust key</strong>: a planned rotation announces the new key in advance and updated clients switch by themselves, while an emergency replace stops the old key at once and users run the new setup command.</p>
+          </details>
+          <details>
+            <summary>Can developers use GitHub without a personal token?</summary>
+            <p>Yes. With ConnectX Git they run <code>clofix git login</code> once, approve it in the admin, and then use normal <code>git clone</code>, <code>pull</code> and <code>push</code> through the relay. ConnectX mints a GitHub App token for one repository per operation and keeps it off the laptop; admins choose who can read or write each repository, and protected branches can require approval.</p>
           </details>
           <details>
             <summary>What is the <code>CXU-…</code> part of the setup command?</summary>
