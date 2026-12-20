@@ -20,12 +20,12 @@
   <!-- SEO Keywords -->
   <meta name="keywords" content="CloFix Careers, CloFix Jobs, DevOps Jobs Bangladesh, WAF Engineer, Cloud Engineer, IT Careers Dhaka, Digital Marketing Jobs Dhaka, CloFix Hiring, CloFix Culture" />
 
-  <meta name="description" content="Join the CloFix team! We are hiring for DevOps, WAF, Cloud Automation, and Digital Marketing roles. Learn about our unique culture and benefits." />
+  <meta name="description" content="Join the CloFix team! Jr. SecOps Engineer is open now. Also hiring interest for WAF, Cloud Automation, and Digital Marketing roles." />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Careers at CloFix | Join Our Team">
-  <meta property="og:description" content="Join the CloFix team! We are hiring for DevOps, WAF, Cloud Automation, and Digital Marketing roles. Learn about our unique culture and benefits.">
+  <meta property="og:description" content="Join the CloFix team! Jr. SecOps Engineer is open now. Also hiring interest for WAF, Cloud Automation, and Digital Marketing roles.">
   <meta property="og:url" content="https://clofix.com/careers">
   <meta property="og:image" content="https://clofix.com/img/share.jpg">
   <meta property="og:image:alt" content="CloFix Careers - Join Our Team">
@@ -33,7 +33,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Careers at CloFix | Join Our Team" />
-  <meta name="twitter:description" content="Join the CloFix team! We are hiring for DevOps, WAF, Cloud Automation, and Digital Marketing roles. Learn about our unique culture and benefits." />
+  <meta name="twitter:description" content="Join the CloFix team! Jr. SecOps Engineer is open now. Also hiring interest for WAF, Cloud Automation, and Digital Marketing roles." />
   <meta name="twitter:image" content="https://clofix.com/img/share.jpg" />
   <meta name="twitter:site" content="@clofix19" />
 
@@ -98,8 +98,7 @@
     .careers-hero {
       position: relative;
       background: linear-gradient(160deg, #030d1f 0%, #071530 45%, #0c2a5e 100%);
-      padding: 100px 0 80px;
-      text-align: center;
+      padding: 72px 0 64px;
       overflow: hidden;
     }
     .careers-hero::before {
@@ -107,30 +106,38 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59, 130, 246, .22) 0%, transparent 65%),
-        radial-gradient(ellipse 40% 40% at 15% 80%, rgba(34, 197, 94, .1) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 40% at 85% 85%, rgba(99, 102, 241, .1) 0%, transparent 60%);
+        radial-gradient(ellipse 80% 60% at 20% -10%, rgba(59, 130, 246, .22) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 85% 85%, rgba(99, 102, 241, .12) 0%, transparent 60%);
       pointer-events: none;
     }
-    .careers-hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
-      pointer-events: none;
-    }
-    .careers-hero__inner {
+    .careers-hero__grid {
       position: relative;
       z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .careers-hero__inner { text-align: left; }
+    .careers-hero__media {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, .2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+      background: #020617;
+      aspect-ratio: 16 / 10;
+    }
+    .careers-hero__media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
 
     .careers-hero h1 {
       font-family: 'Hind', sans-serif;
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-size: clamp(2.2rem, 4.5vw, 3.3rem);
       font-weight: 600;
       color: #fff;
       line-height: 1.1;
@@ -146,24 +153,34 @@
 
     .careers-hero__sub {
       font-family: 'Open Sans', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: #bfdbfe;
-      max-width: 600px;
-      margin: 0 auto 32px;
+      max-width: 540px;
+      margin: 0 0 8px;
       line-height: 1.7;
       animation: fadeUp .65s .08s ease both;
     }
 
     .careers-hero__stats {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 28px;
       flex-wrap: wrap;
-      margin-top: 40px;
-      padding-top: 32px;
+      margin-top: 28px;
+      padding-top: 24px;
       border-top: 1px solid rgba(255, 255, 255, .07);
       animation: fadeUp .8s .16s ease both;
+    }
+    @media (max-width: 860px) {
+      .careers-hero__grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .careers-hero__inner { text-align: center; }
+      .careers-hero__sub { margin-left: auto; margin-right: auto; }
+      .careers-hero__stats { justify-content: center; }
+      .careers-hero__media { order: -1; aspect-ratio: 16 / 9; }
     }
     .careers-stat__value {
       font-family: 'Hind', sans-serif;
@@ -274,6 +291,17 @@
       background: var(--p-amber-lt);
       color: var(--p-amber);
       border: 1px solid rgba(245, 158, 11, .2);
+      font-weight: 600;
+      padding: 2px 12px;
+      border-radius: 100px;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .job-card__meta .badge-open {
+      background: rgba(34, 197, 94, .12);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, .3);
       font-weight: 600;
       padding: 2px 12px;
       border-radius: 100px;
@@ -801,7 +829,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Careers at CloFix",
-  "description": "Join the CloFix team! We are hiring for DevOps, WAF, Cloud Automation, and Digital Marketing roles. Learn about our unique culture and benefits.",
+  "description": "Join the CloFix team! Jr. SecOps Engineer is open now. Also hiring interest for WAF, Cloud Automation, and Digital Marketing roles.",
   "url": "https://clofix.com/careers",
   "isPartOf": {
     "@type": "WebSite",
@@ -861,6 +889,7 @@
                       <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
                       <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
                       <a role="menuitem" href="/clofix-connectx" class="c-dropdown__mega-link">CloFix ConnectX</a>
+                      <a role="menuitem" href="/clofix-secure-connect" class="c-dropdown__mega-link">CloFix Secure Connect</a>
                       <a role="menuitem" href="/clofix-agent" class="c-dropdown__mega-link">Nano Agent</a>
                       <a role="menuitem" href="/clofix-api" class="c-dropdown__mega-link">Core API</a>
                       <a role="menuitem" href="/features/clofix-load-balancer/" class="c-dropdown__mega-link">Load Balancer</a>
@@ -1192,6 +1221,18 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
   <!-- ══════════ HEADER ══════════ -->
     
 
@@ -1200,18 +1241,30 @@
 
     <!-- ══════════ CAREERS HERO ══════════ -->
     <section class="careers-hero" aria-label="Careers at CloFix">
-      <div class="pt-wrap careers-hero__inner">
-        <h1>
-          Build Your Career<br>
-          with <span class="careers-hero__grad">CloFix</span>
-        </h1>
-        <p class="careers-hero__sub">
-          We foster innovation and empower individuals. Technology and human development are intertwined in our belief system. Our culture revolves around investing in your success and supporting your career goals.
-        </p>
-        <div class="careers-hero__stats">
-          <div><div class="careers-stat__value">5+</div><div class="careers-stat__label">Upcoming Positions</div></div>
-          <div><div class="careers-stat__value">100%</div><div class="careers-stat__label">On-site (Dhaka)</div></div>
-          <div><div class="careers-stat__value">🌟</div><div class="careers-stat__label">Growth & Learning</div></div>
+      <div class="pt-wrap careers-hero__grid">
+        <div class="careers-hero__inner">
+          <h1>
+            Build Your Career<br>
+            with <span class="careers-hero__grad">CloFix</span>
+          </h1>
+          <p class="careers-hero__sub">
+            We foster innovation and empower individuals. Technology and human development are intertwined in our belief system. Our culture revolves around investing in your success and supporting your career goals.
+          </p>
+          <div class="careers-hero__stats">
+            <div><div class="careers-stat__value">1</div><div class="careers-stat__label">Open Now</div></div>
+            <div><div class="careers-stat__value">4</div><div class="careers-stat__label">Upcoming Roles</div></div>
+            <div><div class="careers-stat__value">100%</div><div class="careers-stat__label">On-site · Dhaka</div></div>
+          </div>
+        </div>
+        <div class="careers-hero__media">
+          <img
+            src="img/careers-hero.jpg"
+            alt="CloFix careers — security operations workspace"
+            width="1280"
+            height="720"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </div>
     </section>
@@ -1222,10 +1275,10 @@
         <div style="text-align: center;">
           <div class="section-tag">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            Upcoming Openings
+            Open &amp; Upcoming Roles
           </div>
           <h2 class="section-title">Join Our Team</h2>
-          <p class="section-desc">We're growing! These positions will be opening soon. Submit your interest now and we'll reach out when the role becomes available.</p>
+          <p class="section-desc">We're hiring. Apply to open roles now, or submit your interest for upcoming positions.</p>
         </div>
 
         <!-- Job Cards -->
@@ -1233,15 +1286,16 @@
 
           <div class="job-card reveal">
             <div class="job-card__info">
-              <div class="job-card__title">DevOps Engineer</div>
+              <div class="job-card__title">Jr. SecOps Engineer</div>
               <div class="job-card__meta">
                 <span>⏳ Full-time (On-site)</span>
                 <span>📍 Dhaka, Bangladesh</span>
-                <span class="badge-upcoming">🔄 Upcoming</span>
-                <span class="badge">Entry-Level</span>
+                <span class="badge-open">● Open</span>
+                <span class="badge">Junior</span>
+                <span>Apply by 28 Dec 2026</span>
               </div>
             </div>
-            <button class="job-card__apply-btn job-card__apply-btn--upcoming" data-job="DevOps Engineer">Notify Me</button>
+            <a class="job-card__apply-btn" href="/jr-secops-engineer">Apply Now</a>
           </div>
 
           <div class="job-card reveal">
@@ -1574,10 +1628,6 @@
 
   <!-- ══════════ SCRIPTS ══════════ -->
   <script>
-}, { threshold: 0.12 });
-      items.forEach(el => io.observe(el));
-    })();
-
     // --- INFO MODAL (Benefits & Culture) ---
     const infoModal = document.getElementById('infoModal');
     const infoModalClose = document.getElementById('infoModalClose');
@@ -1818,6 +1868,20 @@
       document.body.style.overflow = 'hidden';
     }
 
+    // Open job "Apply Now" buttons
+    document.querySelectorAll('.job-card__apply-btn--open').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const job = btn.getAttribute('data-job');
+        openApplyModal(
+          `🚀 Apply: ${job}`,
+          'This position is open. Send your CV and a short introduction to apply.',
+          'Mention the job title in the subject line.',
+          'career@clofix.com',
+          `Application - ${job} - [Your Name]`
+        );
+      });
+    });
+
     // Upcoming job "Notify Me" buttons
     const notifyBtns = document.querySelectorAll('.job-card__apply-btn--upcoming');
 
@@ -1955,6 +2019,18 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- CloFix shared footer. Edit this file, then run: python3 _partials/sync_chrome.py -->
 <footer class="footer notranslate" role="contentinfo" translate="no">
   <div class="container c-footer">
@@ -1997,6 +2073,7 @@
         <li><a href="/clofix-cloud">CloFix Cloud</a></li>
         <li><a href="/clofix-one">CloFix One</a></li>
         <li><a href="/clofix-connectx">CloFix ConnectX</a></li>
+        <li><a href="/clofix-secure-connect">CloFix Secure Connect</a></li>
       </ul>
     </div>
 

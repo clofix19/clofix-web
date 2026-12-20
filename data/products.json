@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "id": "waf",
+      "name": "CloFix WAF",
+      "tagline": "Global AI-powered Web Application Firewall: OWASP Top 10, bots, DDoS and zero-day defense.",
+      "url": "/waf",
+      "badge": "Flagship",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "shield",
+      "name": "CloFix Shield",
+      "tagline": "Protect phones and browsers with signed threat intel against phishing, malware and scams.",
+      "url": "/clofix-shield",
+      "badge": "",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "cloud",
+      "name": "CloFix Cloud",
+      "tagline": "Multi-tenant cloud for FileVPS, CKS, storage and networking, managed from one console.",
+      "url": "/clofix-cloud",
+      "badge": "",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "one",
+      "name": "CloFix One",
+      "tagline": "Manage DevOps by chat: diagnose, approve, execute and verify.",
+      "url": "/clofix-one",
+      "badge": "",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "connectx",
+      "name": "CloFix ConnectX",
+      "tagline": "Zero Trust shell and file access to Linux servers with no inbound ports.",
+      "url": "/clofix-connectx",
+      "badge": "",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "secure-connect",
+      "name": "CloFix Secure Connect",
+      "tagline": "Secure chat, files and meetings for up to 500 people, with admin-approved devices.",
+      "url": "/clofix-secure-connect",
+      "badge": "New",
+      "visible": true,
+      "order": 6
+    }
+  ]
+}

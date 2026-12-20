@@ -19,6 +19,7 @@
     { id: "cloud", name: "CloFix Cloud", source: ".cf-spotlight--cloud" },
     { id: "one", name: "CloFix One", source: ".cf-spotlight--one" },
     { id: "connectx", name: "CloFix ConnectX", source: ".cf-spotlight--connectx" },
+    { id: "secure", name: "CloFix Secure Connect", source: "#heroSecureContent" },
     { id: "sre", name: "CloFix SRE AI", source: "#heroSreContent" }
   ];
   var active = 0;

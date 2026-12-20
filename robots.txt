@@ -8,3 +8,6 @@ Disallow: /header
 Disallow: /footer
 Disallow: /header.html
 Disallow: /footer.html
+
+# Site admin (static tool, not a landing page)
+Disallow: /admin/

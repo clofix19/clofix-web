@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>CloFix CTF Program</title>
+
+  <meta name="description" content="CloFix CTF Program for attackers. Target demo.clofix.com Protected By CloFix WAF Pro Plan. Challenge window 1–7 Jan 2027, 12:00 Bangladesh time. Bounty 50,000 BDT. Report due 8 Jan within 24 hours." />
+
+  <meta name="keywords" content="CloFix CTF Program, bug bounty Bangladesh, CTF, WAF challenge, demo.clofix.com, bWAPP, CloFix Pro Plan" />
+
+  <meta name="author" content="CloFix InfoTech" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="theme-color" content="#020617" />
+
+  <link rel="canonical" href="https://clofix.com/event-cyber-threat" />
+  <link rel="alternate" hreflang="en" href="https://clofix.com/event-cyber-threat" />
+  <link rel="alternate" hreflang="x-default" href="https://clofix.com/event-cyber-threat" />
+
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CloFix CTF Program | 1–7 Jan 2027" />
+  <meta property="og:description" content="Attack https://demo.clofix.com Protected By CloFix WAF Pro Plan. Window: 1 Jan 12:00 – 7 Jan 12:00 Bangladesh time. Bounty 50,000 BDT. Report on 8 Jan." />
+  <meta property="og:url" content="https://clofix.com/event-cyber-threat" />
+  <meta property="og:site_name" content="CloFix" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta property="og:image" content="https://clofix.com/img/event-cyber-threat-visual.jpg?v=8" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@clofix19" />
+  <meta name="twitter:title" content="CloFix CTF Program" />
+  <meta name="twitter:description" content="Attack demo.clofix.com (Protected By CloFix WAF Pro Plan). 1–7 Jan 2027 BD time. Bounty 50,000 BDT." />
+  <meta name="twitter:image" content="https://clofix.com/img/event-cyber-threat-visual.jpg?v=8" />
+
+  <link rel="icon" href="/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@500;600;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="style.css?v=20261114css1" rel="stylesheet" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "CloFix CTF Program",
+    "description": "Authorized CTF against https://demo.clofix.com protected by CloFix WAF Pro Plan. Challenge window 1 Jan 2027 12:00 to 7 Jan 2027 12:00 Asia/Dhaka. Bounty 50,000 BDT. Report submission on 8 Jan 2027 within 24 hours.",
+    "url": "https://clofix.com/event-cyber-threat",
+    "image": "https://clofix.com/img/event-cyber-threat-visual.jpg?v=8",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+    "startDate": "Upcomming",
+    "endDate": "",
+    "location": {
+      "@type": "VirtualLocation",
+      "url": "https://demo.clofix.com"
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "CloFix InfoTech",
+      "url": "https://clofix.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "name": "Bounty",
+      "price": "50000",
+      "priceCurrency": "BDT",
+      "availability": "https://schema.org/InStock",
+      "url": "https://demo.clofix.com"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #07111f;
+      --surface: #0b1628;
+      --surface-2: #0f1d31;
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --green: #22c55e;
+      --green-light: #34d399;
+      --white: #ffffff;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --container: 1180px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--container), calc(100% - 40px)); margin: 0 auto; }
+
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 40px 0 80px;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(37, 99, 235, 0.22), transparent 32%),
+        radial-gradient(circle at 85% 60%, rgba(34, 197, 94, 0.12), transparent 30%),
+        var(--bg);
+    }
+    .hero-banner {
+      margin: 0 auto 40px;
+      max-width: var(--container);
+      width: min(var(--container), calc(100% - 40px));
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      background: #020617;
+    }
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 70px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 13px;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.08);
+      color: #93c5fd;
+      font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+    }
+    .eyebrow-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+    }
+    .hero h1 {
+      margin-top: 24px; max-width: 760px;
+      font-size: clamp(44px, 6vw, 72px);
+      line-height: 1.03; letter-spacing: -3px;
+      color: #fff;
+    }
+    .hero-description {
+      max-width: 680px; margin-top: 24px;
+      color: var(--muted); font-size: 18px; line-height: 1.8;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 22px; border-radius: 10px;
+      font-size: 14px; font-weight: 700; transition: 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--blue); color: white;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03); color: #e2e8f0;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.06); }
+
+    .reg-deadline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.08));
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .reg-deadline strong {
+      color: #fff;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.35);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .countdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .countdown-item {
+      min-width: 72px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(15, 23, 42, 0.65);
+      text-align: center;
+    }
+    .countdown-num {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #fff;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .countdown-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fbbf24;
+    }
+    .countdown.is-ended .countdown-num { color: #f87171; }
+
+    .meta-item.meta-item--deadline {
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      background: rgba(245, 158, 11, 0.1);
+    }
+    .meta-item--deadline .meta-icon {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+    }
+    .meta-item--deadline small { color: #fbbf24; }
+    .meta-item--deadline strong { color: #fff; }
+
+    .event-card {
+      position: relative; padding: 30px;
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(15, 29, 49, 0.96), rgba(7, 17, 31, 0.96));
+      box-shadow: var(--shadow);
+    }
+    .event-card::before {
+      content: "";
+      position: absolute; top: 0; left: 30px; right: 30px; height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+    }
+    .free-label {
+      display: inline-block; padding: 6px 12px; border-radius: 8px;
+      background: rgba(34, 197, 94, 0.1); color: #4ade80;
+      font-size: 12px; font-weight: 800; text-transform: uppercase;
+    }
+    .event-card h2 { margin-top: 20px; font-size: 25px; line-height: 1.3; }
+    .event-meta { margin-top: 25px; display: grid; gap: 16px; }
+    .meta-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .meta-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-icon {
+      width: 38px; height: 38px; flex: 0 0 38px;
+      display: grid; place-items: center; border-radius: 10px;
+      background: rgba(37, 99, 235, 0.12); color: #60a5fa; font-size: 16px;
+    }
+    .meta-content small {
+      display: block; color: #64748b;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.7px;
+    }
+    .meta-content strong {
+      display: block; margin-top: 2px; color: #e2e8f0; font-size: 14px;
+    }
+
+    .section { padding: 100px 0; }
+    .section-header { max-width: 720px; margin-bottom: 50px; }
+    .section-header.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .section-label {
+      color: #60a5fa; font-size: 12px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .section-title {
+      margin-top: 10px; color: white;
+      font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -1.5px;
+    }
+    .section-description { margin-top: 15px; color: var(--muted); font-size: 16px; }
+
+    .story {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .story-header {
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .story-header .section-label {
+      margin-bottom: 12px;
+    }
+    .story h2 {
+      color: white;
+      font-size: clamp(26px, 3.4vw, 34px);
+      line-height: 1.25;
+      letter-spacing: -0.8px;
+      margin: 0;
+      font-weight: 800;
+    }
+    .story-lead {
+      color: #cbd5e1;
+      font-size: 17px;
+      line-height: 1.75;
+      margin: 0 0 28px;
+    }
+    .story-body {
+      display: grid;
+      gap: 18px;
+    }
+    .story-body p {
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.8;
+      margin: 0;
+    }
+    .story-body p strong {
+      color: #e8eef7;
+      font-weight: 650;
+    }
+    .story-quote {
+      margin: 8px 0;
+      padding: 24px 26px;
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.1), rgba(15, 29, 49, 0.4));
+    }
+    .story-quote p {
+      margin: 0;
+      color: #f1f5f9;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.65;
+      letter-spacing: -0.2px;
+    }
+    .story-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 6px 0 4px;
+    }
+    .story-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .story-closing {
+      margin-top: 8px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .story-tagline {
+      margin: 0 0 14px;
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .story-sign {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .story-sign strong {
+      display: block;
+      color: #e2e8f0;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .topics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .topic-card {
+      min-height: 260px; padding: 28px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--surface);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .topic-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(59, 130, 246, 0.35);
+      background: var(--surface-2);
+    }
+    .topic-number { display: flex; align-items: center; justify-content: space-between; }
+    .topic-index { color: #64748b; font-size: 13px; font-weight: 800; }
+    .topic-icon {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 11px; background: rgba(37, 99, 235, 0.1);
+      color: #60a5fa; font-size: 18px; font-weight: 800;
+    }
+    .topic-card h3 { margin-top: 30px; color: white; font-size: 19px; }
+    .topic-card p { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    .schedule-section { background: var(--bg-soft); }
+    .schedule { max-width: 900px; margin: auto; }
+    .schedule-row {
+      display: grid; grid-template-columns: 220px 1fr;
+      border: 1px solid var(--border); border-bottom: none; background: var(--surface);
+    }
+    .schedule-row:first-child { border-radius: 16px 16px 0 0; }
+    .schedule-row:last-child {
+      border-bottom: 1px solid var(--border); border-radius: 0 0 16px 16px;
+    }
+    .schedule-date {
+      padding: 24px; border-right: 1px solid var(--border);
+      color: #60a5fa; font-weight: 800;
+    }
+    .schedule-content { padding: 24px; }
+    .schedule-content strong { color: white; font-size: 16px; }
+    .schedule-content p { margin-top: 4px; color: var(--muted); font-size: 13px; }
+
+    .rewards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 900px; margin: 0 auto;
+    }
+    .reward-card {
+      padding: 28px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    .reward-card h3 { color: white; font-size: 20px; margin-bottom: 10px; }
+    .reward-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .reward-badge {
+      display: inline-block; margin-bottom: 14px; padding: 6px 12px; border-radius: 8px;
+      font-size: 12px; font-weight: 800; text-transform: uppercase;
+    }
+    .reward-badge.gift {
+      background: rgba(37, 99, 235, 0.12); color: #60a5fa;
+    }
+    .reward-badge.cert {
+      background: rgba(34, 197, 94, 0.12); color: #4ade80;
+    }
+
+    .audience {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .audience-card {
+      padding: 22px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--surface); color: #cbd5e1;
+      font-size: 14px; font-weight: 600; text-align: center;
+    }
+
+    .cta-section { padding: 100px 0; }
+    .cta-box {
+      position: relative; overflow: hidden; padding: 70px 40px;
+      border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 28px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.2), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.12), transparent 35%),
+        #07111f;
+      text-align: center;
+    }
+    .cta-box h2 {
+      color: white; font-size: clamp(30px, 4vw, 46px); letter-spacing: -1.5px;
+    }
+    .cta-box p {
+      max-width: 650px; margin: 15px auto 30px; color: var(--muted);
+    }
+
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 50px; }
+      .event-card { max-width: 650px; }
+      .topics { grid-template-columns: repeat(2, 1fr); }
+      .audience { grid-template-columns: repeat(2, 1fr); }
+      .rewards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(var(--container), calc(100% - 28px)); }
+      .nav-links { display: none; }
+      .hero { padding: 24px 0 56px; }
+      .hero-banner { width: min(var(--container), calc(100% - 28px)); border-radius: 14px; margin-bottom: 28px; }
+      .hero h1 { letter-spacing: -2px; }
+      .hero-description { font-size: 16px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .section { padding: 70px 0; }
+      .topics { grid-template-columns: 1fr; }
+      .topic-card { min-height: auto; }
+      .schedule-row { grid-template-columns: 1fr; }
+      .schedule-date { border-right: none; border-bottom: 1px solid var(--border); }
+      .audience { grid-template-columns: 1fr; }
+      .cta-box { padding: 50px 22px; }
+    }
+
+    .cx-times {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .cx-time {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, .55);
+    }
+    .cx-time small {
+      display: block;
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .cx-time strong {
+      display: block;
+      color: #fff;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .cx-time span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .cx-facts {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .cx-facts .table-wrap, .cx-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .cx-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+    .cx-table th, .cx-table td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .cx-table tr:last-child th, .cx-table tr:last-child td { border-bottom: none; }
+    .cx-table th {
+      width: 34%;
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      background: rgba(2, 6, 23, .35);
+    }
+    .cx-table td { color: #e2e8f0; font-size: 15px; }
+    .cx-table code, .cx-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .92em;
+      color: #fde68a;
+      background: rgba(15, 23, 42, .8);
+      border: 1px solid rgba(148,163,184,.2);
+      border-radius: 6px;
+      padding: .1rem .4rem;
+    }
+    .cx-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    @media (max-width: 800px) {
+      .cx-times { grid-template-columns: 1fr; }
+    }
+
+    .challenge-smart {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 1.05fr);
+      gap: 0;
+      align-items: stretch;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(125, 211, 252, .32);
+      background:
+        radial-gradient(90% 80% at 0% 0%, rgba(14,165,233,.16), transparent 55%),
+        linear-gradient(160deg, #0b1628, #07111f 70%);
+      box-shadow: 0 20px 55px rgba(2,6,23,.5);
+    }
+    .challenge-smart__copy {
+      min-width: 0;
+      padding: 28px 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .challenge-smart__brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .challenge-smart__brand img {
+      width: 148px;
+      height: auto;
+      display: block;
+    }
+    .challenge-smart h1 {
+      font-family: Hind, "Open Sans", sans-serif;
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.12;
+      color: #f8fafc;
+      margin: 10px 0 12px;
+    }
+    .challenge-smart .hero-description {
+      max-width: 48ch;
+      margin: 0 0 16px;
+      color: #94a3b8;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .challenge-smart__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+    }
+    .challenge-smart__chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, .7);
+      border: 1px solid rgba(148, 163, 184, .22);
+    }
+    .challenge-smart__chip--hot {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, .35);
+      background: rgba(34, 197, 94, .12);
+    }
+    .challenge-smart .cx-times {
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+    .challenge-smart__visual {
+      position: relative;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0;
+      border-left: 1px solid rgba(148, 163, 184, .14);
+      background: #020617;
+      min-height: 420px;
+    }
+    .challenge-smart__visual img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      min-height: 0;
+      flex: 1 1 auto;
+      object-fit: contain;
+      object-position: center center;
+      display: block;
+      background: #020617;
+    }
+    .challenge-smart__float {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .challenge-smart__panel {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(2, 6, 23, .72);
+      border: 1px solid rgba(125, 211, 252, .35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .challenge-smart__panel-num {
+      font-family: Hind, "Open Sans", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #f0f9ff;
+      line-height: 1.1;
+    }
+    .challenge-smart__panel-label {
+      margin-top: 2px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+    .challenge-smart__stat {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(2, 6, 23, .72);
+      border: 1px solid rgba(148, 163, 184, .22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .challenge-smart__stat strong {
+      display: block;
+      font-size: .95rem;
+      color: #f8fafc;
+      font-family: Hind, "Open Sans", sans-serif;
+    }
+    .challenge-smart__stat span {
+      display: block;
+      margin-top: 2px;
+      font-size: .68rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    @media (max-width: 900px) {
+      .challenge-smart {
+        grid-template-columns: 1fr;
+      }
+      .challenge-smart__visual {
+        border-left: 0;
+        border-bottom: 1px solid rgba(148, 163, 184, .14);
+        order: -1;
+        min-height: 0;
+      }
+      .challenge-smart__visual img {
+        min-height: 0;
+        max-height: 360px;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+      .challenge-smart__copy { padding: 22px 18px 24px; }
+    }
+
+    .cx-policy {
+      max-width: 900px;
+      margin: 0 auto 36px;
+      padding: 22px 22px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(125, 211, 252, .28);
+      background: linear-gradient(160deg, rgba(15,23,42,.9), rgba(8,15,28,.95));
+    }
+    .cx-policy h3 {
+      margin: 0 0 12px;
+      color: #f8fafc;
+      font-size: 1.25rem;
+      font-family: Hind, "Open Sans", sans-serif;
+    }
+    .cx-policy p {
+      margin: 0 0 14px;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .cx-policy ol, .cx-policy ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: #e2e8f0;
+    }
+    .cx-policy li {
+      margin-bottom: 8px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .cx-policy li strong { color: #f8fafc; }
+    .cx-policy__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .cx-policy__tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #a5f3fc;
+      background: rgba(34, 211, 238, .12);
+      border: 1px solid rgba(34, 211, 238, .35);
+    }
+    .challenge-smart__chip--luck {
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, .4);
+      background: rgba(251, 191, 36, .12);
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WP02RFXGSE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WP02RFXGSE', { send_page_view: true, anonymize_ip: true });
+    gtag('event', 'page_view', { page_title: document.title, page_location: window.location.href });
+  </script>
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="cddKpvYTTvLyoVSQiDI8hA" async></script>
+</head>
+<body>
+<!-- CloFix shared header. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<header class="header notranslate" role="banner" itemscope itemtype="https://schema.org/WPHeader" translate="no">
+  <div class="container">
+    <div class="header__wrapper">
+      <a href="/" class="c-logo" itemscope itemtype="https://schema.org/Organization" aria-label="CloFix Home">
+        <img src="img/logo.png"
+             alt="CloFix"
+             class="c-logo__img"
+             itemprop="logo"
+             width="150"
+             height="45"
+             decoding="async">
+        <span class="c-logo__tagline" itemprop="description" data-i18n="nav.tagline">Global WAF</span>
+      </a>
+
+      <nav class="c-nav" role="navigation" aria-label="Main Navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+        <button class="c-nav__toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navContent">
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+        </button>
+
+        <div class="c-nav__content" id="navContent">
+          <ul class="c-list c-list--flex">
+            <li class="c-list__item">
+              <a href="/" class="c-link c-link--list" itemprop="url" data-i18n="nav.home"><span itemprop="name">Home</span></a>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="productDropdown">
+                <span data-i18n="nav.product">Product</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="productDropdown" role="menu" aria-label="Product Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix WAF</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link" data-i18n="nav.overview">Overview</a>
+                      <a role="menuitem" href="/features" class="c-dropdown__mega-link" data-i18n="nav.features">Features</a>
+                      <a role="menuitem" href="/pricing" class="c-dropdown__mega-link" data-i18n="nav.pricing">Pricing</a>
+                      <a role="menuitem" href="/free-trial" class="c-dropdown__mega-link" data-i18n="nav.free_trial">Free Trial</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.platform">Platform</h4>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-connectx" class="c-dropdown__mega-link">CloFix ConnectX</a>
+                      <a role="menuitem" href="/clofix-secure-connect" class="c-dropdown__mega-link">CloFix Secure Connect</a>
+                      <a role="menuitem" href="/clofix-agent" class="c-dropdown__mega-link">Nano Agent</a>
+                      <a role="menuitem" href="/clofix-api" class="c-dropdown__mega-link">Core API</a>
+                      <a role="menuitem" href="/features/clofix-load-balancer/" class="c-dropdown__mega-link">Load Balancer</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="servicesDropdown">
+                <span data-i18n="nav.services">Services</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="servicesDropdown" role="menu" aria-label="Services Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.core_services">Core Services</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link">CloFix WAF</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/services" class="c-dropdown__mega-link" data-i18n="nav.all_services">All Services</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.engineering">Engineering</h4>
+                      <a role="menuitem" href="/software-development" class="c-dropdown__mega-link" data-i18n="nav.software_dev">Software Development</a>
+                      <a role="menuitem" href="/devsecops" class="c-dropdown__mega-link">DevSecOps</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.managed">Managed Services</h4>
+                      <a role="menuitem" href="/devops-support" class="c-dropdown__mega-link" data-i18n="nav.devops_manage">DevOps Manage Service</a>
+                      <a role="menuitem" href="/cloud-management" class="c-dropdown__mega-link" data-i18n="nav.cloud_manage">Cloud Infra Manage Service</a>
+                      <a role="menuitem" href="/infrastructure-management" class="c-dropdown__mega-link" data-i18n="nav.infrastructure">Infrastructure</a>
+                      <a role="menuitem" href="/free-consultancy" class="c-dropdown__mega-link">Free Consultancy</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="resourcesDropdown">
+                <span data-i18n="nav.resources">Resources</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="resourcesDropdown" role="menu" aria-label="Resources Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.learn">Learn</h4>
+                      <a role="menuitem" href="/event" class="c-dropdown__mega-link" data-i18n="nav.free_event">Free Event</a>
+                      <a role="menuitem" href="/documentation" class="c-dropdown__mega-link" data-i18n="nav.docs_hub">Documentation Hub</a>
+                      <a role="menuitem" href="/blogs" class="c-dropdown__mega-link" data-i18n="nav.blogs">Blogs</a>
+                      <a role="menuitem" href="/blog/our-insights" class="c-dropdown__mega-link" data-i18n="nav.insights">Our Insights</a>
+                      <a role="menuitem" href="/faq" class="c-dropdown__mega-link" data-i18n="nav.faq">FAQ</a>
+                      <a role="menuitem" href="/support" class="c-dropdown__mega-link" data-i18n="nav.support">Support</a>
+                      <a role="menuitem" href="/case-study" class="c-dropdown__mega-link" data-i18n="nav.case_study">Case Study</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.documentation">Documentation</h4>
+                      <a role="menuitem" href="/clofix-waf-requst-workflow" class="c-dropdown__mega-link">WAF Workflow</a>
+                      <a role="menuitem" href="/clofix-cloud-features" class="c-dropdown__mega-link">CloFix Cloud Features</a>
+                      <a role="menuitem" href="/clofix-lua-script" class="c-dropdown__mega-link">LUA Script</a>
+                      <a role="menuitem" href="/clofix-js-script" class="c-dropdown__mega-link">JS Script</a>
+                      <a role="menuitem" href="/clofix-crs" class="c-dropdown__mega-link">CRS Script</a>
+                      <a role="menuitem" href="/clofix-wasm" class="c-dropdown__mega-link">WASM</a>
+                      <a role="menuitem" href="/clofix-cadre-script" class="c-dropdown__mega-link">CADRE Script</a>
+                      <a role="menuitem" href="/clofix-ai-protection-engine" class="c-dropdown__mega-link">AI Protection Engine</a>
+                      <a role="menuitem" href="/clofix-api-security-engine" class="c-dropdown__mega-link">API Security Engine</a>
+                      <a role="menuitem" href="/clofix-bot-management-engine" class="c-dropdown__mega-link">Bot Management Engine</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.tools">Tools</h4>
+                      <a role="menuitem" href="/cve" class="c-dropdown__mega-link">CVE Checker</a>
+                      <a role="menuitem" href="/waf-setup" class="c-dropdown__mega-link">WAF Setup</a>
+                      <a role="menuitem" href="/dns" class="c-dropdown__mega-link">DNS Checker</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="companyDropdown">
+                <span data-i18n="nav.company">Company</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="companyDropdown" role="menu" aria-label="Company Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix</h4>
+                      <a role="menuitem" href="/about" class="c-dropdown__mega-link" data-i18n="nav.about">About Us</a>
+                      <a role="menuitem" href="/careers" class="c-dropdown__mega-link" data-i18n="nav.careers">Careers</a>
+                      <a role="menuitem" href="/contact" class="c-dropdown__mega-link" data-i18n="nav.contact">Contact</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.partners_title">Partners</h4>
+                      <a role="menuitem" href="/our-clients" class="c-dropdown__mega-link" data-i18n="nav.our_clients">Our Clients</a>
+                      <a role="menuitem" href="/our-partners" class="c-dropdown__mega-link" data-i18n="nav.our_partners">Our Partners</a>
+                      <a role="menuitem" href="/partner" class="c-dropdown__mega-link" data-i18n="nav.become_partner">Become A Partner</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+          <div class="cf-header-aside">
+            <div class="cf-header-contact" aria-label="Contact CloFix">
+              <a class="cf-header-contact__item" href="tel:+8801850603126" title="Phone">
+                <span class="cf-header-contact__icon" aria-hidden="true">📞</span>
+                <span class="cf-header-contact__value">01850603126</span>
+              </a>
+              <span class="cf-header-contact__sep" aria-hidden="true"></span>
+              <a class="cf-header-contact__item" href="mailto:support@clofix.com" title="Email">
+                <span class="cf-header-contact__icon" aria-hidden="true">✉️</span>
+                <span class="cf-header-contact__value">support@clofix.com</span>
+              </a>
+            </div>
+            <div class="cf-header-ctas">
+              <a href="/contact" class="ticket-button c-button c-button--small c-button--primary" data-i18n="nav.contact">Contact</a>
+              <a href="/free-trial" class="ticket-button c-button c-button--small c-button--secondary" data-i18n="nav.free_trial">Free Trial</a>
+              <div class="cf-lang" data-i18n-ignore>
+                <button type="button" class="cf-lang__btn" id="langToggle" aria-expanded="false" aria-haspopup="listbox" aria-controls="langMenu" aria-label="Language: English, United States">
+                  <span class="cf-lang__current-flag" aria-hidden="true">🇺🇸</span>
+                  <span class="cf-lang__current-code">EN</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <div class="cf-lang__menu" id="langMenu" role="listbox" aria-label="Language">
+                  <button type="button" class="cf-lang__option" role="option" data-lang="en" lang="en" aria-current="true" aria-label="English, United States, +1"><span class="cf-lang__flag" aria-hidden="true">🇺🇸</span><span class="cf-lang__label">English</span><span class="cf-lang__dial">+1</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="zh" lang="zh" aria-label="中文 (Chinese), China, +86"><span class="cf-lang__flag" aria-hidden="true">🇨🇳</span><span class="cf-lang__label">中文 (Chinese)</span><span class="cf-lang__dial">+86</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="es" lang="es" aria-label="Español (Spanish), Spain, +34"><span class="cf-lang__flag" aria-hidden="true">🇪🇸</span><span class="cf-lang__label">Español (Spanish)</span><span class="cf-lang__dial">+34</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="hi" lang="hi" aria-label="हिन्दी (Hindi), India, +91"><span class="cf-lang__flag" aria-hidden="true">🇮🇳</span><span class="cf-lang__label">हिन्दी (Hindi)</span><span class="cf-lang__dial">+91</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ar" lang="ar" aria-label="العربية (Arabic), Saudi Arabia, +966"><span class="cf-lang__flag" aria-hidden="true">🇸🇦</span><span class="cf-lang__label">العربية (Arabic)</span><span class="cf-lang__dial">+966</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="bn" lang="bn" aria-label="বাংলা (Bangla), Bangladesh, +880"><span class="cf-lang__flag" aria-hidden="true">🇧🇩</span><span class="cf-lang__label">বাংলা (Bangla)</span><span class="cf-lang__dial">+880</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="pt" lang="pt" aria-label="Português (Portuguese), Brazil, +55"><span class="cf-lang__flag" aria-hidden="true">🇧🇷</span><span class="cf-lang__label">Português (Portuguese)</span><span class="cf-lang__dial">+55</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ru" lang="ru" aria-label="Русский (Russian), Russia, +7"><span class="cf-lang__flag" aria-hidden="true">🇷🇺</span><span class="cf-lang__label">Русский (Russian)</span><span class="cf-lang__dial">+7</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ja" lang="ja" aria-label="日本語 (Japanese), Japan, +81"><span class="cf-lang__flag" aria-hidden="true">🇯🇵</span><span class="cf-lang__label">日本語 (Japanese)</span><span class="cf-lang__dial">+81</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="fr" lang="fr" aria-label="Français (French), France, +33"><span class="cf-lang__flag" aria-hidden="true">🇫🇷</span><span class="cf-lang__label">Français (French)</span><span class="cf-lang__dial">+33</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="de" lang="de" aria-label="Deutsch (German), Germany, +49"><span class="cf-lang__flag" aria-hidden="true">🇩🇪</span><span class="cf-lang__label">Deutsch (German)</span><span class="cf-lang__dial">+49</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ko" lang="ko" aria-label="한국어 (Korean), South Korea, +82"><span class="cf-lang__flag" aria-hidden="true">🇰🇷</span><span class="cf-lang__label">한국어 (Korean)</span><span class="cf-lang__dial">+82</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="id" lang="id" aria-label="Bahasa Indonesia, Indonesia, +62"><span class="cf-lang__flag" aria-hidden="true">🇮🇩</span><span class="cf-lang__label">Bahasa Indonesia</span><span class="cf-lang__dial">+62</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="tr" lang="tr" aria-label="Türkçe (Turkish), Türkiye, +90"><span class="cf-lang__flag" aria-hidden="true">🇹🇷</span><span class="cf-lang__label">Türkçe (Turkish)</span><span class="cf-lang__dial">+90</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="vi" lang="vi" aria-label="Tiếng Việt, Vietnam, +84"><span class="cf-lang__flag" aria-hidden="true">🇻🇳</span><span class="cf-lang__label">Tiếng Việt</span><span class="cf-lang__dial">+84</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="it" lang="it" aria-label="Italiano (Italian), Italy, +39"><span class="cf-lang__flag" aria-hidden="true">🇮🇹</span><span class="cf-lang__label">Italiano (Italian)</span><span class="cf-lang__dial">+39</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="da" lang="da" aria-label="Dansk (Danish), Denmark, +45"><span class="cf-lang__flag" aria-hidden="true">🇩🇰</span><span class="cf-lang__label">Dansk (Danish)</span><span class="cf-lang__dial">+45</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var MQ = "(max-width: 1024px)";
+  function isCompact() {
+    return window.matchMedia(MQ).matches;
+  }
+  function syncHeaderHeight() {
+    var headerEl = document.querySelector("header.header");
+    if (!headerEl) return;
+    document.documentElement.style.setProperty("--header-h", headerEl.offsetHeight + "px");
+  }
+  function initNav(header) {
+    if (!header || header.getAttribute("data-nav-ready") === "1") return;
+    header.setAttribute("data-nav-ready", "1");
+    var navToggle = header.querySelector("#navToggle");
+    var navContent = header.querySelector(".c-nav__content");
+    var dropdowns = header.querySelectorAll(".c-dropdown");
+    function closeAllDropdowns() {
+      dropdowns.forEach(function (dd) {
+        dd.classList.remove("open");
+        var btn = dd.querySelector(".c-dropdown__toggle");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+    function closeMobile() {
+      if (!navContent || !navToggle) return;
+      navContent.classList.remove("active");
+      document.body.classList.remove("nav-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      closeAllDropdowns();
+    }
+    if (navToggle && navContent) {
+      navToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeLang();
+        var open = navContent.classList.toggle("active");
+        document.body.classList.toggle("nav-open", open);
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        syncHeaderHeight();
+        if (!open) closeAllDropdowns();
+      });
+    }
+    dropdowns.forEach(function (dd) {
+      var btn = dd.querySelector(".c-dropdown__toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var willOpen = !dd.classList.contains("open");
+        closeAllDropdowns();
+        closeLang();
+        if (willOpen) {
+          dd.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+    var langWrap = header.querySelector(".cf-lang");
+    var langToggle = header.querySelector("#langToggle");
+    var desktopLangParent = langWrap && langWrap.parentNode;
+    function syncLanguagePosition() {
+      if (!langWrap || !navToggle || !desktopLangParent) return;
+      var parent = isCompact() ? navToggle.parentNode : desktopLangParent;
+      if (langWrap.parentNode === parent) return;
+      closeLang();
+      if (isCompact()) parent.insertBefore(langWrap, navToggle);
+      else parent.appendChild(langWrap);
+    }
+    function closeLang() {
+      if (!langWrap || !langToggle) return;
+      langWrap.classList.remove("open");
+      langToggle.setAttribute("aria-expanded", "false");
+    }
+    if (langToggle && langWrap) {
+      langToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isCompact()) closeMobile();
+        closeAllDropdowns();
+        var open = langWrap.classList.toggle("open");
+        langToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest && (t.closest(".c-dropdown") || t.closest(".c-nav__toggle") || t.closest(".cf-lang"))) return;
+      if (navContent && navContent.classList.contains("active") && t.closest && t.closest(".c-nav__content")) return;
+      closeAllDropdowns();
+      closeLang();
+      if (isCompact() && navContent && navContent.classList.contains("active") && !(t.closest && t.closest(".c-nav"))) {
+        closeMobile();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeLang();
+        closeMobile();
+      }
+    });
+    window.addEventListener("resize", function () {
+      syncLanguagePosition();
+      syncHeaderHeight();
+      if (!isCompact()) closeMobile();
+    });
+    if (navContent) {
+      navContent.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (isCompact()) closeMobile();
+          else closeAllDropdowns();
+        });
+      });
+    }
+    syncLanguagePosition();
+    syncHeaderHeight();
+    window.addEventListener("load", syncHeaderHeight);
+  }
+  var header = document.currentScript && document.currentScript.previousElementSibling;
+  if (!header || !header.classList || !header.classList.contains("header")) {
+    header = document.querySelector("header.header");
+  }
+  initNav(header);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<main>
+    
+    <section class="hero">
+      <div class="container">
+        <div class="challenge-smart">
+          <div class="challenge-smart__copy">
+            <div class="challenge-smart__brand">
+              <img src="img/logo.png" alt="CloFix" width="148" height="55" decoding="async" />
+            </div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              CloFix · CTF Program
+            </div>
+            <h1>CloFix CTF Program</h1>
+            <p class="hero-description">
+              Authorized CTF for attackers. Target Protected By CloFix WAF Pro Plan.
+              All times are Bangladesh time (Asia/Dhaka, UTC+6).
+            </p>
+            <div class="challenge-smart__chips" aria-label="Key facts">
+              <span class="challenge-smart__chip challenge-smart__chip--hot">Bounty 50,000 BDT</span>
+              <span class="challenge-smart__chip">Protected By CloFix WAF Pro Plan</span>
+              <span class="challenge-smart__chip">bWAPP 2.2</span>
+              <span class="challenge-smart__chip">PHP 7.4</span>
+              <span class="challenge-smart__chip">MySQL 5.7</span>
+              <span class="challenge-smart__chip challenge-smart__chip--luck">Best of luck</span>
+            </div>
+            <div class="cx-times" aria-label="Challenge and report times">
+              <div class="cx-time">
+                <small>Challenge start</small>
+                <strong>Upcomming</strong>
+                <span>Bangladesh time (UTC+6)</span>
+              </div>
+              <div class="cx-time">
+                <small>Challenge end</small>
+                <strong></strong>
+                <span>Bangladesh time (UTC+6)</span>
+              </div>
+              <div class="cx-time">
+                <small>Report start</small>
+                <strong></strong>
+                <span>Bangladesh time (UTC+6)</span>
+              </div>
+              <div class="cx-time">
+                <small>Report end</small>
+                <strong></strong>
+                <span>Submit within 24 hours</span>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <a href="https://demo.clofix.com" class="btn btn-primary" target="_blank" rel="noopener">Attack URL →</a>
+              <a href="#details" class="btn btn-secondary">CTF details</a>
+            </div>
+          </div>
+          <aside class="challenge-smart__visual" aria-label="Challenge visual">
+            <img
+              src="img/event-cyber-threat-visual.jpg?v=8"
+              alt="CloFix CTF Program target protected by CloFix WAF"
+              width="666"
+              height="720"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="challenge-smart__float" aria-hidden="true">
+              <div class="challenge-smart__panel">
+                <div class="challenge-smart__panel-num">50,000 BDT</div>
+                <div class="challenge-smart__panel-label">Bounty</div>
+              </div>
+              <div class="challenge-smart__stat">
+                <strong>demo.clofix.com</strong>
+                <span>Attack URL</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+    
+    <section class="section" id="policy" style="padding-bottom:0">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-label">Before you start</div>
+          <h2 class="section-title">Policy &amp; conditions</h2>
+        </div>
+        <div class="cx-policy">
+          <h3>Summary</h3>
+          <p>
+            This is an authorized CloFix CTF Program. Participation means you accept the rules below.
+            All times are Bangladesh time (Asia/Dhaka, UTC+6).
+          </p>
+          <ol>
+            <li><strong>Target only:</strong> Attack only <code class="cx-code">https://demo.clofix.com</code>. Do not attack any other CloFix or third-party system.</li>
+            <li><strong>Challenge window:</strong> Attacks are allowed only from <strong>Upcomming</strong> to <strong></strong> BD time.</li>
+            <li><strong>Report window:</strong> Submit your report only on <strong></strong>, between <strong>00:00</strong> and <strong>23:59</strong> BD time (within 24 hours). Late reports are not accepted.</li>
+            <li><strong>Protection:</strong> The target is <strong>Protected By CloFix WAF Pro Plan</strong>. Do not attempt to bypass or disrupt CloFix infrastructure outside the demo target.</li>
+            <li><strong>Scope:</strong> Server stack is bWAPP 2.2 + PHP 7.4 + MySQL 5.7 behind the WAF. Stay within this challenge target.</li>
+            <li><strong>Bounty:</strong> Eligible valid findings may qualify for <strong>50,000 BDT</strong> as announced by CloFix for this challenge.</li>
+            <li><strong>Allowed methods:</strong> Attackers may use scripts, tools, technology, and techniques against the demo target during the challenge window. Stay on <code class="cx-code">https://demo.clofix.com</code> only.</li>
+            <li><strong>Legal:</strong> Activity outside the stated URL, window, or rules is not authorized.</li>
+          </ol>
+          <div class="cx-policy__tags" aria-label="Challenge tags">
+            <span class="cx-policy__tag">Best of luck</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="details">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-label">CTF details</div>
+          <h2 class="section-title">Target, stack, bounty, timeline</h2>
+        </div>
+        <div class="cx-facts">
+          <div class="cx-table-wrap">
+            <table class="cx-table">
+              <tbody>
+                <tr>
+                  <th>Event</th>
+                  <td>CloFix CTF Program (for attackers)</td>
+                </tr>
+                <tr>
+                  <th>Attack URL</th>
+                  <td><a href="https://demo.clofix.com" target="_blank" rel="noopener"><code class="cx-code">https://demo.clofix.com</code></a></td>
+                </tr>
+                <tr>
+                  <th>Protection</th>
+                  <td>Protected By CloFix WAF Pro Plan</td>
+                </tr>
+                <tr>
+                  <th>Server info</th>
+                  <td>bWAPP 2.2 + PHP 7.4 + MySQL 5.7</td>
+                </tr>
+                <tr>
+                  <th>Challenge start</th>
+                  <td>Upcomming, 12:00 Bangladesh time (UTC+6)</td>
+                </tr>
+                <tr>
+                  <th>Challenge end</th>
+                  <td>Upcomming, 12:00 Bangladesh time (UTC+6)</td>
+                </tr>
+                <tr>
+                  <th>Report start</th>
+                  <td>Upcomming7, 00:00 Bangladesh time (UTC+6)</td>
+                </tr>
+                <tr>
+                  <th>Report end</th>
+                  <td>Upcomming, 23:59 Bangladesh time (UTC+6) - within 24 hours</td>
+                </tr>
+                <tr>
+                  <th>Bounty</th>
+                  <td>50,000 BDT</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cx-note">
+            Attack only during the challenge window. Submit your report only during the report window on 8 January.
+            Timezone for all times: Bangladesh (Asia/Dhaka).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section schedule-section" id="timeline">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-label">Timeline</div>
+          <h2 class="section-title">Start, end, report</h2>
+        </div>
+        <div class="schedule">
+          <div class="schedule-row">
+            <div class="schedule-date">Upcomming<br>12:00 BD</div>
+            <div class="schedule-content">
+              <strong>Challenge start</strong>
+              <p>Attack window opens on <code class="cx-code">https://demo.clofix.com</code>.</p>
+            </div>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-date">Upcomming<br>12:00 BD</div>
+            <div class="schedule-content">
+              <strong>Challenge end</strong>
+              <p>Attack window closes.</p>
+            </div>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-date">Upcomming<br>00:00 BD</div>
+            <div class="schedule-content">
+              <strong>Report start</strong>
+              <p>Report submission window opens.</p>
+            </div>
+          </div>
+          <div class="schedule-row">
+            <div class="schedule-date">Upcomming<br>23:59 BD</div>
+            <div class="schedule-content">
+              <strong>Report end</strong>
+              <p>Submit within 24 hours on Upcomming date. Late reports are not accepted.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="section-label">Target</div>
+          <h2>Ready for the CTF?</h2>
+          <p>
+            Target: <strong>https://demo.clofix.com</strong> · Protected By CloFix WAF Pro Plan · Bounty 50,000 BDT
+          </p>
+          <a href="https://demo.clofix.com" class="btn btn-primary" target="_blank" rel="noopener">Open attack URL →</a>
+          <p style="margin-top:18px"><a href="/event" style="color:#93c5fd">← Back to all events</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+
+
+
+<script src="js/chrome.js?v=20261015c" defer></script>
+<script src="js/i18n.js?v=20261114da1" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- CloFix shared footer. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<footer class="footer notranslate" role="contentinfo" translate="no">
+  <div class="container c-footer">
+    <div class="c-footer__column c-footer__logo-column">
+      <a href="/" class="c-footer__brand">
+        <img src="img/logo.png" alt="CloFix" class="c-footer__logo" width="150" height="45" decoding="async" />
+      </a>
+      <p class="c-footer__text" data-i18n="footer.tagline"><strong>Secure. Automate. Scale</strong></p>
+      <p class="c-footer__contact">
+        <a href="https://wa.me/8801850603126">WhatsApp +880 1850-603126</a>
+      </p>
+      <ul class="social" aria-label="Social links">
+        <li class="social-li"><a href="https://www.facebook.com/share/1CjDhd7WfX/" target="_blank" rel="noopener" aria-label="Facebook"><img src="img/facebook_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://x.com/clofix19" target="_blank" rel="noopener" aria-label="X"><img src="img/X_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://www.linkedin.com/company/clofix-infotech" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/linkedin_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://wa.me/8801850603126" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="img/whatsapp_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://youtube.com/@clofix-infotech" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/youtube_clofix.png" alt="" width="28" height="28" /></a></li>
+      </ul>
+      <div class="google-play-wrapper c-footer__store-badges" aria-label="Download CloFix apps and extensions">
+        <a href="https://play.google.com/store/apps/details?id=com.clofix.waf" target="_blank" rel="noopener">
+          <img src="img/google-play-store-logo-png.png" alt="Get it on Google Play" class="c-footer__play-badge" width="150" height="52" />
+        </a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+          <img src="img/firefox-addons-badge.svg" alt="Get Firefox extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <a href="/clofix-shield" title="Chrome extension coming soon">
+          <img src="img/chrome-webstore-badge.svg" alt="Get Chrome extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <span title="Android app coming soon" aria-disabled="true">
+          <img src="img/android-app-badge.svg" alt="Android app coming soon" class="c-footer__play-badge" width="150" height="45" style="opacity:.72" />
+        </span>
+      </div>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.product">Core Services</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/waf">CloFix WAF</a></li>
+        <li><a href="/clofix-shield">CloFix Shield</a></li>
+        <li><a href="/clofix-cloud">CloFix Cloud</a></li>
+        <li><a href="/clofix-one">CloFix One</a></li>
+        <li><a href="/clofix-connectx">CloFix ConnectX</a></li>
+        <li><a href="/clofix-secure-connect">CloFix Secure Connect</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.resources">Resources</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/event" data-i18n="footer.event">Free Event</a></li>
+        <li><a href="/documentation" data-i18n="footer.docs">Documentation</a></li>
+        <li><a href="/services" data-i18n="footer.services">Services</a></li>
+        <li><a href="/software-development" data-i18n="footer.software_dev">Software Development</a></li>
+        <li><a href="/blogs" data-i18n="footer.blogs">Blogs</a></li>
+        <li><a href="/blog/our-insights" data-i18n="footer.insights">Our Insights</a></li>
+        <li><a href="/faq" data-i18n="footer.faq">FAQ</a></li>
+        <li><a href="/support" data-i18n="footer.support">Support</a></li>
+        <li><a href="/case-study" data-i18n="footer.case_study">Case Study</a></li>
+        <li><a href="/sitemap">HTML Sitemap</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.company">Company</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/about" data-i18n="footer.about">About</a></li>
+        <li><a href="/contact" data-i18n="footer.contact">Contact</a></li>
+        <li><a href="/careers" data-i18n="footer.careers">Careers</a></li>
+        <li><a href="/partner" data-i18n="footer.partners">Partners</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.legal">Legal</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/terms" data-i18n="footer.terms">Terms</a></li>
+        <li><a href="/sla" data-i18n="footer.sla">SLA</a></li>
+        <li><a href="/privacy-policy" data-i18n="footer.privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container c-footer__bottom">
+    <p class="footer__text" data-i18n="footer.copyright">© 2026 CloFix InfoTech - Global AI-Powered WAF &amp; Cloud Security. All Rights Reserved.</p>
+    <ul class="c-footer__listed">
+      <li><a href="https://www.g2.com/products/clofix-infotech/reviews" target="_blank" rel="noopener">G2</a></li>
+      <li><a href="https://www.cbinsights.com/company/clofix-infotech" target="_blank" rel="noopener">CB Insights</a></li>
+      <li><a href="https://www.producthunt.com/products/clofix-waf" target="_blank" rel="noopener">Product Hunt</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

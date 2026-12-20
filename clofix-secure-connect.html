@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://clofix.com/clofix-secure-connect" />
+  <link rel="alternate" hreflang="en" href="https://clofix.com/clofix-secure-connect" />
+  <link rel="alternate" hreflang="x-default" href="https://clofix.com/clofix-secure-connect" />
+
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="author" content="CloFix InfoTech" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="keywords" content="CloFix Secure Connect, end-to-end encrypted messenger, Signal protocol, secure Android chat, encrypted voice calls, PIN locked files, managed secure messaging" />
+
+  <title>CloFix Secure Connect | Secure Messaging and Meetings for Clients</title>
+  <meta name="description" content="CloFix Secure Connect: Signal-protocol encrypted chat, files, calls and meetings for up to 500 people, groups of 20, PIN locks and admin-approved devices." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CloFix InfoTech" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://clofix.com/clofix-secure-connect" />
+  <meta property="og:title" content="CloFix Secure Connect | Secure Messaging and Meetings for Clients" />
+  <meta property="og:description" content="Encrypted chat, files, calls and meetings (up to 500 people) for managed Android teams. Signal protocol, PIN locks and admin device approval." />
+  <meta property="og:image" content="https://clofix.com/img/clofix-secure-connect-spotlight.svg" />
+  <meta property="og:image:alt" content="CloFix Secure Connect: end-to-end encrypted chat, files, calls and meetings for managed Android teams" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@clofix19" />
+  <meta name="twitter:title" content="CloFix Secure Connect | Secure Messaging and Meetings for Clients" />
+  <meta name="twitter:description" content="Signal-protocol chat, files, calls and 500-person meetings for managed Android teams." />
+  <meta name="twitter:image" content="https://clofix.com/img/clofix-secure-connect-spotlight.svg" />
+
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="style.css?v=20261114css1" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #e2e8f0; --ink-soft: #cbd5e1; --muted: #94a3b8;
+      --paper: #0f172a; --paper-2: #1e293b; --line: rgba(255, 255, 255, 0.1);
+      --brand: #f59e0b; --accent: #38bdf8; --ok: #34d399; --max: 1160px; --radius: 14px;
+      --font-display: var(--cf-font-heading, "Hind", "Segoe UI", sans-serif);
+      --font-body: var(--cf-font-body, "Open Sans", "Segoe UI", sans-serif);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    main p, main li { color: var(--muted); }
+    main a { color: inherit; text-decoration: none; }
+    main img { max-width: 100%; display: block; }
+    main :target { scroll-margin-top: calc(var(--header-h, 110px) + 16px); }
+    .bg-mesh { position: fixed; inset: 0; z-index: -1; background:
+      radial-gradient(900px 500px at 12% -10%, rgba(56,189,248,.14), transparent 55%),
+      radial-gradient(700px 420px at 92% 8%, rgba(245,158,11,.12), transparent 50%),
+      linear-gradient(180deg, #020617 0%, var(--paper) 40%, #0f172a 100%); }
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+    .breadcrumb { width: min(100% - 2rem, var(--max)); margin: 1.25rem auto 0; font-size: .82rem; }
+    .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; color: var(--muted); }
+    .breadcrumb a:hover { color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; gap: .4rem; padding: .72rem 1.2rem; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); color: var(--ink); }
+    .btn--primary { background: linear-gradient(90deg, #38bdf8, #34d399); color: #04121f !important; border: 0; }
+    .btn:hover { filter: brightness(1.1); }
+    .hero { padding: 2.5rem 0 3rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2.5rem; align-items: center; }
+    .hero-brand { color: var(--brand); font-weight: 700; letter-spacing: .04em; margin-bottom: .6rem; }
+    .hero-brand em { color: var(--ink); font-style: normal; }
+    h1 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; color: var(--ink); }
+    .hero-sub { margin: 1rem 0 1.5rem; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .hero-shot { border-radius: 16px; border: 1px solid rgba(56,189,248,.28); box-shadow: 0 22px 48px rgba(0,0,0,.4); width: 100%; height: auto; background: #0b1220; }
+    section.block { padding: 3rem 0; border-top: 1px solid var(--line); }
+    h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--ink); margin-bottom: .6rem; }
+    .lead { max-width: 760px; margin-bottom: 1.8rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .card { padding: 1.25rem; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(30,41,59,.55); }
+    .card h3 { font-family: var(--font-display); color: var(--ink); font-size: 1.1rem; margin-bottom: .35rem; }
+    .steps { counter-reset: s; display: grid; gap: 1rem; }
+    .steps li { list-style: none; counter-increment: s; padding: 1rem 1rem 1rem 3.2rem; position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(30,41,59,.4); }
+    .steps li::before { content: counter(s); position: absolute; left: 1rem; top: 1rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: #04121f; font-weight: 700; display: grid; place-items: center; }
+    .note { margin-top: 1.5rem; font-size: .9rem; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .stat { padding: 1rem 1.1rem; border-radius: var(--radius); border: 1px solid rgba(56,189,248,.25); background: rgba(15,23,42,.7); }
+    .stat b { display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1.1; color: var(--accent); }
+    .stat span { font-size: .88rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+    .chip { font-size: .8rem; padding: .25rem .7rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-soft); background: rgba(30,41,59,.5); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .list { list-style: none; display: grid; gap: .6rem; }
+    .list li { padding-left: 1.5rem; position: relative; }
+    .list li::before { content: ""; position: absolute; left: 0; top: .55em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--ok); }
+    table.matrix { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    .matrix th, .matrix td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .matrix th { color: var(--ink); font-family: var(--font-display); font-weight: 600; white-space: nowrap; }
+    .matrix-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(30,41,59,.35); }
+    .callout { padding: 1.1rem 1.25rem; border-radius: var(--radius); border: 1px solid rgba(245,158,11,.45); background: rgba(245,158,11,.07); }
+    .callout h3 { font-family: var(--font-display); color: var(--ink); font-size: 1.05rem; margin-bottom: .4rem; }
+    @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<!-- CloFix shared header. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<header class="header notranslate" role="banner" itemscope itemtype="https://schema.org/WPHeader" translate="no">
+  <div class="container">
+    <div class="header__wrapper">
+      <a href="/" class="c-logo" itemscope itemtype="https://schema.org/Organization" aria-label="CloFix Home">
+        <img src="img/logo.png"
+             alt="CloFix"
+             class="c-logo__img"
+             itemprop="logo"
+             width="150"
+             height="45"
+             decoding="async">
+        <span class="c-logo__tagline" itemprop="description" data-i18n="nav.tagline">Global WAF</span>
+      </a>
+
+      <nav class="c-nav" role="navigation" aria-label="Main Navigation" itemscope itemtype="https://schema.org/SiteNavigationElement">
+        <button class="c-nav__toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navContent">
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+          <span class="c-nav__bar"></span>
+        </button>
+
+        <div class="c-nav__content" id="navContent">
+          <ul class="c-list c-list--flex">
+            <li class="c-list__item">
+              <a href="/" class="c-link c-link--list" itemprop="url" data-i18n="nav.home"><span itemprop="name">Home</span></a>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="productDropdown">
+                <span data-i18n="nav.product">Product</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="productDropdown" role="menu" aria-label="Product Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix WAF</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link" data-i18n="nav.overview">Overview</a>
+                      <a role="menuitem" href="/features" class="c-dropdown__mega-link" data-i18n="nav.features">Features</a>
+                      <a role="menuitem" href="/pricing" class="c-dropdown__mega-link" data-i18n="nav.pricing">Pricing</a>
+                      <a role="menuitem" href="/free-trial" class="c-dropdown__mega-link" data-i18n="nav.free_trial">Free Trial</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.platform">Platform</h4>
+                      <a role="menuitem" href="/clofix-shield" class="c-dropdown__mega-link">CloFix Shield</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-connectx" class="c-dropdown__mega-link">CloFix ConnectX</a>
+                      <a role="menuitem" href="/clofix-secure-connect" class="c-dropdown__mega-link">CloFix Secure Connect</a>
+                      <a role="menuitem" href="/clofix-agent" class="c-dropdown__mega-link">Nano Agent</a>
+                      <a role="menuitem" href="/clofix-api" class="c-dropdown__mega-link">Core API</a>
+                      <a role="menuitem" href="/features/clofix-load-balancer/" class="c-dropdown__mega-link">Load Balancer</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="servicesDropdown">
+                <span data-i18n="nav.services">Services</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="servicesDropdown" role="menu" aria-label="Services Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.core_services">Core Services</h4>
+                      <a role="menuitem" href="/waf" class="c-dropdown__mega-link">CloFix WAF</a>
+                      <a role="menuitem" href="/clofix-one" class="c-dropdown__mega-link">CloFix One</a>
+                      <a role="menuitem" href="/clofix-cloud" class="c-dropdown__mega-link">CloFix Cloud</a>
+                      <a role="menuitem" href="/services" class="c-dropdown__mega-link" data-i18n="nav.all_services">All Services</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.engineering">Engineering</h4>
+                      <a role="menuitem" href="/software-development" class="c-dropdown__mega-link" data-i18n="nav.software_dev">Software Development</a>
+                      <a role="menuitem" href="/devsecops" class="c-dropdown__mega-link">DevSecOps</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.managed">Managed Services</h4>
+                      <a role="menuitem" href="/devops-support" class="c-dropdown__mega-link" data-i18n="nav.devops_manage">DevOps Manage Service</a>
+                      <a role="menuitem" href="/cloud-management" class="c-dropdown__mega-link" data-i18n="nav.cloud_manage">Cloud Infra Manage Service</a>
+                      <a role="menuitem" href="/infrastructure-management" class="c-dropdown__mega-link" data-i18n="nav.infrastructure">Infrastructure</a>
+                      <a role="menuitem" href="/free-consultancy" class="c-dropdown__mega-link">Free Consultancy</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="resourcesDropdown">
+                <span data-i18n="nav.resources">Resources</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="resourcesDropdown" role="menu" aria-label="Resources Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid c-dropdown__mega-grid--3">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.learn">Learn</h4>
+                      <a role="menuitem" href="/event" class="c-dropdown__mega-link" data-i18n="nav.free_event">Free Event</a>
+                      <a role="menuitem" href="/documentation" class="c-dropdown__mega-link" data-i18n="nav.docs_hub">Documentation Hub</a>
+                      <a role="menuitem" href="/blogs" class="c-dropdown__mega-link" data-i18n="nav.blogs">Blogs</a>
+                      <a role="menuitem" href="/blog/our-insights" class="c-dropdown__mega-link" data-i18n="nav.insights">Our Insights</a>
+                      <a role="menuitem" href="/faq" class="c-dropdown__mega-link" data-i18n="nav.faq">FAQ</a>
+                      <a role="menuitem" href="/support" class="c-dropdown__mega-link" data-i18n="nav.support">Support</a>
+                      <a role="menuitem" href="/case-study" class="c-dropdown__mega-link" data-i18n="nav.case_study">Case Study</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.documentation">Documentation</h4>
+                      <a role="menuitem" href="/clofix-waf-requst-workflow" class="c-dropdown__mega-link">WAF Workflow</a>
+                      <a role="menuitem" href="/clofix-cloud-features" class="c-dropdown__mega-link">CloFix Cloud Features</a>
+                      <a role="menuitem" href="/clofix-lua-script" class="c-dropdown__mega-link">LUA Script</a>
+                      <a role="menuitem" href="/clofix-js-script" class="c-dropdown__mega-link">JS Script</a>
+                      <a role="menuitem" href="/clofix-crs" class="c-dropdown__mega-link">CRS Script</a>
+                      <a role="menuitem" href="/clofix-wasm" class="c-dropdown__mega-link">WASM</a>
+                      <a role="menuitem" href="/clofix-cadre-script" class="c-dropdown__mega-link">CADRE Script</a>
+                      <a role="menuitem" href="/clofix-ai-protection-engine" class="c-dropdown__mega-link">AI Protection Engine</a>
+                      <a role="menuitem" href="/clofix-api-security-engine" class="c-dropdown__mega-link">API Security Engine</a>
+                      <a role="menuitem" href="/clofix-bot-management-engine" class="c-dropdown__mega-link">Bot Management Engine</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.tools">Tools</h4>
+                      <a role="menuitem" href="/cve" class="c-dropdown__mega-link">CVE Checker</a>
+                      <a role="menuitem" href="/waf-setup" class="c-dropdown__mega-link">WAF Setup</a>
+                      <a role="menuitem" href="/dns" class="c-dropdown__mega-link">DNS Checker</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="c-list__item c-dropdown c-dropdown--mega">
+              <button type="button" class="c-link c-link--list c-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-controls="companyDropdown">
+                <span data-i18n="nav.company">Company</span><span class="c-dropdown__chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="c-dropdown__menu c-dropdown__menu--mega" id="companyDropdown" role="menu" aria-label="Company Menu">
+                <div class="c-dropdown__mega-wrap">
+                  <div class="c-dropdown__mega-grid">
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title">CloFix</h4>
+                      <a role="menuitem" href="/about" class="c-dropdown__mega-link" data-i18n="nav.about">About Us</a>
+                      <a role="menuitem" href="/careers" class="c-dropdown__mega-link" data-i18n="nav.careers">Careers</a>
+                      <a role="menuitem" href="/contact" class="c-dropdown__mega-link" data-i18n="nav.contact">Contact</a>
+                    </div>
+                    <div class="c-dropdown__mega-col">
+                      <h4 class="c-dropdown__mega-title" data-i18n="nav.partners_title">Partners</h4>
+                      <a role="menuitem" href="/our-clients" class="c-dropdown__mega-link" data-i18n="nav.our_clients">Our Clients</a>
+                      <a role="menuitem" href="/our-partners" class="c-dropdown__mega-link" data-i18n="nav.our_partners">Our Partners</a>
+                      <a role="menuitem" href="/partner" class="c-dropdown__mega-link" data-i18n="nav.become_partner">Become A Partner</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+          <div class="cf-header-aside">
+            <div class="cf-header-contact" aria-label="Contact CloFix">
+              <a class="cf-header-contact__item" href="tel:+8801850603126" title="Phone">
+                <span class="cf-header-contact__icon" aria-hidden="true">📞</span>
+                <span class="cf-header-contact__value">01850603126</span>
+              </a>
+              <span class="cf-header-contact__sep" aria-hidden="true"></span>
+              <a class="cf-header-contact__item" href="mailto:support@clofix.com" title="Email">
+                <span class="cf-header-contact__icon" aria-hidden="true">✉️</span>
+                <span class="cf-header-contact__value">support@clofix.com</span>
+              </a>
+            </div>
+            <div class="cf-header-ctas">
+              <a href="/contact" class="ticket-button c-button c-button--small c-button--primary" data-i18n="nav.contact">Contact</a>
+              <a href="/free-trial" class="ticket-button c-button c-button--small c-button--secondary" data-i18n="nav.free_trial">Free Trial</a>
+              <div class="cf-lang" data-i18n-ignore>
+                <button type="button" class="cf-lang__btn" id="langToggle" aria-expanded="false" aria-haspopup="listbox" aria-controls="langMenu" aria-label="Language: English, United States">
+                  <span class="cf-lang__current-flag" aria-hidden="true">🇺🇸</span>
+                  <span class="cf-lang__current-code">EN</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <div class="cf-lang__menu" id="langMenu" role="listbox" aria-label="Language">
+                  <button type="button" class="cf-lang__option" role="option" data-lang="en" lang="en" aria-current="true" aria-label="English, United States, +1"><span class="cf-lang__flag" aria-hidden="true">🇺🇸</span><span class="cf-lang__label">English</span><span class="cf-lang__dial">+1</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="zh" lang="zh" aria-label="中文 (Chinese), China, +86"><span class="cf-lang__flag" aria-hidden="true">🇨🇳</span><span class="cf-lang__label">中文 (Chinese)</span><span class="cf-lang__dial">+86</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="es" lang="es" aria-label="Español (Spanish), Spain, +34"><span class="cf-lang__flag" aria-hidden="true">🇪🇸</span><span class="cf-lang__label">Español (Spanish)</span><span class="cf-lang__dial">+34</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="hi" lang="hi" aria-label="हिन्दी (Hindi), India, +91"><span class="cf-lang__flag" aria-hidden="true">🇮🇳</span><span class="cf-lang__label">हिन्दी (Hindi)</span><span class="cf-lang__dial">+91</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ar" lang="ar" aria-label="العربية (Arabic), Saudi Arabia, +966"><span class="cf-lang__flag" aria-hidden="true">🇸🇦</span><span class="cf-lang__label">العربية (Arabic)</span><span class="cf-lang__dial">+966</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="bn" lang="bn" aria-label="বাংলা (Bangla), Bangladesh, +880"><span class="cf-lang__flag" aria-hidden="true">🇧🇩</span><span class="cf-lang__label">বাংলা (Bangla)</span><span class="cf-lang__dial">+880</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="pt" lang="pt" aria-label="Português (Portuguese), Brazil, +55"><span class="cf-lang__flag" aria-hidden="true">🇧🇷</span><span class="cf-lang__label">Português (Portuguese)</span><span class="cf-lang__dial">+55</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ru" lang="ru" aria-label="Русский (Russian), Russia, +7"><span class="cf-lang__flag" aria-hidden="true">🇷🇺</span><span class="cf-lang__label">Русский (Russian)</span><span class="cf-lang__dial">+7</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ja" lang="ja" aria-label="日本語 (Japanese), Japan, +81"><span class="cf-lang__flag" aria-hidden="true">🇯🇵</span><span class="cf-lang__label">日本語 (Japanese)</span><span class="cf-lang__dial">+81</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="fr" lang="fr" aria-label="Français (French), France, +33"><span class="cf-lang__flag" aria-hidden="true">🇫🇷</span><span class="cf-lang__label">Français (French)</span><span class="cf-lang__dial">+33</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="de" lang="de" aria-label="Deutsch (German), Germany, +49"><span class="cf-lang__flag" aria-hidden="true">🇩🇪</span><span class="cf-lang__label">Deutsch (German)</span><span class="cf-lang__dial">+49</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="ko" lang="ko" aria-label="한국어 (Korean), South Korea, +82"><span class="cf-lang__flag" aria-hidden="true">🇰🇷</span><span class="cf-lang__label">한국어 (Korean)</span><span class="cf-lang__dial">+82</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="id" lang="id" aria-label="Bahasa Indonesia, Indonesia, +62"><span class="cf-lang__flag" aria-hidden="true">🇮🇩</span><span class="cf-lang__label">Bahasa Indonesia</span><span class="cf-lang__dial">+62</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="tr" lang="tr" aria-label="Türkçe (Turkish), Türkiye, +90"><span class="cf-lang__flag" aria-hidden="true">🇹🇷</span><span class="cf-lang__label">Türkçe (Turkish)</span><span class="cf-lang__dial">+90</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="vi" lang="vi" aria-label="Tiếng Việt, Vietnam, +84"><span class="cf-lang__flag" aria-hidden="true">🇻🇳</span><span class="cf-lang__label">Tiếng Việt</span><span class="cf-lang__dial">+84</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="it" lang="it" aria-label="Italiano (Italian), Italy, +39"><span class="cf-lang__flag" aria-hidden="true">🇮🇹</span><span class="cf-lang__label">Italiano (Italian)</span><span class="cf-lang__dial">+39</span></button>
+                  <button type="button" class="cf-lang__option" role="option" data-lang="da" lang="da" aria-label="Dansk (Danish), Denmark, +45"><span class="cf-lang__flag" aria-hidden="true">🇩🇰</span><span class="cf-lang__label">Dansk (Danish)</span><span class="cf-lang__dial">+45</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+<script>
+(function () {
+  var MQ = "(max-width: 1024px)";
+  function isCompact() {
+    return window.matchMedia(MQ).matches;
+  }
+  function syncHeaderHeight() {
+    var headerEl = document.querySelector("header.header");
+    if (!headerEl) return;
+    document.documentElement.style.setProperty("--header-h", headerEl.offsetHeight + "px");
+  }
+  function initNav(header) {
+    if (!header || header.getAttribute("data-nav-ready") === "1") return;
+    header.setAttribute("data-nav-ready", "1");
+    var navToggle = header.querySelector("#navToggle");
+    var navContent = header.querySelector(".c-nav__content");
+    var dropdowns = header.querySelectorAll(".c-dropdown");
+    function closeAllDropdowns() {
+      dropdowns.forEach(function (dd) {
+        dd.classList.remove("open");
+        var btn = dd.querySelector(".c-dropdown__toggle");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+    function closeMobile() {
+      if (!navContent || !navToggle) return;
+      navContent.classList.remove("active");
+      document.body.classList.remove("nav-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      closeAllDropdowns();
+    }
+    if (navToggle && navContent) {
+      navToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeLang();
+        var open = navContent.classList.toggle("active");
+        document.body.classList.toggle("nav-open", open);
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        syncHeaderHeight();
+        if (!open) closeAllDropdowns();
+      });
+    }
+    dropdowns.forEach(function (dd) {
+      var btn = dd.querySelector(".c-dropdown__toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var willOpen = !dd.classList.contains("open");
+        closeAllDropdowns();
+        closeLang();
+        if (willOpen) {
+          dd.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+    var langWrap = header.querySelector(".cf-lang");
+    var langToggle = header.querySelector("#langToggle");
+    var desktopLangParent = langWrap && langWrap.parentNode;
+    function syncLanguagePosition() {
+      if (!langWrap || !navToggle || !desktopLangParent) return;
+      var parent = isCompact() ? navToggle.parentNode : desktopLangParent;
+      if (langWrap.parentNode === parent) return;
+      closeLang();
+      if (isCompact()) parent.insertBefore(langWrap, navToggle);
+      else parent.appendChild(langWrap);
+    }
+    function closeLang() {
+      if (!langWrap || !langToggle) return;
+      langWrap.classList.remove("open");
+      langToggle.setAttribute("aria-expanded", "false");
+    }
+    if (langToggle && langWrap) {
+      langToggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isCompact()) closeMobile();
+        closeAllDropdowns();
+        var open = langWrap.classList.toggle("open");
+        langToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest && (t.closest(".c-dropdown") || t.closest(".c-nav__toggle") || t.closest(".cf-lang"))) return;
+      if (navContent && navContent.classList.contains("active") && t.closest && t.closest(".c-nav__content")) return;
+      closeAllDropdowns();
+      closeLang();
+      if (isCompact() && navContent && navContent.classList.contains("active") && !(t.closest && t.closest(".c-nav"))) {
+        closeMobile();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeLang();
+        closeMobile();
+      }
+    });
+    window.addEventListener("resize", function () {
+      syncLanguagePosition();
+      syncHeaderHeight();
+      if (!isCompact()) closeMobile();
+    });
+    if (navContent) {
+      navContent.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (isCompact()) closeMobile();
+          else closeAllDropdowns();
+        });
+      });
+    }
+    syncLanguagePosition();
+    syncHeaderHeight();
+    window.addEventListener("load", syncHeaderHeight);
+  }
+  var header = document.currentScript && document.currentScript.previousElementSibling;
+  if (!header || !header.classList || !header.classList.contains("header")) {
+    header = document.querySelector("header.header");
+  }
+  initNav(header);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+<main id="top">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li><li aria-hidden="true">/</li>
+      <li><a href="/services">Products</a></li><li aria-hidden="true">/</li>
+      <li aria-current="page">CloFix Secure Connect</li>
+    </ol>
+  </nav>
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-brand notranslate" translate="no">CloFix <em>Secure Connect</em></p>
+        <h1 id="hero-heading">Secure messaging and meetings your clients can trust.</h1>
+        <p class="hero-sub">
+          There is no message server. Phones talk directly to each other, one to one or one to many, and everything is
+          end-to-end encrypted with the Signal protocol. Your admin approves every device, and sensitive content can be locked with a PIN.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/contact">Request a security briefing →</a>
+          <a class="btn" href="#security">See the security model</a>
+        </div>
+        <div class="chips" aria-label="Security highlights">
+          <span class="chip">No message server</span>
+          <span class="chip">Signal protocol E2EE</span>
+          <span class="chip">Admin-approved devices</span>
+          <span class="chip">PIN-locked content</span>
+        </div>
+      </div>
+      <img class="hero-shot" src="img/clofix-secure-connect-spotlight.svg?v=20261217d" width="1024" height="576"
+           alt="CloFix Secure Connect: two phones exchanging end-to-end encrypted messages, files and calls, with an admin console approving devices" />
+    </div>
+    <div class="wrap stats" aria-label="Capacity">
+      <div class="stat"><b>500</b><span>people in one meeting</span></div>
+      <div class="stat"><b>20</b><span>members in a group</span></div>
+      <div class="stat"><b>0</b><span>message servers or stored inboxes</span></div>
+      <div class="stat"><b>8 MB</b><span>encrypted files, optional PIN</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="direct" aria-labelledby="direct-title">
+    <div class="wrap">
+      <h2 id="direct-title">No message server. Device to device.</h2>
+      <p class="lead">Conversations are never uploaded to CloFix. Messages, files, calls and meeting traffic go from one phone straight to the others, encrypted before they leave the sender.</p>
+      <div class="grid">
+        <article class="card"><h3>One to one</h3><p>Two phones set up a private Signal session and exchange encrypted messages, files and calls directly. Nobody sits in the middle to read or keep them.</p></article>
+        <article class="card"><h3>One to many</h3><p>For groups of up to 20 and meetings of up to 500, the sender's phone encrypts a separate copy for each person. There is no shared inbox to breach.</p></article>
+        <article class="card"><h3>No central database</h3><p>History lives only on the devices that took part. CloFix holds no chat archive, no inbox and no call recording, so there is nothing to subpoena or leak.</p></article>
+        <article class="card"><h3>Just a phone book</h3><p>The admin directory only lists approved devices and who is online. If two phones cannot reach each other directly, an opaque relay passes along bytes that are already encrypted. It stores nothing and cannot read them.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="security" aria-labelledby="security-title">
+    <div class="wrap">
+      <h2 id="security-title">Security built for client data</h2>
+      <p class="lead">Built for teams that handle client information. Each layer is designed so a lost phone, a curious network or a compromised server does not expose conversations.</p>
+      <div class="grid">
+        <article class="card"><h3>End-to-end encryption</h3><p>Messages, files, calls and meeting traffic use the Signal protocol, with keys held only on the phones. Anything that crosses the network is ciphertext.</p></article>
+        <article class="card"><h3>Admin-approved devices</h3><p>A new phone stays locked until your admin allows its device ID. Access can be time-limited, revoked, or the device wiped remotely.</p></article>
+        <article class="card"><h3>Keys that stay on the phone</h3><p>Identity keys are created on the device and wrapped by the hardware-backed Android Keystore. They are never uploaded or shared.</p></article>
+        <article class="card"><h3>Encrypted on the device</h3><p>Chats and files live in an AES-256 encrypted database. Android backup is off, and caches are scrubbed when the app locks.</p></article>
+        <article class="card"><h3>Layered unlock</h3><p>Device PIN or biometric, an optional app PIN, a separate credential PIN, and a second PIN that opens a blank app if someone forces you to unlock.</p></article>
+        <article class="card"><h3>PIN-locked messages and files</h3><p>Lock sensitive text with a shared PIN. Files go out as password-protected zips and keep their PIN when saved.</p></article>
+        <article class="card"><h3>Built-in tamper response</h3><p>Panic lock, wipe after 10 wrong PINs, auto-lock timeout, screenshot blocking, and warnings on rooted or untrusted devices.</p></article>
+        <article class="card"><h3>Network privacy</h3><p>Optionally route traffic through the CloFix relay or Tor to hide peer addresses and pad message sizes. Aliases can replace real names.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="meetings" aria-labelledby="meetings-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="meetings-title">Meetings for up to 500 people</h2>
+        <p class="lead">Run client briefings and all-hands calls with the same encryption as a private chat. Share a meeting link and PIN, and the host stays in control.</p>
+        <ul class="list">
+          <li><strong>Waiting room and lock.</strong> Admit or deny people at the door, then lock the meeting so nobody else can join.</li>
+          <li><strong>Host controls.</strong> Mute everyone, spotlight a speaker, remove a person, set a time limit and end the meeting for everyone.</li>
+          <li><strong>Raise hand, reactions and polls.</strong> Keep large sessions orderly, with live poll results.</li>
+          <li><strong>Meeting chat and questions.</strong> Attendees can send messages or mark a question for the host.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>Nothing is stored</h3>
+        <p>Meeting chat, polls and reactions travel inside the encrypted call channel, never go to a server, and disappear when the meeting ends. Removed people cannot rejoin that meeting.</p>
+        <p style="margin-top:.7rem">The host role belongs to the phone that opens the meeting room, and only the host can change room settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="groups" aria-labelledby="groups-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="groups-title">Private groups of up to 20</h2>
+        <p class="lead">Small, accountable groups for project teams and client channels.</p>
+        <ul class="list">
+          <li>Your phone sends each member their own encrypted copy, so no server ever holds the group history.</li>
+          <li>Group admins invite, remove and rename. Only people you are already connected to can be added.</li>
+          <li>Delivery status shows which members have confirmed each message.</li>
+          <li>Disappearing messages and view-once files apply in groups too.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>Voice calls and files</h3>
+        <p>Encrypted Opus voice calls adapt to weak networks, with an optional voice changer. Files up to 8 MB are encrypted end to end, and a person who leaves a group keeps only what they already received.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="layers" aria-labelledby="layers-title">
+    <div class="wrap">
+      <h2 id="layers-title">Security at every layer</h2>
+      <p class="lead">What protects your data, and where.</p>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead><tr><th>Layer</th><th>Protection</th></tr></thead>
+          <tbody>
+            <tr><th>Transport</th><td>Direct device-to-device Signal sessions. No message server; the optional relay forwards ciphertext and stores nothing.</td></tr>
+            <tr><th>Identity</th><td>Per-device keys, safety numbers and QR verification. A changed key is flagged to the other person.</td></tr>
+            <tr><th>Access</th><td>Admin allow list with role-based admin accounts, time-limited access, immediate revoke and remote wipe.</td></tr>
+            <tr><th>Device</th><td>Hardware-backed keystore, encrypted database, app PIN, duress PIN, panic lock, integrity warnings.</td></tr>
+            <tr><th>Content</th><td>PIN-locked messages, password-protected files, view-once files, disappearing messages.</td></tr>
+            <tr><th>Meetings</th><td>Waiting room, lock, host-only controls, member limit of 500, nothing stored after the meeting.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How onboarding works</h2>
+      <ol class="steps">
+        <li><strong>Install the app.</strong> The phone creates its own identity and keys, which never leave the device.</li>
+        <li><strong>Your admin allows the device.</strong> Approve the device ID in the admin console, for a set time or without expiry.</li>
+        <li><strong>Add contacts.</strong> Share a user ID or scan a QR code, then connect.</li>
+        <li><strong>Work privately.</strong> Chat, call, host meetings and send files, with PIN locks on anything sensitive.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="limits-title">
+    <div class="wrap">
+      <div class="callout">
+        <h3 id="limits-title">Honest limits</h3>
+        <p>No app can protect a phone that is already compromised, or stop someone photographing the screen. Network observers can still see that devices are talking, and when. Keep devices locked and updated, and use Panic lock or remote wipe if one is lost.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 id="cta-title">Talk to us about securing your client communications</h2>
+      <p class="lead">Tell us about your team. We will walk through the security model, set up your admin console and send the Android app.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/contact">Request a security briefing →</a>
+        <a class="btn" href="/">Back to all products</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/chrome.js" defer></script>
+<script src="js/i18n.js?v=20261114da1" defer></script>
+
+
+
+
+
+
+
+
+
+<!-- CloFix shared footer. Edit this file, then run: python3 _partials/sync_chrome.py -->
+<footer class="footer notranslate" role="contentinfo" translate="no">
+  <div class="container c-footer">
+    <div class="c-footer__column c-footer__logo-column">
+      <a href="/" class="c-footer__brand">
+        <img src="img/logo.png" alt="CloFix" class="c-footer__logo" width="150" height="45" decoding="async" />
+      </a>
+      <p class="c-footer__text" data-i18n="footer.tagline"><strong>Secure. Automate. Scale</strong></p>
+      <p class="c-footer__contact">
+        <a href="https://wa.me/8801850603126">WhatsApp +880 1850-603126</a>
+      </p>
+      <ul class="social" aria-label="Social links">
+        <li class="social-li"><a href="https://www.facebook.com/share/1CjDhd7WfX/" target="_blank" rel="noopener" aria-label="Facebook"><img src="img/facebook_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://x.com/clofix19" target="_blank" rel="noopener" aria-label="X"><img src="img/X_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://www.linkedin.com/company/clofix-infotech" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/linkedin_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://wa.me/8801850603126" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="img/whatsapp_clofix.png" alt="" width="28" height="28" /></a></li>
+        <li class="social-li"><a href="https://youtube.com/@clofix-infotech" target="_blank" rel="noopener" aria-label="YouTube"><img src="img/youtube_clofix.png" alt="" width="28" height="28" /></a></li>
+      </ul>
+      <div class="google-play-wrapper c-footer__store-badges" aria-label="Download CloFix apps and extensions">
+        <a href="https://play.google.com/store/apps/details?id=com.clofix.waf" target="_blank" rel="noopener">
+          <img src="img/google-play-store-logo-png.png" alt="Get it on Google Play" class="c-footer__play-badge" width="150" height="52" />
+        </a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/clofix-shield/" target="_blank" rel="noopener">
+          <img src="img/firefox-addons-badge.svg" alt="Get Firefox extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <a href="/clofix-shield" title="Chrome extension coming soon">
+          <img src="img/chrome-webstore-badge.svg" alt="Get Chrome extension" class="c-footer__play-badge" width="150" height="45" />
+        </a>
+        <span title="Android app coming soon" aria-disabled="true">
+          <img src="img/android-app-badge.svg" alt="Android app coming soon" class="c-footer__play-badge" width="150" height="45" style="opacity:.72" />
+        </span>
+      </div>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.product">Core Services</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/waf">CloFix WAF</a></li>
+        <li><a href="/clofix-shield">CloFix Shield</a></li>
+        <li><a href="/clofix-cloud">CloFix Cloud</a></li>
+        <li><a href="/clofix-one">CloFix One</a></li>
+        <li><a href="/clofix-connectx">CloFix ConnectX</a></li>
+        <li><a href="/clofix-secure-connect">CloFix Secure Connect</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.resources">Resources</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/event" data-i18n="footer.event">Free Event</a></li>
+        <li><a href="/documentation" data-i18n="footer.docs">Documentation</a></li>
+        <li><a href="/services" data-i18n="footer.services">Services</a></li>
+        <li><a href="/software-development" data-i18n="footer.software_dev">Software Development</a></li>
+        <li><a href="/blogs" data-i18n="footer.blogs">Blogs</a></li>
+        <li><a href="/blog/our-insights" data-i18n="footer.insights">Our Insights</a></li>
+        <li><a href="/faq" data-i18n="footer.faq">FAQ</a></li>
+        <li><a href="/support" data-i18n="footer.support">Support</a></li>
+        <li><a href="/case-study" data-i18n="footer.case_study">Case Study</a></li>
+        <li><a href="/sitemap">HTML Sitemap</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.company">Company</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/about" data-i18n="footer.about">About</a></li>
+        <li><a href="/contact" data-i18n="footer.contact">Contact</a></li>
+        <li><a href="/careers" data-i18n="footer.careers">Careers</a></li>
+        <li><a href="/partner" data-i18n="footer.partners">Partners</a></li>
+      </ul>
+    </div>
+
+    <div class="c-footer__column">
+      <h4 class="c-footer__subtitle" data-i18n="footer.legal">Legal</h4>
+      <ul class="c-footer__list c-footer__list--check">
+        <li><a href="/terms" data-i18n="footer.terms">Terms</a></li>
+        <li><a href="/sla" data-i18n="footer.sla">SLA</a></li>
+        <li><a href="/privacy-policy" data-i18n="footer.privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container c-footer__bottom">
+    <p class="footer__text" data-i18n="footer.copyright">© 2026 CloFix InfoTech - Global AI-Powered WAF &amp; Cloud Security. All Rights Reserved.</p>
+    <ul class="c-footer__listed">
+      <li><a href="https://www.g2.com/products/clofix-infotech/reviews" target="_blank" rel="noopener">G2</a></li>
+      <li><a href="https://www.cbinsights.com/company/clofix-infotech" target="_blank" rel="noopener">CB Insights</a></li>
+      <li><a href="https://www.producthunt.com/products/clofix-waf" target="_blank" rel="noopener">Product Hunt</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

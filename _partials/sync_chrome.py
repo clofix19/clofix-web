@@ -58,7 +58,7 @@ def main():
     updated = 0
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT)
-        if rel.as_posix() in ("header.html", "footer.html") or rel.parts[0] == "_partials":
+        if rel.as_posix() in ("header.html", "footer.html") or rel.parts[0] in ("_partials", "admin"):
             continue
 
         img_prefix = depth_prefix(rel)

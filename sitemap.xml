@@ -65,6 +65,10 @@
     <lastmod>2026-08-13</lastmod>
   </sitemap>
   <sitemap>
+    <loc>https://clofix.com/xml/jr-secops-engineer-sitemap.xml</loc>
+    <lastmod>2026-12-18</lastmod>
+  </sitemap>
+  <sitemap>
     <loc>https://clofix.com/xml/clofix-agent-sitemap.xml</loc>
     <lastmod>2026-08-13</lastmod>
   </sitemap>
@@ -75,6 +79,10 @@
   <sitemap>
     <loc>https://clofix.com/xml/clofix-connectx-sitemap.xml</loc>
     <lastmod>2026-12-11</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://clofix.com/xml/clofix-secure-connect-sitemap.xml</loc>
+    <lastmod>2026-12-17</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://clofix.com/xml/clofix-cloud-sitemap.xml</loc>
@@ -311,6 +319,14 @@
   <sitemap>
     <loc>https://clofix.com/xml/event-sitemap.xml</loc>
     <lastmod>2026-09-27</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://clofix.com/xml/event-devops-cybersecurity-sitemap.xml</loc>
+    <lastmod>2026-12-12</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://clofix.com/xml/event-cyber-threat-sitemap.xml</loc>
+    <lastmod>2026-12-12</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://clofix.com/xml/services-sitemap.xml</loc>

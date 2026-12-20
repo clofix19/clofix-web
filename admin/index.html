@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
+  <title>CloFix Admin | Products</title>
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
+  <link rel="stylesheet" href="admin.css?v=20261217a" />
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/admin/"><img src="/img/favicon-32x32.png" alt="" width="24" height="24" /> CloFix Admin</a>
+    <nav aria-label="Admin">
+      <a class="on" href="/admin/">Products</a>
+      <a href="/" target="_blank" rel="noopener">View site</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Products</h1>
+    <p class="muted">Edit the product list shown on the homepage. Changes stay in this browser until you publish or export them.</p>
+
+    <section class="panel" aria-labelledby="list-title">
+      <div class="row spread">
+        <h2 id="list-title">Product list <span class="count" id="count"></span></h2>
+        <div class="row">
+          <button type="button" id="addBtn" class="btn primary">Add product</button>
+        </div>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="list" class="list"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="preview-title">
+      <h2 id="preview-title">Homepage preview</h2>
+      <div id="preview" class="preview"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="publish-title">
+      <h2 id="publish-title">Save</h2>
+      <div class="row wrap">
+        <button type="button" id="exportBtn" class="btn">Download products.json</button>
+        <button type="button" id="copyBtn" class="btn">Copy JSON</button>
+        <label class="btn file">Import JSON<input type="file" id="importFile" accept="application/json,.json" /></label>
+        <button type="button" id="resetBtn" class="btn ghost">Discard changes</button>
+      </div>
+      <p class="muted small">After downloading, replace <code>data/products.json</code> in the repository and commit it, or publish directly below.</p>
+
+      <details class="gh">
+        <summary>Publish to GitHub</summary>
+        <div class="grid2">
+          <label>Repository<input id="ghRepo" value="clofix19/clofix-web" autocomplete="off" spellcheck="false" /></label>
+          <label>Branch<input id="ghBranch" value="main" autocomplete="off" spellcheck="false" /></label>
+          <label class="full">Access token<input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="Fine-grained token with Contents: read and write" /></label>
+          <label class="full">Commit message<input id="ghMsg" value="Update products" autocomplete="off" /></label>
+        </div>
+        <button type="button" id="publishBtn" class="btn primary">Publish products.json</button>
+        <p class="muted small">The token is kept only in this tab's memory and is never stored. Without it nothing can be published, so this page cannot change the site on its own.</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="admin.js?v=20261217a" defer></script>
+</body>
+</html>
